@@ -10,7 +10,7 @@ import ../../tools/difftest
 nbInit
 nb.usePost()
 nb.builtWith("src/narry/kernels.nim", "Each operation on one number, whole, as it is today (the post quotes it as it was on 24 December 2026).")
-nb.builtWith("src/narry/compat/maths.nim", "The maths functions the three targets do not spell alike.")
+nb.builtWith("src/narry/compat/maths.nim", "The math functions the three targets do not spell alike.")
 nb.builtWith("src/narry/operators.nim", "The operators: `^`, the words for bits, and the rest.")
 nb.builtWith("tools/reference.py", "Asks NumPy for the reference values: `build_elementwise` is this step's part.")
 nb.builtWith("tests/test_elementwise.nim", "The tests of this step beside the referee.")
@@ -53,7 +53,7 @@ step builds the others, for real numbers and for bools: a power, the inverse and
 functions, logarithms, signs, the bits of integers, and `/` between whole numbers. Only
 `conj`, `real` and `imag` are left, which wait for complex numbers.
 
-Most of the new functions call the maths library of C, or of JavaScript in a browser, for each number. The ones
+Most of the new functions call the math library of C, or of JavaScript in a browser, for each number. The ones
 that need more care are written in Nim, and this post shows them. The Nim examples ran when this
 page was built, and under each is what it printed.
 
@@ -310,7 +310,7 @@ power of two too low, at 2 to the -970. The product with 2 to the -53 was then a
 the values NumPy gave for `nextafter`, chosen around the borders of the format, two came back
 wrong. The border is 2 to the -969, and with it all of them are right on the three targets. I would not have
 thought of testing that number by hand, but the list of cases had been written before the
-code, from the places where floats change behaviour.
+code, from the places where floats change behavior.
 
 ### The logarithm of a sum of exponentials
 
@@ -332,7 +332,7 @@ JavaScript: 1 to the power of a NaN is 1 in C and in NumPy, and NaN in a browser
 
 ## Where a function lives
 
-Most of the new functions are one line each in the maths library of C or of JavaScript. What
+Most of the new functions are one line each in the math library of C or of JavaScript. What
 narry adds is the way to them, in four places. Here is `sinh`, whole:
 
 ```nim
@@ -428,7 +428,7 @@ nbText: """
   Two of them no longer need a product in place of the square: the distances between two sets of points, and the mean squared error,
   which is `mean((y - pred) ^ 2)`, as in NumPy.
 - The [user guide](../../guide/) has a power, the bits, the two traps, and the reasons.
-- `tools/reference.py` now has the places where floats change behaviour as a list, which the
+- `tools/reference.py` now has the places where floats change behavior as a list, which the
   next functions can use.
 - *Complex numbers*, a later step (a planned piece of work) of the [Roadmap](../../roadmap/), can start: it widens the kernels this step finished.
 - Speed was not measured here. The page of the step *Faster loops* will do it.

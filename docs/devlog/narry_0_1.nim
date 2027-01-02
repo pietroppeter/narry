@@ -103,7 +103,7 @@ nimble install narry
 ```
 
 That brings the newest version. This page is about 0.1, the first release, and it is dated on the day 0.1.2 came out. The library was then called nimarray ([why it changed](../from-nimarray-to-narry/)), and this page uses the new name. What came after is in [the next release's post](../narry-0-2/).
-It needs Nim 2.4 or later and no other package, and its licence is MIT. **It is an experiment, and young**: names and syntax can still move, and today, for real work in Nim, use
+It needs Nim 2.4 or later and no other package, and its license is MIT. **It is an experiment, and young**: names and syntax can still move, and today, for real work in Nim, use
 [Arraymancer](https://github.com/mratsim/Arraymancer).
 
 Then `import narry`, and (`@[3, 4]` is a `seq`, Nim's list):
@@ -199,7 +199,7 @@ The other thing AI is particularly good at is research, and explaining what it f
 
 *And three that Claude would pick*, each for something that turned up on the way:
 
-- **[An optimiser beside SciPy's](../an-optimiser-beside-scipys/)**. An optimiser looks for the lowest point of a function, and that is how a logistic regression is fitted. Ours takes SciPy's steps one for one, except in one kind of place: where the function has no finite number, SciPy can stop halfway and call it a success.
+- **[An optimizer beside SciPy's](../an-optimiser-beside-scipys/)**. An optimizer looks for the lowest point of a function, and that is how a logistic regression is fitted. Ours takes SciPy's steps one for one, except in one kind of place: where the function has no finite number, SciPy can stop halfway and call it a success.
 - **[Running Iverson's proofs on random arrays](../proofs-that-run/)**. In 1979 Kenneth Iverson, who made APL, wrote proofs in which every line is a program. We ran them on random arrays, to see where floats leave the paper: which steps are equal on paper, and can still change the last digits of a float.
 - **[Watch a line learn to separate points](../watch-a-line-learn/)**. Put points of two kinds on the page, and a logistic regression moves a line, step by step, until it parts them. On the way, the textbook's formula for the error gave `nan` in an ordinary fit.
 """
@@ -306,11 +306,11 @@ Things to press, each explained from scratch:
 
 | | |
 |---|---|
-| [Why so many dimensions?](../why-many-dimensions/) | a ladybird on a leaf, from a grey picture to a clip |
+| [Why so many dimensions?](../why-many-dimensions/) | a ladybird on a leaf, from a gray picture to a clip |
 | [The Mandelbrot set without a loop](../a-mandelbrot-set-broadcast/) | complex numbers, and a set to zoom into |
 | [Game of Life on an array](../game-of-life-on-an-array/) | a cousin of the snowflake |
 | [A sound as a picture](../a-sound-as-a-picture/) | a spectrogram, with sound |
-| [Healing a picture](../heal-a-picture/) | missing pixels, filled in from their neighbours |
+| [Healing a picture](../heal-a-picture/) | missing pixels, filled in from their neighbors |
 """
 
 nbText: &"""
@@ -425,7 +425,7 @@ Back to the crystal at the top of the page: this is all of it, and a good way to
 Take a floor of hexagonal tiles in damp air, each tile with a little water. One tile in the middle is ice. The two rules of Clifford Reiter's model (2005) grow a crystal from it:
 
 1. **Ice, and every tile that touches ice, keeps its water**, and gets a little more from the air above and below the floor.
-2. **All other water spreads out**, each tile sharing with its six neighbours.
+2. **All other water spreads out**, each tile sharing with its six neighbors.
 
 A tile with one unit of water or more is ice. The tips of the crystal reach into damp air and grow fast. The bays between them
 have used up theirs. That is all it takes to get arms, and arms on the arms.
@@ -445,11 +445,11 @@ nbFigure "How many tiles away from the middle, on a floor of seven by seven":
   draw(astype(far, dtInt64))
 
 nbText: """
-The hexagons are stored in a square, each row pushed half a tile sideways. The six 1s around the 0 are the neighbours of the middle.
+The hexagons are stored in a square, each row pushed half a tile sideways. The six 1s around the 0 are the neighbors of the middle.
 
-### The neighbours
+### The neighbors
 
-To ask every tile about its neighbours, slide the whole floor by one and add. No loop, and no index to get wrong:
+To ask every tile about its neighbors, slide the whole floor by one and add. No loop, and no index to get wrong:
 
 """ & codeOf("flake.nim", "around") & """
 

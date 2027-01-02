@@ -1,6 +1,6 @@
 ## The checks of the post *Type a formula, see its landscape*, on any target and backend. It writes `text | what was understood |
 ## the height at three places`, for referee.py, which asks Python. Before that: formulas made by chance must be read back as they were
-## meant, and run to the same bits over whole arrays and one number at a time; and the two ways to paint must agree on every colour.
+## meant, and run to the same bits over whole arrays and one number at a time; and the two ways to paint must agree on every color.
 import std/strutils
 when defined(nimony): import std/[syncio, assertions]
 import narry
@@ -67,18 +67,18 @@ proc run() {.raises: ArrayError.} =
   echo "chance | 400 formulas of ", steps, " steps, the same bits at ", points, " points"
 
   # the two ways to paint
-  var colours: seq[float] = @[]
-  for i in 0 ..< shades: (colours.add float(i mod 256); colours.add float(255 - i mod 256); colours.add float((7 * i) mod 256))
-  let palette = reshape(asarray(colours), [shades, 3])
+  var colors: seq[float] = @[]
+  for i in 0 ..< shades: (colors.add float(i mod 256); colors.add float(255 - i mod 256); colors.add float((7 * i) mod 256))
+  let palette = reshape(asarray(colors), [shades, 3])
   for text in ["sin(x) * cos(y)", "1/x", "log(x)", "x^2 - y^2", "5", "1/(x-x)", "sqrt(1 - x^2)", "e^(9r)", "-3 - r"]:
     let w = Window(x: 0.0, y: 0.0, width: 8.0)
     let h = ways.overArrays(parse(text), w.across(80), w.down(60, 80))
     let s = scaleOf(h)
-    let each = toFloats(vectorize(paint(s, colours, 80), h[_ .. ^2, _ .. ^2], h[_ .. ^2, 1 .. _], h[1 .. _, _ .. ^2]))
+    let each = toFloats(vectorize(paint(s, colors, 80), h[_ .. ^2, _ .. ^2], h[_ .. ^2, 1 .. _], h[1 .. _, _ .. ^2]))
     let whole = toFloats(picture.overArrays(h, s, palette))
     for i in 0 ..< each.len:
       doAssert each[i] == whole[3 * i] * 65536.0 + whole[3 * i + 1] * 256.0 + whole[3 * i + 2], text
-  echo "paint | 9 landscapes of 4,800 points, the same colours both ways"
+  echo "paint | 9 landscapes of 4,800 points, the same colors both ways"
 
 try: run()
 except ArrayError as e: quit "failed: " & e.msg

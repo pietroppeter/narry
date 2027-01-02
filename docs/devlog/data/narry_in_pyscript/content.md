@@ -40,7 +40,7 @@ narry's Python package also runs in a web page (27 December 2026). It is compile
 
 ## Links
 
-- Data beside this file: `checks.json`, `speed_in_a_page.json`, `speed_native.json`, `learnt.json`; a page to copy, `page.txt`
+- Data beside this file: `checks.json`, `speed_in_a_page.json`, `speed_native.json`, `learned.json`; a page to copy, `page.txt`
 - [The post](https://pietroppeter.github.io/narry/devlog/narry-in-pyscript/)
 - [Arrays on a GPU, from Python](https://pietroppeter.github.io/narry/devlog/arrays-on-a-gpu-from-python/)
 - [PEP 783](https://peps.python.org/pep-0783/)

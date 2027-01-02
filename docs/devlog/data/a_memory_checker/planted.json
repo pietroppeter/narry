@@ -132,7 +132,7 @@
    }
   },
   {
-   "name": "neighbour",
+   "name": "neighbor",
    "what": "A diagonal starts one number too far",
    "tools": {
     "the tests alone": {

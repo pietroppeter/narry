@@ -41,7 +41,7 @@ type Settled* = object
   church*: int
 
 proc settle*(l: Land; rng: RandomState; families: int): Settled {.raises: ArrayError.} =
-  ## The council: a place is good when it is flat, dry and near the middle. Families come one at a time, and nobody builds on a neighbour.
+  ## The council: a place is good when it is flat, dry and near the middle. Families come one at a time, and nobody builds on a neighbor.
   let shore = soften(soften(soften(astype(l.water, dtFloat64))))
   let far = (l.x + 0.10) ^ 2 + (l.y + 0.05) ^ 2
   var wish = where(shore > 0.01, 0.0, exp(-6.0 * steepness(l)) * exp(-far / 0.16))
@@ -57,7 +57,7 @@ proc settle*(l: Land; rng: RandomState; families: int): Settled {.raises: ArrayE
     free = where(away(l, post) < 0.125, 0.0, free)
   Settled(wish: wish, homes: asarray(homes), church: church)
 
-proc levelled*(l: Land; s: Settled): Land {.raises: ArrayError.} =
+proc leveled*(l: Land; s: Settled): Land {.raises: ArrayError.} =
   ## The digger: the land under each house becomes flat, at the height of its middle.
   let built = concat([asarray([s.church]), s.homes])
   let (x, y, z) = (take(l.x.reshape([-1]), built), take(l.y.reshape([-1]), built), take(l.z.reshape([-1]), built))
@@ -163,7 +163,7 @@ proc buildTown*(seed: int; families = 24; firs = 190): Town {.raises: ArrayError
   let rng = randomState(seed)
   let wild = survey(rng)
   let s = settle(wild, rng, families)
-  let land = levelled(wild, s)
+  let land = leveled(wild, s)
   var blocked = zeros([posts, posts], dtBool)
   for h in toInts(s.homes): blocked = blocked or (away(land, h) < 0.05)
   let walked = walks(land, blocked, s.church)

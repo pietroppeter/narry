@@ -9,7 +9,7 @@ type Scene* = object
   name*: string         ## how the array is called in the code that is shown
   a*: Toy
   axes*: seq[Axis]
-  colour*: bool         ## the last axis holds the colours of a pixel
+  color*: bool         ## the last axis holds the colors of a pixel
   lo*, hi*: int         ## the lowest and the highest item, for the shades
   legend*: string       ## what an item is, written under every drawing
 
@@ -27,10 +27,10 @@ proc picture*(s: Scene; choice: seq[int]): Picture =
   for axis in 0 ..< choice.len:
     if choice[axis] == all: axes.add s.axes[axis]
   result = Picture(a: s.part(choice), axes: axes, look: lkShade, tint: -1, lo: s.lo, hi: s.hi, legend: s.legend, sel: -1)
-  if s.colour:
-    if choice[^1] == all: result.look = lkColour
+  if s.color:
+    if choice[^1] == all: result.look = lkColor
     else:
-      result.look = lkGrey
+      result.look = lkGray
       result.tint = choice[^1]
 
 proc codeText*(s: Scene; choice: seq[int]): string =
@@ -63,9 +63,9 @@ proc words*(s: Scene; choice: seq[int]): string =
 proc numbered(name, one: string): Axis = Axis(name: name, one: one, labels: @[])
 
 proc clipScene*(): Scene =
-  Scene(name: "clip", a: clip(), colour: true,
+  Scene(name: "clip", a: clip(), color: true,
         axes: @[numbered("frames", "frame"), numbered("rows", "row"), numbered("columns", "column"),
-                Axis(name: "colours", one: "colour", labels: @["red", "green", "blue"])])
+                Axis(name: "colors", one: "color", labels: @["red", "green", "blue"])])
 
 proc roomScene*(): Scene =
   let air = room()
@@ -74,7 +74,7 @@ proc roomScene*(): Scene =
   for i in 0 ..< air.buffer.items.len:
     lo = min(lo, air.buffer.items[i])
     hi = max(hi, air.buffer.items[i])
-  Scene(name: "room", a: air, colour: false, lo: lo, hi: hi,
+  Scene(name: "room", a: air, color: false, lo: lo, hi: hi,
         legend: "degrees Celsius: the stronger the blue, the warmer\nheater: bottom left. window: right wall, in the first slice",
         axes: @[Axis(name: "moments", one: "moment", labels: @moments),
                 Axis(name: "slices", one: "slice", labels: @slices),
@@ -83,4 +83,4 @@ proc roomScene*(): Scene =
 
 proc pictureAxes*(): seq[Axis] =
   @[numbered("rows", "row"), numbered("columns", "column"),
-    Axis(name: "colours", one: "colour", labels: @["red", "green", "blue"])]
+    Axis(name: "colors", one: "color", labels: @["red", "green", "blue"])]

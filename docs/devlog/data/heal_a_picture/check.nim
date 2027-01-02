@@ -20,7 +20,7 @@ proc same(a: seq[float]; b: seq[float]): bool =
 proc checkHeal*(): string {.raises: ArrayError.} =
   let truth = scene()
   # the loops, turn by turn: the scratches reach the edges of the picture, the grains its corners
-  let masks = @[disc(30.0, 72.0, 7.0), scratch(), grains(0.9, 1)]
+  let masks = @[disk(30.0, 72.0, 7.0), scratch(), grains(0.9, 1)]
   for k in 0 ..< masks.len:
     var p = lose(truth, masks[k])
     var q = toFloats(p)
@@ -54,7 +54,7 @@ proc checkHeal*(): string {.raises: ArrayError.} =
   sure turns == healed.closing and same(toFloats(taped), toFloats(healed.closed)), "the tape"
   # a slope heals to itself, and nothing healed is darker or lighter than what was there
   let slope = 0.2 + 0.01 * expandDims(arange(20), 1) + 0.02 * arange(20)
-  let gap = disc(9.0, 10.0, 5.0, @[20, 20])
+  let gap = disk(9.0, 10.0, 5.0, @[20, 20])
   sure toFloat(max(abs(heal(lose(slope, gap), still = 1e-13).settled - slope))) < 1e-10, "a slope"
   let known = small[not hole]
   sure toBool(max(healed.settled) <= max(known)) and toBool(min(healed.settled) >= min(known)), "the range"

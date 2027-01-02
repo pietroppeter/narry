@@ -26,10 +26,10 @@
           "post": "the-plan-for-the-library"
         },
         {
-          "id": "neighbours",
+          "id": "neighbors",
           "kind": "research",
           "title": "Who does this elsewhere",
-          "gives": "The libraries of other languages and of Nim, their people, and what they learnt.",
+          "gives": "The libraries of other languages and of Nim, their people, and what they learned.",
           "what": "An article in depth, from primary sources: what exists in Nim and in other languages, how users type it, what was tried and left. It ends with what it changes for the library.",
           "done_when": "Every claim links its source, and the plan is changed by what was found.",
           "status": "planned"
@@ -41,14 +41,14 @@
           "gives": "The right answers, asked of the reference and kept in the repository.",
           "what": "The project whose answers are right is pinned in reference/PIN; a script asks it and writes the cases, and a program compares, on every target. It tests itself first: it must fail on a wrong value.",
           "done_when": "The comparison runs in CI on every target, and fails when a stored value is changed.",
-          "needs": ["neighbours"],
+          "needs": ["neighbors"],
           "status": "planned"
         },
         {
           "id": "look",
           "kind": "tooling",
           "title": "A look of its own",
-          "gives": "The name, the mark, the colours and the icon of the site.",
+          "gives": "The name, the mark, the colors and the icon of the site.",
           "what": "The site begins in narry's look. This step proposes a few others as data (`nbLookSpecimen`), Pietro chooses, and docs/theme.nim takes it.",
           "done_when": "Pietro has chosen among looks seen on a phone.",
           "status": "planned"
@@ -60,7 +60,7 @@
           "gives": "The proof, a look back, and the split into phases.",
           "what": "The post that ends the phase: the milestone with its proof run on the page, the steps and side quests, what went well and what was messy, the human decisions, and the next phase with its goal, its milestone and its plan step.",
           "done_when": "The proof runs on the page and the next phase has its plan step.",
-          "needs": ["plan-0", "neighbours", "referee"],
+          "needs": ["plan-0", "neighbors", "referee"],
           "status": "planned"
         }
       ]

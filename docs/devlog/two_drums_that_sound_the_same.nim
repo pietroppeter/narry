@@ -99,7 +99,7 @@ nbText: """
 Two drums, each a flat skin held still along its edge. **Press one anywhere** to hit it there. The skin moves (purple is up, blue is down, sixty times slower than the sound), and the bars below show
 which tones that hit made: those of A point up, those of B point down.
 
-All of it is computed in your browser, by the program of this post: it is written in Nim with narry, the array library this site is about, and compiled to JavaScript. It puts 189 points on each drum, joins each to its neighbours, and finds the drum's tones with
+All of it is computed in your browser, by the program of this post: it is written in Nim with narry, the array library this site is about, and compiled to JavaScript. It puts 189 points on each drum, joins each to its neighbors, and finds the drum's tones with
 narry's `eigh`, named after NumPy's. The sound of a hit adds up the 40 lowest tones, each as loud as the spot makes it, and lets each die away.
 """
 
@@ -117,7 +117,7 @@ drum and the spot, so a hit is one matrix product:
 The 40 lowest tones are played. The lowest is tuned to 196 hertz, the G string of a violin, and high tones die sooner than low ones. Both are our choices: a drum of the
 theory would ring for ever.
 
-**3. The moving skin** is another matrix product, twenty times a second, and each tile takes its colour from its height:
+**3. The moving skin** is another matrix product, twenty times a second, and each tile takes its color from its height:
 """ & codeOf("strike.nim", "shapeAt") & """
 
 **References**: the pair is the one of C. Gordon, D. Webb and S. Wolpert, *One cannot hear the shape of a drum*, 1992, with the folding rules listed by
@@ -177,11 +177,11 @@ The picture of the folds walks through the triangles in the same order:
 nbText: """
 ## A drum as a table
 
-To compute with a skin, keep only some of its points, on a grid, each joined to its neighbours. A point that is higher than its neighbours is pulled down by them, and the pull is
+To compute with a skin, keep only some of its points, on a grid, each joined to its neighbors. A point that is higher than its neighbors is pulled down by them, and the pull is
 
-> 4 times its own height, minus the heights of its four neighbours.
+> 4 times its own height, minus the heights of its four neighbors.
 
-A point on the edge does not move, so it counts as height 0. Write this for every point and you have a table: 4 on the diagonal, −1 for each pair of neighbours, and 0 everywhere else.
+A point on the edge does not move, so it counts as height 0. Write this for every point and you have a table: 4 on the diagonal, −1 for each pair of neighbors, and 0 everywhere else.
 
 Multiply the table by the heights of all the points, and you get the pull on each of them. A mode is a shape that this product only makes larger or smaller: every point is pulled in proportion to its own height, so all of them swing together, at one pitch. Such a shape is an
 **eigenvector** of the table and the factor is its **eigenvalue**. The pitch is the square root of the eigenvalue. (Kac used the eigenvalues themselves as the list, and so do the tables below.)
@@ -196,7 +196,7 @@ The tones come from this table with one call: `tones`, used below, is narry's `e
 
 let (tinyA, tinyB) = (sevens(0, 2), sevens(1, 2))
 
-nbSvg netting(tinyA, tinyB, ["Drum A", "Drum B"]), "The smallest pair. Blue points can move, and a thick line joins two that pull each other. In A one point has three neighbours and there is a pair beside it. In B five points stand in a line and one is alone."
+nbSvg netting(tinyA, tinyB, ["Drum A", "Drum B"]), "The smallest pair. Blue points can move, and a thick line joins two that pull each other. In A one point has three neighbors and there is a pair beside it. In B five points stand in a line and one is alone."
 
 nbCode:
   echo tinyA.table
@@ -221,7 +221,7 @@ that a grid of equal squares cannot follow it. The published values come from Ti
 down.
 
 People have measured the pair as well. In 1994 S. Sridhar and A. Kudrolli built it as two flat metal boxes and sent microwaves in, which obey the same equation. In 1999 C. Even and P. Pieranski stretched films a few
-hundred nanometres thin over two holes of these shapes, and moved them with an electric field. The eigenvalues, counted in units of the lowest:
+hundred nanometers thin over two holes of these shapes, and moved them with an electric field. The eigenvalues, counted in units of the lowest:
 
 {measuredTable}
 In these rows, the two boxes agree with each other within 0.2%, and the two films within about 1%.
@@ -247,7 +247,7 @@ different signs. The computer finds the signs by exactly this walk:
 What comes out moves at the same pitch, because each piece did, and it is still along the edge. So it is a mode of drum B. The same works backwards, so no mode is lost, and the two lists are one list. This way of proving it is called **transplantation**. Peter Buser first used it for other surfaces, and
 with John Conway, Peter Doyle and Klaus-Dieter Semmler he made it short and easy for flat drums.
 
-Cutting, folding and adding work on a grid too. When the grid is folded along a side of a triangle, points land on points and neighbours stay neighbours, so every step can be done point by point, with nothing rounded. That is why the grid drums agree exactly, and it makes the proof something to run. The function `carry` writes the recipe for points instead
+Cutting, folding and adding work on a grid too. When the grid is folded along a side of a triangle, points land on points and neighbors stay neighbors, so every step can be done point by point, with nothing rounded. That is why the grid drums agree exactly, and it makes the proof something to run. The function `carry` writes the recipe for points instead
 of triangles. For each point of B it finds the same place in the three triangles of A that are laid there, and writes 1 or −1 for each of those points. The result is `C`, a table of 0, 1 and −1, with a row for each point of B and a column for each point of A. Multiplied by the heights of a movement of A, it gives the heights of a movement of B. If the recipe is right, then carrying a movement to B and pulling there is the same as pulling in A and then carrying.
 
 The code below ran when this page was built. `sevens(0, 8)` is drum A and `sevens(1, 8)` drum B, with 8 steps of the grid along the short side of a triangle. `7, 1` are the number of triangles and the piece of A to begin with: it is piece 2, because the program counts from 0. `∙` is the matrix product. `carry` itself is in `carry.nim`, in the fold *Everything else this page was built with* at the end:
@@ -325,10 +325,10 @@ nbCode:
 nbText: &"""
 ### The mistake the drums caught
 
-Our first draft of this pair was wrong, and the drums said so. These triangles need a grid with six neighbours for each point, where every other row is shifted by half a step. The two lists of tones came out *nearly* equal: 2.975 and 2.952 for the lowest. For almost any other
+Our first draft of this pair was wrong, and the drums said so. These triangles need a grid with six neighbors for each point, where every other row is shifted by half a step. The two lists of tones came out *nearly* equal: 2.975 and 2.952 for the lowest. For almost any other
 calculation one would call that the grid's error and move on. But these two lists must agree to the last digit or something is broken.
 
-What was broken was the edge. On this grid some edges run half way *between* points, and the first draft let two points pull each other straight through them, across a gap where there is no drum. A point beside such an edge must have its own mirror image, upside down, as its neighbour there. The difference between the two is
+What was broken was the edge. On this grid some edges run half way *between* points, and the first draft let two points pull each other straight through them, across a gap where there is no drum. A point beside such an edge must have its own mirror image, upside down, as its neighbor there. The difference between the two is
 twice the point's own height, so the point is pulled down twice as hard in that direction. That is `cut` in the code of `table` above: one more on the diagonal and no pair.
 
 ## The drum in MATLAB's logo
@@ -354,14 +354,14 @@ with the missing square lying flat on the left.
 """
 
 nbInteractive("membrane", membranePanel(tunedL, 2), """
-**The L as the logo shows it, in the colours of this site.** Two waves give the curved edge of the logo; each one after them pulls the edge down to rest.
+**The L as the logo shows it, in the colors of this site.** Two waves give the curved edge of the logo; each one after them pulls the edge down to rest.
 """)
 
 nbHowMade """
 The tone and the mixture of eight waves are computed when a button is pressed, and the surface adds up the first few of them:
 """ & codeOf("membrane.nim", "mixture", "heights") & """
 
-Each tile of a 20 by 20 floor is drawn at its height, the far ones first so that the near ones cover them, and its colour says how high it is:
+Each tile of a 20 by 20 floor is drawn at its height, the far ones first so that the near ones cover them, and its color says how high it is:
 """ & codeOf("surface.nim", "surface") & &"""
 
 The height, the side it is seen from and the shape of the box are the numbers of MATLAB's example, which stretches the top to 160 above a floor of 200 by 200 and shows heights from −53.4 up. Two of our waves, with the top at 160, go down to

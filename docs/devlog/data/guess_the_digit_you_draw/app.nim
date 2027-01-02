@@ -20,7 +20,7 @@ proc place(e: Element; ev: Event): seq[float] {.importjs: "((e, ev) => { const r
 proc still(e: Element; name: cstring) {.importjs: "#.addEventListener(#, ev => ev.preventDefault(), {passive: false})".}
 proc closestDigit(ev: Event): cstring {.importjs: "((b) => b ? b.dataset.d : '')(#.target.closest('button[data-d]'))".}
 proc plain(svg: cstring): cstring {.importjs: "(#).replace(/[<]style>[^]*?<\\/style>/, '').replace('arr alone', 'arr')".}
-  ## narry's picture without its own colours: inside the page it wears the page's.
+  ## narry's picture without its own colors: inside the page it wears the page's.
 
 proc fill(root: Element) =
   root.innerHTML = cstring("<div class=\"app-touch\">" & board(welcome) & "</div>" &
@@ -42,7 +42,7 @@ proc fill(root: Element) =
     strokes: seq[Stroke]
     drawing = false          # a finger is down
     finger = -1
-    version = 0              # of the drawing: an answer about an older one keeps its colours to itself
+    version = 0              # of the drawing: an answer about an older one keeps its colors to itself
     asked = -1               # the version last sent
     busy = false
     awake = false
@@ -107,7 +107,7 @@ proc fill(root: Element) =
       let n = (await python.call("begin", await digits)).to(int)
       awake = true
       wake.hidden = true
-      status.textContent = cstring(&"Awake after {seconds()} seconds. It has just learnt from {n} digits, here in your browser.")
+      status.textContent = cstring(&"Awake after {seconds()} seconds. It has just learned from {n} digits, here in your browser.")
       tell()
       await look()
     except:

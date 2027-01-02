@@ -1,4 +1,4 @@
-## narry's colours ("Tessere"), as clay. Clay comes out darker under the lamp, so a touch lighter than the page.
+## narry's colors ("Tessere"), as clay. Clay comes out darker under the lamp, so a touch lighter than the page.
 const
   porphyry* = 0x9a4a9f   ## porphyry purple: the Array API
   glass* = 0x2a82b0      ## blue glass: Nim and Nimony

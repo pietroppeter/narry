@@ -11,7 +11,7 @@ nb.usePost()
 nb.builtWith("tools/fits.py", "The script that asks scikit-learn and SciPy, and finds the lowest points.")
 nb.builtWith("tests/test_fits.nim", "The test that reads the files on Nim, on Nimony and in JavaScript.")
 nb.builtWith("reference/scikit_learn/logistic_regression.nim", "Nine logistic regressions: the data, the settings, and both answers.")
-nb.builtWith("reference/scipy/optimize.nim", "SciPy's optimiser on three functions.")
+nb.builtWith("reference/scipy/optimize.nim", "SciPy's optimizer on three functions.")
 nb.builtWith("reference/scipy/special.nim", "Three functions of scipy.special.")
 nb.builtWith("docs/decisions/0067-programs-live-in-examples.md", "The record this post proposes.")
 
@@ -46,7 +46,7 @@ doAssert changedSteps == 0
 
 nbText: """
 narry is an array library for Nim. To find out what it lacks, the next steps write two programs with it: a model of scikit-learn's, with
-the optimiser it needs, and a piece of SciPy. This step makes the answers that the model and its optimiser will be compared with. A Python script, `tools/fits.py`, asked
+the optimizer it needs, and a piece of SciPy. This step makes the answers that the model and its optimizer will be compared with. A Python script, `tools/fits.py`, asked
 scikit-learn and SciPy once, on one computer, and wrote their answers to files that the tests of narry read. narry has no part in making them.
 
 On this page narry does two things: it fits one of the regressions in the plainest way, to show what goes wrong when only scikit-learn's answer is kept, and it computes
@@ -61,7 +61,7 @@ nbNote(&"""
 - **The processor matters about a billion times less.** With other instructions the same fits move by {power(moved)} at most,
   and take the same number of steps. Asked for more digits, one of them moves by {power(closeMoved)}.
 - **The formula is already right.** narry gives scikit-learn's loss at a given point, to the last bit, in all nine. What is left
-  to write is the optimiser.
+  to write is the optimizer.
 - **The two programs will live in `examples/`**, beside the library, and will see only what a user sees
   ([decision 0067](../../decisions/)).
 """, nkDone, "What we found")
@@ -75,14 +75,14 @@ row has a few numbers. The model multiplies each by a **coefficient**, adds them
 **intercept**, and turns the sum into a probability.
 
 To fit is to choose the coefficients. For that there is a **loss**: one number that says how badly some coefficients explain
-the rows. It includes a **penalty** for large coefficients, and scikit-learn calls the strength of that penalty `alpha`. An **optimiser** starts from zero and walks downhill on it, step by step, until it decides to stop.
+the rows. It includes a **penalty** for large coefficients, and scikit-learn calls the strength of that penalty `alpha`. An **optimizer** starts from zero and walks downhill on it, step by step, until it decides to stop.
 
 And that is the trouble for whoever wants to compare. `add(a, b)` has one right answer, and
-[our referee](../the-referee/), the program that compares narry's answers with NumPy's, checks it bit by bit. A walk downhill ends where the walker is satisfied: each optimiser has its own test for being close enough, so two right ones give different numbers.
+[our referee](../the-referee/), the program that compares narry's answers with NumPy's, checks it bit by bit. A walk downhill ends where the walker is satisfied: each optimizer has its own test for being close enough, so two right ones give different numbers.
 
 ## How far from the bottom scikit-learn stops
 
-scikit-learn hands the walk to SciPy's `L-BFGS-B`, an optimiser that remembers its last steps to choose the next one. The slope has one number for each coefficient and one for the intercept: how fast the loss
+scikit-learn hands the walk to SciPy's `L-BFGS-B`, an optimizer that remembers its last steps to choose the next one. The slope has one number for each coefficient and one for the intercept: how fast the loss
 changes with it. `L-BFGS-B` stops when the largest of them, without its sign, is not above `tol`, 0.0001 unless you say otherwise, or when the loss
 has nearly stopped falling. We fitted nine small regressions, of 40 to 60 rows with two or three numbers each, drawn at random, and measured the distance between where it stopped and the lowest point, first with its defaults and
 then with `tol` 1e-8 and up to 1,000 steps in place of 100:
@@ -172,8 +172,8 @@ nbCode:
   echo "from the lowest point:      ", away(w, lowest)
 
 doAssert away(w, stopped) > 1e-4 and away(w, lowest) < 1e-14
-nbSvg(walkChart(@[Trace(name: "from scikit-learn's answer", colour: 0, points: toScikit),
-                  Trace(name: "from the lowest point", colour: 1, points: toLowest)],
+nbSvg(walkChart(@[Trace(name: "from scikit-learn's answer", color: 0, points: toScikit),
+                  Trace(name: "from the lowest point", color: 1, points: toLowest)],
                 "The distance of our walk from two answers. From scikit-learn's it falls to about 4e-4 and stays there. From the lowest point it falls to about 1e-16."),
       "How far our walk is from each answer, after every fourth step. Each label is ten thousand times smaller than the one above. **Measured from scikit-learn's answer, the walk seems to get stuck.** It did not: it went past it, to the lowest point.")
 
@@ -191,11 +191,11 @@ Going down the slope in steps of one size is gradient descent, which any textboo
 
 nbText: &"""
 With scikit-learn's coefficients alone, we would have looked for a mistake that is not there. Or we would have allowed a difference of one in a thousand,
-and then a real mistake in the fourth digit would pass. With the lowest point beside it, an optimiser can be asked for ten
+and then a real mistake in the fourth digit would pass. With the lowest point beside it, an optimizer can be asked for ten
 digits.
 
 scikit-learn's own numbers still say something the lowest point cannot: what a user of scikit-learn gets, and in how many steps.
-So both stay. How close to each of the two a fit must be is not in the files: the research [How an optimiser stops](../how-an-optimiser-stops/) discusses it, and each
+So both stay. How close to each of the two a fit must be is not in the files: the research [How an optimizer stops](../how-an-optimiser-stops/) discusses it, and each
 test states its own limit. That research, which ran beside this step, asked for three more answers, and each fit has them:
 
 - **why scikit-learn stopped**: the slope was small, the loss had stopped falling, or it ran out of steps. The last one is not an answer, and nothing should be compared with it;
@@ -252,7 +252,7 @@ block:
 {table}
 - **The steps never changed**: on every row each fit and each walk took as many as before.
 - **The lowest points never changed**, not by a bit: 50 digits leave no room for a processor.
-- **At the defaults, other instructions move a fit about a billion times less than its distance from the lowest point.** What separates two correct optimisers there is where they stop, not the machine.
+- **At the defaults, other instructions move a fit about a billion times less than its distance from the lowest point.** What separates two correct optimizers there is where they stop, not the machine.
 - **Asked for more digits, the machine is felt**: one fit moves by {power(closeMoved)}. A step of that size near the bottom changes the loss by less than its last digit, so
   the walk cannot tell which way is down. It happens in the three rows where OpenBLAS uses all that this machine has.
 - **SciPy's walks on functions without data move more** than the fits at the defaults, up to {power(descents)}. Two of the three end in a flat valley, and we
@@ -280,7 +280,7 @@ cut to fit a phone. A line gives a name, a dtype, a shape (`-` for a single numb
 {excerpt}
 ## What can be checked today
 
-There is no optimiser yet, and still most of a regression can be compared. Each case has one more point, `at`, which is no answer to
+There is no optimizer yet, and still most of a regression can be compared. Each case has one more point, `at`, which is no answer to
 anything, with scikit-learn's loss and slope there. If a fit goes wrong later, this says whether the formula or
 the walk is to blame. The whole formula, for the case above:
 """
@@ -304,12 +304,12 @@ nine**; slopes and probabilities differ in the sixteenth digit.
 
 ## Where the programs will live
 
-The regression, its optimiser and the piece of SciPy, for which [one is recommended](../which-piece-of-scipy/) and not yet chosen, are not parts of the library. Before anyone writes them they need a place.
+The regression, its optimizer and the piece of SciPy, for which [one is recommended](../which-piece-of-scipy/) and not yet chosen, are not parts of the library. Before anyone writes them they need a place.
 
 | Place | For | Against |
 | --- | --- | --- |
 | Inside `src/` | Nothing to set up | Shipped and supported like the library, and it can reach inside, which hides the gaps we look for |
-| In a post's folder | As side quests do | A post is not changed after its date, and the regression needs the optimiser, which another post will build |
+| In a post's folder | As side quests do | A post is not changed after its date, and the regression needs the optimizer, which another post will build |
 | A repository of their own | Where a real port would live | Today each gap found takes two pull requests in two places |
 | **`examples/`, here** | One pull request adds a function and uses it. CI compiles both | It must be kept from using narry's internal modules: that is a rule, below |
 

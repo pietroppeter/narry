@@ -455,7 +455,7 @@ Nim compiler that is being written:
 {readFile(here / "targets.txt").strip}
 ```
 
-The figure was pressed in a headless Chromium at a phone's width, in the light and the dark colours of the page, and not in
+The figure was pressed in a headless Chromium at a phone's width, in the light and the dark colors of the page, and not in
 other browsers. The toy holds whole numbers in two dimensions and nothing else: it is here
 to be read, and it is not the library.
 """

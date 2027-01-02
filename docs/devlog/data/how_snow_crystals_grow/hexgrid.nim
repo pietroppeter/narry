@@ -1,15 +1,15 @@
 ## A floor of six-sided tiles kept in a square array, for every model of the post How snow crystals grow: a tile's six
-## neighbours, and how far each tile is from the middle. Rows lean, so the neighbours of (row, col) are the two beside it,
+## neighbors, and how far each tile is from the middle. Rows lean, so the neighbors of (row, col) are the two beside it,
 ## the two under and over it, and (row + 1, col - 1) and (row - 1, col + 1).
 import narry
 
 proc around*(x: Array): Array {.raises: ArrayError.} =
-  ## The sum of the six neighbours of every tile. The floor has no edge: it goes around, as `roll` does.
+  ## The sum of the six neighbors of every tile. The floor has no edge: it goes around, as `roll` does.
   result = roll(x, 1, 0) + roll(x, -1, 0) + roll(x, 1, 1) + roll(x, -1, 1) +
            roll(roll(x, 1, 0), -1, 1) + roll(roll(x, -1, 0), 1, 1)
 
-proc neighbours*(ice: Array): Array {.raises: ArrayError.} =
-  ## How many of its six neighbours are ice, for every tile.
+proc neighbors*(ice: Array): Array {.raises: ArrayError.} =
+  ## How many of its six neighbors are ice, for every tile.
   result = around(astype(ice, dtInt64))
 
 proc tilesFromMiddle*(edge: int; backend = defaultBackend): Array {.raises: ArrayError.} =

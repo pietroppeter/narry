@@ -1,7 +1,7 @@
 ## From a text to a crystal, for the post How snow crystals grow: the twelve kinds of weather that a text draws, seen as rings around the crystal
 ## that grows in them. The crystal is the one of the post narry 0.1 (`flake.nim` there): Reiter's model, where the air and the extra water
 ## change as the tips get farther from the middle. This file only shows what that program does.
-## No colours here: classes, and docs/theme.nim has their rules (`.snow`).
+## No colors here: classes, and docs/theme.nim has their rules (`.snow`).
 import std/[math, strutils]
 import narry
 import ../narry_0_1/flake except around
@@ -25,19 +25,19 @@ func kindOf*(f: Flake): int =
 
 func d(x: float; digits = 1): string = formatFloat(x, ffDecimal, digits)
 
-func damp(vapour: float): string =
-  ## How strong the colour of an amount of water in the air is: 0.36 is the driest weather there is, and 0.6 the dampest.
-  d(0.06 + 0.74 * (vapour - 0.36) / 0.24, 2)
+func damp(vapor: float): string =
+  ## How strong the color of an amount of water in the air is: 0.36 is the driest weather there is, and 0.6 the dampest.
+  d(0.06 + 0.74 * (vapor - 0.36) / 0.24, 2)
 
 func rings(w: Weather; now: int): string =
-  ## Twelve rings with six sides, the outermost first, each as strong in colour as its air is damp. The ring `now` has an outline.
+  ## Twelve rings with six sides, the outermost first, each as strong in color as its air is damp. The ring `now` has an outline.
   func ring(k: int; class, more: string): string =
     let r = reached * float(k + 1) * pitch
     let tall = r * sqrt(3.0) / 2.0
     "<path class=\"" & class & "\"" & more & " d=\"M" & d(r) & " 0L" & d(r / 2) & " " & d(tall) & "L" & d(-r / 2) & " " & d(tall) & "L" & d(-r) & " 0L" &
       d(-r / 2) & " " & d(-tall) & "L" & d(r / 2) & " " & d(-tall) & "Z\"/>"
   for k in countdown(kinds - 1, 0):
-    result.add ring(k, "snow-sky", "") & ring(k, "snow-damp", " fill-opacity=\"" & damp(w.vapour[k]) & "\"")
+    result.add ring(k, "snow-sky", "") & ring(k, "snow-damp", " fill-opacity=\"" & damp(w.vapor[k]) & "\"")
   if now >= 0: result.add ring(now, "snow-now", "")
 
 func bars(w: Weather; now: int): string =
@@ -48,9 +48,9 @@ func bars(w: Weather; now: int): string =
   result.add "<text class=\"snow-name\" x=\"4\" y=\"358\">how damp the air is</text><text class=\"snow-name\" x=\"4\" y=\"434\">extra water for the ice, in thousandths, each step</text>"
   for k in 0 ..< kinds:
     let x = left + float(k) * wide
-    let (up, more) = (4.0 + 30.0 * (w.vapour[k] - 0.36) / 0.24, 2.0 + 18.0 * w.extra[k] / 0.0025)
-    result.add "<rect class=\"snow-damp\" fill-opacity=\"" & damp(w.vapour[k]) & "\" x=\"" & d(x + 4) & "\" y=\"" & d(405 - up) & "\" width=\"" & d(wide - 8) & "\" height=\"" & d(up) & "\"/>" &
-      "<text x=\"" & d(x + wide / 2) & "\" y=\"417\" text-anchor=\"middle\">" & d(w.vapour[k], 2)[1 .. ^1] & "</text>" &
+    let (up, more) = (4.0 + 30.0 * (w.vapor[k] - 0.36) / 0.24, 2.0 + 18.0 * w.extra[k] / 0.0025)
+    result.add "<rect class=\"snow-damp\" fill-opacity=\"" & damp(w.vapor[k]) & "\" x=\"" & d(x + 4) & "\" y=\"" & d(405 - up) & "\" width=\"" & d(wide - 8) & "\" height=\"" & d(up) & "\"/>" &
+      "<text x=\"" & d(x + wide / 2) & "\" y=\"417\" text-anchor=\"middle\">" & d(w.vapor[k], 2)[1 .. ^1] & "</text>" &
       "<rect class=\"snow-extra\" x=\"" & d(x + 4) & "\" y=\"" & d(460 - more) & "\" width=\"" & d(wide - 8) & "\" height=\"" & d(more) & "\"/>" &
       "<text x=\"" & d(x + wide / 2) & "\" y=\"472\" text-anchor=\"middle\">" & d(w.extra[k] * 1000, 1) & "</text>"
 

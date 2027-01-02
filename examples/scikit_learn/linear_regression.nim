@@ -6,7 +6,7 @@
 ## echo line.coef, " ", line.intercept, " ", line.score(X, y)
 ## ```
 ##
-## `fit` gives back the fitted model (decision 0078). Names are scikit-learn's in camelCase, without the underscore at the end of what was learnt.
+## `fit` gives back the fitted model (decision 0078). Names are scikit-learn's in camelCase, without the underscore at the end of what was learned.
 import narry
 import ../scipy/linalg
 import checks
@@ -18,7 +18,7 @@ type
     tol*: float               ## columns that add less than this beside the most useful direction count as nothing
 
   FittedLinearRegression* = object
-    ## What a regression has learnt. Made by `fit`.
+    ## What a regression has learned. Made by `fit`.
     settings*: LinearRegression
     coef*: Array              ## a number for each column of X; for a `y` with several columns, a row of them for each
     intercept*: Array         ## what is added to every row; one for each column of `y`, or 0
@@ -26,7 +26,7 @@ type
     singular*: Array          ## the singular values of X, without its means
 
 proc linearRegression*(fitIntercept = true; tol = 1e-6): LinearRegression =
-  ## A regression that has not learnt yet, with scikit-learn's options and defaults.
+  ## A regression that has not learned yet, with scikit-learn's options and defaults.
   LinearRegression(fitIntercept: fitIntercept, tol: tol)
 
 proc fit*(s: LinearRegression; X, y: Array): FittedLinearRegression {.raises: ArrayError.} =

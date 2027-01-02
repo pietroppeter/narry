@@ -52,7 +52,7 @@ This is the program behind the first button, whole:
 {snow}
 ```
 
-The crystal grows on a floor of six-sided tiles, and `picture` colours a tile for each number of a table. Each tile holds some water (the array `air`), and a tile with 1 or more is ice. At every step the ice and the tiles that touch it keep their water and get a little more (`added`), and the water of the other tiles spreads to their neighbours. That is Clifford Reiter's model of 2005, told in [How snow crystals grow](../how-snow-crystals-grow/). The program there is in Nim, and its lines are nearly the same as these.
+The crystal grows on a floor of six-sided tiles, and `picture` colors a tile for each number of a table. Each tile holds some water (the array `air`), and a tile with 1 or more is ice. At every step the ice and the tiles that touch it keep their water and get a little more (`added`), and the water of the other tiles spreads to their neighbors. That is Clifford Reiter's model of 2005, told in [How snow crystals grow](../how-snow-crystals-grow/). The program there is in Nim, and its lines are nearly the same as these.
 
 The word `yield` makes the picture move. A function with `yield` in it does not run to its end: it gives one picture, waits, and goes on when somebody asks for the next. The last line, `growing()`, is what the page asks, up to twenty times a second.
 
@@ -101,7 +101,7 @@ From one picture of the crystal to the next there are five steps of the model. T
 """
 
 nbHowMade """
-narry's wheel (the file with a package) for Pyodide comes from [narry in PyScript](../narry-in-pyscript/). `picture` turns numbers into colours with narry itself: a table of 256 colours, and `take` with a position for each tile. The page puts them on a canvas. For hexagons it moves each row half a tile further right than the one above.
+narry's wheel (the file with a package) for Pyodide comes from [narry in PyScript](../narry-in-pyscript/). `picture` turns numbers into colors with narry itself: a table of 256 colors, and `take` with a position for each tile. The page puts them on a canvas. For hexagons it moves each row half a tile further right than the one above.
 
 The file `playground.py`, in the list at the end of this page, has all that Python knows of the page.
 """
@@ -112,9 +112,9 @@ nbText: """
 - **Nothing was missing to write the seven programs.** They use `roll`, `where`, masks, complex numbers, random numbers and `eigh`, and none of them needed a way around something that narry lacks.
 - **One thing was missing to show them.** To put an array in a picture its numbers must leave narry as bytes. With NumPy that is easy, but NumPy is not in this page, and narry has no public way of its own, so the playground calls a private method. Python's own words for it are `bytes(x)` and `memoryview(x)`. Such a public way is now one of the things to look at in a planned piece of research, *The ways to offer a library to Python*, on the [roadmap](../../roadmap/), the list of the project's work.
 - **A page that runs Python does it in a worker.** That is now a rule for the next pages, in [the rules](../../agents/) that the coding agents who build narry follow, and `pyworker.nim` is the module that does it.
-- **What was checked, and where.** Every program ran in Chrome at the width of an iPhone, in Safari 27.2 on a Mac, and in Safari 18.5 on the iPhone simulator that comes with Apple's tools. In the last two, the check also photographed a picture of each program and counted its colours, to be sure that something was drawn. A program that never ends was stopped in all three. Not tried: a real phone, and Firefox.
+- **What was checked, and where.** Every program ran in Chrome at the width of an iPhone, in Safari 27.2 on a Mac, and in Safari 18.5 on the iPhone simulator that comes with Apple's tools. In the last two, the check also photographed a picture of each program and counted its colors, to be sure that something was drawn. A program that never ends was stopped in all three. Not tried: a real phone, and Firefox.
 - **Safari on a machine without a GPU leaves a canvas blank, and says nothing.** A canvas is the part of a page where a program paints a picture. We tried the page in Safari on a Mac that GitHub lends for tests, which has no GPU. Python ran, the page counted its pictures, and the screen stayed empty. Even one plain rectangle was not drawn there. A canvas made with the option `willReadFrequently` is kept in ordinary memory, and Safari draws it on that Mac too. The page only paints small pictures, so it asks for that. The page's own count of pictures had not shown that the screen was empty. That is why the check photographs the screen.
-- **The colours of the program lie under the box you type in.** A box for typing has one colour for all its letters. So its own letters are invisible, and the same text lies under it in colours, less than half a point away on the simulated iPhone (a point is what a page there calls a pixel). It is a module of its own, `docs/playground/pyeditor.nim`, for the other pages where a reader types Python.
+- **The colors of the program lie under the box you type in.** A box for typing has one color for all its letters. So its own letters are invisible, and the same text lies under it in colors, less than half a point away on the simulated iPhone (a point is what a page there calls a pixel). It is a module of its own, `docs/playground/pyeditor.nim`, for the other pages where a reader types Python.
 
 ## Sources
 

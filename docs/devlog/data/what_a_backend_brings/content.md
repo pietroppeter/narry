@@ -32,7 +32,7 @@ scikit-learn and SciPy can compute on arrays that are not NumPy's. On a GPU that
 
 ## Not known
 
-- Whether some organisation uses scikit-learn or SciPy on another array: we found none that says so.
+- Whether some organization uses scikit-learn or SciPy on another array: we found none that says so.
 - How much of the slow product is the order of the loop.
 - NumPy with MKL was not tried; NVIDIA's customers' pages were not read.
 

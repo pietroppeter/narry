@@ -125,7 +125,7 @@ priv fn build_scene(path: str) -> bloodshot.Scene<Film> needs { std.sys.Fs, bloo
     let texts: Vec<str> = []
     let sizes: Vec<f32> = []
     let faces: Vec<u8> = []
-    // Measure every label in the real font, so Nim can centre text.
+    // Measure every label in the real font, so Nim can center text.
     for i in 0..n_labels {
         let st = style(i)
         let text = label(i)

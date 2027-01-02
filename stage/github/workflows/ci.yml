@@ -78,7 +78,7 @@ jobs:
         run: nim r --hints:off tools/agentfiles.nim
       - name: The human decisions
         run: nim r --hints:off tools/humandecisions.nim --check
-      - name: No HTML, styles or colours in the pages
+      - name: No HTML, styles or colors in the pages
         run: nim r tools/drift.nim --fail --allow:docs/theme.nim --allow:docs/blocks.nim docs/
       - name: Assemble site
         run: |
@@ -98,7 +98,7 @@ jobs:
 
       # Runs on main do not wait for each other, so an older one could finish last: only the run of
       # main's newest commit deploys (its site holds the older commit too). It is asked here and not
-      # in the job deploy: an older run that got that far cancelled the newer one's deploy, and then
+      # in the job deploy: an older run that got that far canceled the newer one's deploy, and then
       # stopped, and neither was published (31 December 2026).
       - name: Still the newest commit of main
         id: newest

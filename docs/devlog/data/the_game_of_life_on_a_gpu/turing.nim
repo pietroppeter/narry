@@ -9,7 +9,7 @@ when compiles(bkGpu): import narry/backends/gpu except emptyGpuArray
 type Row = ptr UncheckedArray[uint32]
 
 template three(before, x, after: uint32): (uint32, uint32) =
-  ## 32 cells with their left and right neighbours, counted.
+  ## 32 cells with their left and right neighbors, counted.
   let left = (x shl 1) or (before shr 31)
   let right = (x shr 1) or (after shl 31)
   (left xor x xor right, (left and x) or (right and (left xor x)))

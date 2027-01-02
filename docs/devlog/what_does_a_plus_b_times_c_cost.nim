@@ -163,12 +163,12 @@ library does.
 nbText: code("loops.nim", "proc oneLoop(", "proc twoLoops(")
 
 nbSvg(barChart(@[
-  Bar(name: "one loop", value: oneLoopC, colour: 1),
-  Bar(name: "two loops: a new temporary, a new answer", value: twoLoopsC, colour: 0),
-  Bar(name: "two loops: the sum written over the temporary", value: at("loops", "C", million, "two_loops_in_place"), colour: 2),
-  Bar(name: "two loops, 1024 items at a time", value: at("loops", "C", million, "in_blocks"), colour: 2),
-  Bar(name: "two loops, no new memory at all", value: at("loops", "C", million, "two_loops_into"), colour: 2),
-  Bar(name: "one loop, no new memory at all", value: at("loops", "C", million, "one_loop_into"), colour: 1)],
+  Bar(name: "one loop", value: oneLoopC, color: 1),
+  Bar(name: "two loops: a new temporary, a new answer", value: twoLoopsC, color: 0),
+  Bar(name: "two loops: the sum written over the temporary", value: at("loops", "C", million, "two_loops_in_place"), color: 2),
+  Bar(name: "two loops, 1024 items at a time", value: at("loops", "C", million, "in_blocks"), color: 2),
+  Bar(name: "two loops, no new memory at all", value: at("loops", "C", million, "two_loops_into"), color: 2),
+  Bar(name: "one loop, no new memory at all", value: at("loops", "C", million, "one_loop_into"), color: 1)],
   "nanoseconds an item, a million float64, on C",
   "Bar chart: a plus b times c by hand on C, six ways, in nanoseconds an item"),
   &"**`a + b * c` by hand, on C, a million items.** The first two bars are the question: {ns(oneLoopC)} ns an item for the loop, {ns(twoLoopsC)} for what a library does, {times(twoLoopsC, oneLoopC)} times as much. The other bars take the difference apart.")
@@ -251,11 +251,11 @@ float64, and with NumPy {target("library", "NumPy")["target"].getStr.split(" ")[
 """
 
 nbSvg(barChart(@[
-  Bar(name: "by hand: one loop", value: oneLoopC, colour: 1),
-  Bar(name: "by hand: two loops, a temporary", value: twoLoopsC, colour: 0),
-  Bar(name: "narry: a + b * c", value: libraryC, colour: 2),
-  Bar(name: "narry: t = b * c, then t += a", value: at("library", "C", million, "in_place"), colour: 2),
-  Bar(name: "NumPy: a + b * c", value: numpyC, colour: 1)],
+  Bar(name: "by hand: one loop", value: oneLoopC, color: 1),
+  Bar(name: "by hand: two loops, a temporary", value: twoLoopsC, color: 0),
+  Bar(name: "narry: a + b * c", value: libraryC, color: 2),
+  Bar(name: "narry: t = b * c, then t += a", value: at("library", "C", million, "in_place"), color: 2),
+  Bar(name: "NumPy: a + b * c", value: numpyC, color: 1)],
   "nanoseconds an item, a million float64, on C",
   "Bar chart: a plus b times c in narry and NumPy beside the loops by hand, in nanoseconds an item"),
   &"**The libraries, on C, a million items.** narry takes {ns(libraryC)} ns an item: {times(libraryC, twoLoopsC)} times the two loops by hand, {times(libraryC, oneLoopC)} times the one loop. NumPy takes {ns(numpyC)}.")
@@ -289,7 +289,7 @@ left it to *Faster loops*; this is its measurement.
 
 ### On ten items
 
-A million numbers is one end. The other end is a handful: a point, a colour, a row of a
+A million numbers is one end. The other end is a handful: a point, a color, a row of a
 small matrix. The post [How NumPy started](../how-numpy-started/) tells how numarray, an array library
 begun in 2000, was fast on large arrays and slow on small ones, and how Numeric, the library before it, was the
 reverse. SciPy stayed with Numeric, and the speed on small arrays was one of the reasons. Here is the whole expression on ten
@@ -369,11 +369,11 @@ by hand. This is the procedure that changes the names. The rest of the macro, in
 nbText: code("fused.nim", "proc indexed")
 
 nbSvg(barChart(@[
-  Bar(name: "by hand: one loop", value: at("fused", "C", million, "by_hand"), colour: 1),
-  Bar(name: "joined when compiled: fused(a + b * c)", value: at("fused", "C", million, "fused_at_compile_time"), colour: 1),
-  Bar(name: "recorded, run 1024 items at a time", value: at("fused", "C", million, "recorded_in_blocks"), colour: 2),
-  Bar(name: "by hand: two loops, a temporary", value: twoLoopsC, colour: 0),
-  Bar(name: "recorded, run one item at a time", value: at("fused", "C", million, "recorded_per_item"), colour: 0)],
+  Bar(name: "by hand: one loop", value: at("fused", "C", million, "by_hand"), color: 1),
+  Bar(name: "joined when compiled: fused(a + b * c)", value: at("fused", "C", million, "fused_at_compile_time"), color: 1),
+  Bar(name: "recorded, run 1024 items at a time", value: at("fused", "C", million, "recorded_in_blocks"), color: 2),
+  Bar(name: "by hand: two loops, a temporary", value: twoLoopsC, color: 0),
+  Bar(name: "recorded, run one item at a time", value: at("fused", "C", million, "recorded_per_item"), color: 0)],
   "nanoseconds an item, a million float64, on C",
   "Bar chart: three toys that join the loops, beside the loops by hand, in nanoseconds an item"),
   &"**Three ways to get the loop back, on C, a million items.** Recording and running in blocks is as fast as the loop by hand, without a compiler: {ns(blocksC)} ns. Walking the tree for every item is the one way that is worse than the temporary: {ns(perItemC)} ns.")
@@ -453,13 +453,13 @@ And the times, on a million items, compiled by Nimony:
 """
 
 nbSvg(barChart(@[
-  Bar(name: "a + b * c, without the plugin", value: chained(million, "plain_a_plus_b_times_c"), colour: 0),
-  Bar(name: "a + b * c, with it: nothing changes", value: chained(million, "chained_a_plus_b_times_c"), colour: 2),
-  Bar(name: "b * c + a, without the plugin", value: chained(million, "plain_b_times_c_plus_a"), colour: 0),
-  Bar(name: "b * c + a, with it", value: chained(million, "chained_b_times_c_plus_a"), colour: 2),
-  Bar(name: "a * b + c - d, without the plugin", value: chained(million, "plain_three"), colour: 0),
-  Bar(name: "a * b + c - d, with it", value: chained(million, "chained_three"), colour: 2),
-  Bar(name: "by hand on Nimony: one loop for a + b * c", value: at("loops", "C, by Nimony", million, "one_loop"), colour: 1)],
+  Bar(name: "a + b * c, without the plugin", value: chained(million, "plain_a_plus_b_times_c"), color: 0),
+  Bar(name: "a + b * c, with it: nothing changes", value: chained(million, "chained_a_plus_b_times_c"), color: 2),
+  Bar(name: "b * c + a, without the plugin", value: chained(million, "plain_b_times_c_plus_a"), color: 0),
+  Bar(name: "b * c + a, with it", value: chained(million, "chained_b_times_c_plus_a"), color: 2),
+  Bar(name: "a * b + c - d, without the plugin", value: chained(million, "plain_three"), color: 0),
+  Bar(name: "a * b + c - d, with it", value: chained(million, "chained_three"), color: 2),
+  Bar(name: "by hand on Nimony: one loop for a + b * c", value: at("loops", "C, by Nimony", million, "one_loop"), color: 1)],
   "nanoseconds an item, a million float64, C by Nimony",
   "Bar chart: Nimony's avoidtemps plugin on three expressions, with and without, in nanoseconds an item"),
   &"**`avoidtemps` on the toy vectors.** Where it applies it takes away {savedTwo}% of the time of two operations and {savedThree}% of three. It lands where the third bar of the first chart is: no temporary, still one walk for each operation.")

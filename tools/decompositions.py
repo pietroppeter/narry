@@ -78,7 +78,7 @@ def turned(label: str, values, rows: int | None = None) -> np.ndarray:
 
 
 def ring(n: int) -> np.ndarray:
-    """Points in a circle, each tied to its two neighbours: all but one or two values come in pairs."""
+    """Points in a circle, each tied to its two neighbors: all but one or two values come in pairs."""
     return 2 * np.eye(n) - np.roll(np.eye(n), 1, axis=0) - np.roll(np.eye(n), -1, axis=0)
 
 

@@ -1,4 +1,4 @@
-## Internal: the maths functions that the three targets do not spell alike, under one name
+## Internal: the math functions that the three targets do not spell alike, under one name
 ## each. A compatibility module (decision 0006). Nim's `std/math` has no `expm1` and no
 ## `log1p` (Nimony's has both), C and JavaScript each have them in their own library; and
 ## JavaScript's `pow` differs from C's, and from NumPy's, when the base is 1 or -1.

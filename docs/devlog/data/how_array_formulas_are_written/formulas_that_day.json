@@ -87,7 +87,7 @@
   },
   {
    "name": "standardize",
-   "title": "Standardising columns",
+   "title": "Standardizing columns",
    "source": "scikit-learn, `StandardScaler`",
    "link": "https://github.com/scikit-learn/scikit-learn/blob/d7914e8/sklearn/preprocessing/_data.py#L1082",
    "arguments": "X",
@@ -177,7 +177,7 @@
   },
   {
    "name": "central-difference",
-   "title": "A derivative, from the neighbours on both sides",
+   "title": "A derivative, from the neighbors on both sides",
    "source": "a textbook; the inside of `np.gradient`",
    "link": "",
    "arguments": "f, h",
@@ -248,8 +248,8 @@
    "tol": 0
   },
   {
-   "name": "nearest-centre",
-   "title": "The nearest centre of each point",
+   "name": "nearest-center",
+   "title": "The nearest center of each point",
    "source": "scikit-learn, the first half of a k-means step",
    "link": "",
    "arguments": "X, C",
@@ -284,7 +284,7 @@
    "tol": 0
   },
   {
-   "name": "median-centre",
+   "name": "median-center",
    "title": "Subtracting each column's median",
    "source": "scikit-learn, `RobustScaler`",
    "link": "",

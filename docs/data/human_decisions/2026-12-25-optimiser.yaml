@@ -1,4 +1,4 @@
-# Where our optimiser may differ from SciPy's (decision 0075).
+# Where our optimizer may differ from SciPy's (decision 0075).
 - at: 2026-12-25 07:18
   phase: 3
   about: reference

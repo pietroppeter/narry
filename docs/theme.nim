@@ -1,4 +1,4 @@
-## The look of the pages, in one place: fonts, colours, every CSS rule.
+## The look of the pages, in one place: fonts, colors, every CSS rule.
 ##
 ## The look is called **Tessere** (the tiles of a mosaic, in Italian). A mosaic is an array you
 ## can walk on: every tile holds one value, and the picture is all of them. Pietro chose it on
@@ -7,20 +7,20 @@
 ## *dark*, the same floor by candlelight. The header switches them and the browser remembers;
 ## the first visit follows the system.
 ##
-## Six values per mode, and every other colour is mixed from them in the browser, as in
+## Six values per mode, and every other color is mixed from them in the browser, as in
 ## tabelline's pages, so tabelline's tables (`optCssTheme()`) and Bubble Star read them as
 ## they are:
 ##
 ## - paper is marble, ink is basalt;
-## - primary is porphyry purple, the colour of the reference: what is about the Array API
+## - primary is porphyry purple, the color of the reference: what is about the Array API
 ##   standard and NumPy, and what is being built now (it glows);
-## - secondary is blue glass, the library's colour: what is about Nim and Nimony, links and places;
+## - secondary is blue glass, the library's color: what is about Nim and Nimony, links and places;
 ## - warning is gold leaf (never text), success is malachite: how a step went.
 ##
 ## Shape says the kind of thing: three tiles in a row are a place (a section heading); a row of
 ## tiles is a rule (the edge of the masthead and the footer); a sheet with square corners is
 ## something set apart (notes, cards, code); a small tile is a step, glowing purple while it is
-## built and malachite once it is done. No other module writes CSS or names a colour: pages use
+## built and malachite once it is done. No other module writes CSS or names a color: pages use
 ## `blocks.nim`.
 
 import std/[os, strformat, strutils, json, tables, hashes]
@@ -56,7 +56,7 @@ func face(family, file, weight, style: string, range = ""): string =
   result.add "}\n"
 
 const fonts =
-  # headings: a grotesque whose figures are its most recognisable part
+  # headings: a grotesque whose figures are its most recognizable part
   face("Space Grotesk", "space-grotesk-latin-wght-normal.woff2", "300 700", "normal", latin) &
   face("Space Grotesk", "space-grotesk-latin-ext-wght-normal.woff2", "300 700", "normal", latinExt) &
   # text: drawn so that similar letters cannot be mistaken, for long reading on a phone
@@ -109,11 +109,11 @@ const
                 warning: "#EBC44E", success: "#7FCF9B", lift: "#30323A")
 
   neutralSteps* = [0, 4, 8, 14, 25, 40, 55, 65, 80, 100]  ## ink in paper, % per step `--neutral-0`..`--neutral-9`
-  softShare* = 20   ## % of a colour in paper, for `--x-soft`
-  textShare* = 55   ## % of a colour in ink, for `--x-text`
+  softShare* = 20   ## % of a color in paper, for `--x-soft`
+  textShare* = 55   ## % of a color in ink, for `--x-text`
 
 func derivedCss*(): string =
-  ## The colours mixed from the six values. A custom property is computed where it is declared,
+  ## The colors mixed from the six values. A custom property is computed where it is declared,
   ## so an element that sets the six values for itself (`.specimen`, in the post about the look)
   ## declares these again.
   for i, s in neutralSteps:
@@ -145,14 +145,14 @@ func tokensCss(): string =
   result.add "--paper-image: none;\n"   # what is drawn on the paper, under everything: nothing
 
 # >>> only narry
-const townColours*: array[7, (string, string)] = [
-  ## The colours of the post *A 3D town made only with arrays*, the same in both modes, as a photograph: lists, that its program reads from the page.
+const townColors*: array[7, (string, string)] = [
+  ## The colors of the post *A 3D town made only with arrays*, the same in both modes, as a photograph: lists, that its program reads from the page.
   # snow, ice, path, rock, grass, water, earth, plaster, ochre, brick, timber, stone, slate, tiles, door, window, needles, trunk, metal, lamp
   ("paints", "#F4F7FA #A9C6D8 #A8967F #7C7A7C #7E9A56 #3F7FA0 #6B5344 #F0E6D2 #E0A84E #B5523B #7A4E33 #9A938A #4C5763 #A8452F #4A2E20 " &
              "#2C3E50 #2F5D43 #5A4030 #2B2B30 #FFE3A0"),
   ("glow", "#FFC266"),
   ("mark", "#D8432B"),   # what a trade is about, painted on the land
-  # one colour for each hour of `townHours` (view.nim): the sky above and near the ground, the light from everywhere, the sun or the moon
+  # one color for each hour of `townHours` (view.nim): the sky above and near the ground, the light from everywhere, the sun or the moon
   ("high", "#6FAEDB #7DB2D6 #6C86B8 #33406F #18213F #0E1530"),
   ("low", "#D9ECF6 #E6EDF0 #F7C59F #B27C91 #3C4C78 #24305A"),
   ("dim", "#8FA6BC #8CA0B8 #7F88AE #5F6B9C #46558A #38467A"),
@@ -171,7 +171,7 @@ const tokens =
 # --------------------------------------------------------------------------------------- the marks
 
 func svgUrl*(svg: string): string =
-  ## An SVG as a CSS `url(...)`, for a mask: its colour is the background it masks.
+  ## An SVG as a CSS `url(...)`, for a mask: its color is the background it masks.
   "url(\"data:image/svg+xml," &
     svg.multiReplace(("<", "%3C"), (">", "%3E"), ("#", "%23"), ("\"", "'")) & "\")"
 
@@ -236,7 +236,7 @@ body > header { position: sticky; top: 0; z-index: 45; padding: .3rem 0 0; backg
 .tool.look { --icon: var(--moon-mark); }
 html[data-look="dark"] .tool.look { --icon: var(--sun-mark); }
 .tool.repo { --icon: var(--github-mark); }
-/* Bubble Star (its own repository): its colours from the tokens. The bubble in the header is the one its script draws, grey as its neighbours, and purple while a review is open */
+/* Bubble Star (its own repository): its colors from the tokens. The bubble in the header is the one its script draws, gray as its neighbors, and purple while a review is open */
 :root { --bubble-star-paper: var(--paper); --bubble-star-ink: var(--ink); --bubble-star-accent: var(--secondary); --bubble-star-tap: var(--primary);
   --bubble-star-warning: var(--warning); --bubble-star-font: var(--font); --bubble-star-open: var(--primary); --bubble-star-open-star: var(--paper); }
 [data-bubble-star]::before { display: none; }
@@ -260,17 +260,17 @@ html[data-look="dark"] .tool.look { --icon: var(--sun-mark); }
 /* the title of a page */
 .kicker { margin: 2.1rem 0 .3rem; font: 600 .8rem var(--display); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
 /* the kind of a post or of a step (kindTag, nbPostCard in blocks.nim): its word on a tag, with
-   a small tile in the colour of the kind; the same colour edges the card of a post. The word is
-   always there, so the colour is never the only sign. */
+   a small tile in the color of the kind; the same color edges the card of a post. The word is
+   always there, so the color is never the only sign. */
 .kind, .kind-tile, .note.post, .mosaic i, .phase-kinds i, .posts i { --kind: var(--neutral-6); }
-.kind.build, .kind-tile.build, .mosaic i.build, .phase-kinds i.build, .posts i.build, .note.post.build { --kind: var(--primary); }          /* the library grows: the colour of what is built */
+.kind.build, .kind-tile.build, .mosaic i.build, .phase-kinds i.build, .posts i.build, .note.post.build { --kind: var(--primary); }          /* the library grows: the color of what is built */
 .kind.research, .kind-tile.research, .mosaic i.research, .phase-kinds i.research, .posts i.research, .note.post.research { --kind: var(--secondary); }  /* what exists, and what it teaches */
 .kind.side, .kind-tile.side, .mosaic i.side, .phase-kinds i.side, .posts i.side, .note.post.side { --kind: var(--warning); }            /* a side quest */
 .kind.release, .kind-tile.release, .mosaic i.release, .phase-kinds i.release, .posts i.release, .note.post.release { --kind: var(--ink); }          /* a version: the only tag that is full */
 .kind.performance, .kind-tile.performance, .mosaic i.performance, .phase-kinds i.performance, .posts i.performance, .note.post.performance { --kind: color-mix(in oklab, var(--primary) 45%, var(--warning)); }  /* how fast, and why: between the purple and the gold */
-.kind.tooling, .kind-tile.tooling, .mosaic i.tooling, .phase-kinds i.tooling, .posts i.tooling, .note.post.tooling { --kind: var(--lime); }      /* what the work stands on, in a yellow-green that is no role: green is for what is right, and teal looked like the blue of research (decision 0148); plan stays grey until there is a plan post */
-.kind.prose, .kind-tile.prose, .mosaic i.prose, .phase-kinds i.prose, .posts i.prose, .note.post.prose { --kind: var(--pink); }      /* how the rest is told; a colour that is no role of the look (decision 0143) */
-.kind.look, .kind-tile.look, .mosaic i.look, .phase-kinds i.look, .posts i.look, .note.post.look { --kind: var(--orange); }      /* how the pages look; the other colour that is no role (decision 0144) */
+.kind.tooling, .kind-tile.tooling, .mosaic i.tooling, .phase-kinds i.tooling, .posts i.tooling, .note.post.tooling { --kind: var(--lime); }      /* what the work stands on, in a yellow-green that is no role: green is for what is right, and teal looked like the blue of research (decision 0148); plan stays gray until there is a plan post */
+.kind.prose, .kind-tile.prose, .mosaic i.prose, .phase-kinds i.prose, .posts i.prose, .note.post.prose { --kind: var(--pink); }      /* how the rest is told; a color that is no role of the look (decision 0143) */
+.kind.look, .kind-tile.look, .mosaic i.look, .phase-kinds i.look, .posts i.look, .note.post.look { --kind: var(--orange); }      /* how the pages look; the other color that is no role (decision 0144) */
 .kind { display: inline-flex; align-items: center; gap: .4em; padding: .1rem .5rem; white-space: nowrap; vertical-align: .05em;
   font: 600 .72rem/1.5 var(--display); letter-spacing: .07em; text-transform: uppercase; color: var(--ink);
   background: color-mix(in oklab, var(--kind) 16%, var(--paper)); border-radius: var(--sheet); }
@@ -335,7 +335,7 @@ pre.drawn { margin-top: 0; border: 1px solid var(--line); border-top: 0; border-
 /* the same when both are typed in Markdown: a fence of code, then a fence of `text` with what it prints */
 pre:has(> code:not(.text)):has(+ pre > code.text) { margin-bottom: 0; border: 1px solid var(--line); border-bottom: 0; border-radius: var(--sheet) var(--sheet) 0 0; }
 pre:has(> code:not(.text)) + pre:has(> code.text) { margin-top: 0; border: 1px solid var(--line); border-radius: 0 0 var(--sheet) var(--sheet); background: var(--surface); }
-/* the colours of code: a role's colour, `--code-share` of it in the ink (more at night) */
+/* the colors of code: a role's color, `--code-share` of it in the ink (more at night) */
 .hljs-keyword, .hljs-meta { color: color-mix(in oklab, var(--secondary) var(--code-share), var(--ink)); font-weight: 600; }
 .hljs-string { color: color-mix(in oklab, var(--success) var(--code-share), var(--ink)); }
 .hljs-comment { color: var(--muted); font-style: italic; }
@@ -352,7 +352,7 @@ pre:has(> code:not(.text)) + pre:has(> code.text) { margin-top: 0; border: 1px s
 .tabella .tb_title { font-family: var(--display); font-weight: 650; }
 .tabella td { overflow-wrap: anywhere; }  /* long names, paths and links in a cell wrap on a phone */
 
-/* figures: they take the page's colours, and switch with it */
+/* figures: they take the page's colors, and switch with it */
 figure { margin: 1.4rem 0; }
 figcaption { color: var(--muted); font: 500 .86rem/1.4 var(--display); margin-top: .6rem; }
 .figure-number { font-weight: 700; color: var(--neutral-8); text-decoration: none; margin-right: .2rem; }   /* Figure 3, in a post */
@@ -370,7 +370,7 @@ figure.diagram > img, figure.diagram > video { display: block; margin: 0 auto; m
   --pele-series-6: color-mix(in oklab, var(--primary) 50%, var(--paper));
   --pele-series-7: color-mix(in oklab, var(--success) 50%, var(--ink)); --pele-series-8: var(--neutral-5);
 }
-/* nbTimeline: a timeline of nimaki's as a plain line. The boxes are hidden, and the texts, centred in them, move
+/* nbTimeline: a timeline of nimaki's as a plain line. The boxes are hidden, and the texts, centered in them, move
    beside the line: a year ends at 188, a name starts at 224, and the line is at 204 */
 .plain { --pele-font: var(--font); }
 .plain .pele-node > rect, .plain .pele-edge { display: none; }
@@ -383,12 +383,12 @@ figure.diagram > img, figure.diagram > video { display: block; margin: 0 auto; m
 .plain .is-square .pele-dot { fill: var(--primary); clip-path: inset(3px); }
 .plain .is-diamond .pele-dot { fill: var(--secondary); clip-path: polygon(50% 1px, 17px 50%, 50% 17px, 1px 50%); }
 .plain .is-ring .pele-dot { r: 5.5px; fill: var(--surface); stroke: var(--ink); stroke-width: 2; }
-/* a colour swatch (swatch, fmtSwatch and inline code holding a colour, in blocks.nim): a dot of
-   the colour, round, ringed so a colour near the paper's still shows */
+/* a color swatch (swatch, fmtSwatch and inline code holding a color, in blocks.nim): a dot of
+   the color, round, ringed so a color near the paper's still shows */
 .swatch { display: inline-block; width: .8em; height: .8em; margin: 0 .35em 0 0; vertical-align: -.08em;
   background: var(--swatch); border: 1px solid var(--neutral-4); border-radius: 50%; }
-/* what the colours of a table mean, at its foot (colourKey, in benchmarks.nim): no width of its own, or a long line would squeeze the columns on a phone */
-.colour-key { width: 0; min-width: 100%; }
+/* what the colors of a table mean, at its foot (colorKey, in benchmarks.nim): no width of its own, or a long line would squeeze the columns on a phone */
+.color-key { width: 0; min-width: 100%; }
 
 /* the contents of a page */
 .toc { margin: 1.6rem 0; padding: .85rem 1.1rem; background: var(--surface); border-radius: var(--sheet); border: 1px solid var(--line); }
@@ -417,7 +417,7 @@ h3.numbered { counter-increment: part; }
 h2.numbered .num::before { content: counter(section) "\2002"; color: var(--muted); }   /* after the three tiles */
 h3.numbered::before { content: counter(section) "." counter(part) "\2002"; color: var(--muted); }
 
-/* notes and cards: a sheet set apart, with square corners, tinted with the colour of its kind */
+/* notes and cards: a sheet set apart, with square corners, tinted with the color of its kind */
 .note { margin: 1.2rem 0; padding: .75rem 1.05rem .15rem; background: var(--surface); border: 1px solid var(--line);
   border-radius: var(--sheet); }
 .note .head { display: flex; align-items: center; gap: .5rem; font: 650 .98rem/1.3 var(--display); margin-bottom: .35rem; }
@@ -430,7 +430,7 @@ h3.numbered::before { content: counter(section) "." counter(part) "\2002"; color
 .note.nim .head::before { background: var(--secondary); }
 .note.done { border-color: color-mix(in oklab, var(--success) 45%, var(--paper)); background: var(--success-soft); }
 .note.done .head::before { background: var(--success); }
-.note.made { border-color: color-mix(in oklab, var(--lime) 45%, var(--paper)); background: color-mix(in oklab, var(--lime) 16%, var(--paper)); }   /* how it is made: the colour of the work on tools */
+.note.made { border-color: color-mix(in oklab, var(--lime) 45%, var(--paper)); background: color-mix(in oklab, var(--lime) 16%, var(--paper)); }   /* how it is made: the color of the work on tools */
 .note.made .head::before { background: var(--lime); }
 .note.warning { border-color: var(--warning); background: var(--warning-soft); }
 .note.warning .head::before { background: var(--warning); }
@@ -605,7 +605,7 @@ figure:is(.diagram, .interactive) + details.fold, figure.interactive + script + 
 .phases .posts .ref { margin-right: .35em; color: var(--muted); font: 500 .8rem var(--mono); }
 .phases .more { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin: 0; padding: .5rem 1rem .8rem; font: 600 .84rem var(--display); }
 
-/* the page The look: a colour in both modes, each on its own paper, and a line in each typeface */
+/* the page The look: a color in both modes, each on its own paper, and a line in each typeface */
 .palette, .typefaces { list-style: none; margin: 1rem 0; padding: 0; }
 .palette li { display: flex; gap: .9rem; align-items: center; padding: .45rem 0; border-top: 1px solid var(--line); }
 .palette li:last-child, .typefaces li:last-child { border-bottom: 1px solid var(--line); }
@@ -620,7 +620,7 @@ figure:is(.diagram, .interactive) + details.fold, figure.interactive + script + 
 .typefaces .face { font-size: 1.35rem; line-height: 1.35; }
 .typefaces .who { font-size: .92rem; line-height: 1.45; color: var(--neutral-8); }
 .typefaces .who b { color: var(--ink); }
-/* its figure of a colour mixed, its floor of tiles, and the floor that moves under a finger */
+/* its figure of a color mixed, its floor of tiles, and the floor that moves under a finger */
 .app-mix { display: grid; place-items: center; min-height: 6rem; padding: .8rem; background: var(--mixed); border: 1px solid var(--line); border-radius: var(--sheet); }
 .app-mix span { font: 600 1.1rem var(--display); color: var(--ink); }
 .app-floor { display: flex; flex-wrap: wrap; gap: var(--gap); min-height: 5.4rem; margin: .3rem 0; align-content: flex-start; }
@@ -629,7 +629,7 @@ figure:is(.diagram, .interactive) + details.fold, figure.interactive + script + 
 .app-moving { overflow: hidden; border: 1px solid var(--line); touch-action: pan-y; cursor: grab; }
 .app-moving.awake { touch-action: none; }
 .app-moving svg { display: block; width: 100%; height: auto; }
-/* a status, in words and a colour */
+/* a status, in words and a color */
 .status { font: 600 .76rem var(--display); letter-spacing: .03em; padding: .1rem .5rem; white-space: nowrap; background: var(--shade); border-radius: 999px; }
 .status.done { background: var(--success-soft); }
 .status.started { background: var(--primary-soft); }
@@ -691,7 +691,7 @@ details.built-file > p, p.built-file { font-size: .86rem; overflow-wrap: anywher
 
 type LookCandidate* = object
   ## A look written as data: what the post *The look, iterated* compares. `light` and `dark` are
-  ## its six colours, `names` what each colour is called, `display`, `font` and `mono` its
+  ## its six colors, `names` what each color is called, `display`, `font` and `mono` its
   ## typefaces as CSS font stacks, and its shapes: `sheet` and `dot` (two radii), `paperImage`
   ## (what is drawn on the paper), `beadsMark` (before a heading), `rodLine` (a rule) and
   ## `wordmark`, three drawings as SVG text.
@@ -707,8 +707,8 @@ proc readLooks*(text: string): seq[LookCandidate] =
   ## The looks of a `looks.json`.
   for l in parseJson(text)["looks"]: result.add l.to(LookCandidate)
 
-func coloursCss*(c: LookCandidate, dark = false): string =
-  ## The declarations that give an element the colours of `c`, in one mode.
+func colorsCss*(c: LookCandidate, dark = false): string =
+  ## The declarations that give an element the colors of `c`, in one mode.
   if dark: lookCss(c.dark) & " --code-share: 85%; --glow: 1; color-scheme: dark;"
   else: lookCss(c.light) & " --code-share: 60%; --glow: 0; color-scheme: light;"
 
@@ -747,7 +747,7 @@ const lookRules = """
 .specimen hr { margin: .9rem 0 0; }
 .looks-caption { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; margin: 0 0 1.6rem;
   color: var(--muted); font: 500 .86rem/1.4 var(--display); }
-/* the typefaces of a look, in the page's own colours */
+/* the typefaces of a look, in the page's own colors */
 .font-sample { margin: 1rem 0; padding: .8rem 1rem .3rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--sheet); }
 .font-sample .who { font: 600 .72rem var(--display); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin: 0 0 .3rem; }
 .font-sample .big { font: 720 1.5rem/1.2 var(--display); letter-spacing: -.02em; margin: 0 0 .4rem; }
@@ -768,7 +768,7 @@ func arrayRules(): string =
   --arr-ax0: var(--primary); --arr-ax0-text: var(--primary-text); --arr-ax1: var(--secondary);
   --arr-ax1-text: var(--secondary-text); --arr-ax2: var(--success); --arr-ax2-text: var(--success-text);
   --arr-mono: var(--mono); --arr-sans: var(--display); }
-/* a mosaic: an item is a tile of one of six colours */
+/* a mosaic: an item is a tile of one of six colors */
 .arr .m0 { fill: var(--secondary-soft); } .arr .m1 { fill: var(--primary); } .arr .m2 { fill: var(--warning); }
 .arr .m3 { fill: var(--ink); } .arr .m4 { fill: var(--success); } .arr .m5 { fill: var(--secondary); }
 /* a picture cut into piles: the tiles a pile does not read are dimmed, the chosen pile is framed */
@@ -790,7 +790,7 @@ figure.interactive { padding: 1rem; background: var(--surface); border: 1px soli
 .app-drawing { overflow-x: auto; margin: .7rem 0; }
 .app-drawing svg { display: block; margin: 0 auto; }
 .app-drawing [data-i] { cursor: pointer; }
-/* a board to draw on with a finger, the pieces of the drawing in the colour of what they said, and ten chances side by side (the post Guess the digit you draw) */
+/* a board to draw on with a finger, the pieces of the drawing in the color of what they said, and ten chances side by side (the post Guess the digit you draw) */
 .app-board { display: block; width: 100%; max-width: 400px; aspect-ratio: 1; margin: 0 auto; background: var(--paper); border: 2px solid var(--neutral-8); border-radius: var(--sheet); box-sizing: border-box; }
 .app-touch .app-board { touch-action: none; cursor: crosshair; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .app-board > * { pointer-events: none; }
@@ -857,7 +857,7 @@ figure.interactive { padding: 1rem; background: var(--surface); border: 1px soli
 .app-flakes figcaption { margin: .2rem 0 0; font: 600 .8rem/1.3 var(--mono); color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .app form[hidden], .app button[hidden] { display: none; }
 @media print { .snowfall { display: none; } }
-/* the keys of a telephone (the post Recognising a song, the way Shazam does), and what was read wrong */
+/* the keys of a telephone (the post Recognizing a song, the way Shazam does), and what was read wrong */
 .app-keys.app-buttons { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 260px; }
 .app-keys button { font-size: 1.1rem; }
 .app-facts u { text-decoration: none; background: var(--warning-soft); }
@@ -868,7 +868,7 @@ figure.interactive { padding: 1rem; background: var(--surface); border: 1px soli
 .arr .ptr text { fill: var(--primary-text); font-size: 13px; }
 .arr .dim { opacity: .5; }
 .arr text.mark { font-size: 14px; }
-/* the town (the post A 3D town made only with arrays): its colours are read by the program that paints it */
+/* the town (the post A 3D town made only with arrays): its colors are read by the program that paints it */
 TOWN
 .app-town svg, .app-town canvas { display: block; width: 100%; height: auto; aspect-ratio: 720 / 560; touch-action: pan-y; cursor: grab; }
 .app-legend { list-style: none; margin: .5rem 0; padding: 0; display: grid; gap: .45rem; font-size: .9rem; line-height: 1.4; }
@@ -888,7 +888,7 @@ TOWN
 .app-title { margin: 1.1rem 0 .35rem; font: 600 .95rem/1.3 var(--display); color: var(--ink); }
 .app-title span { margin-left: .4rem; font-weight: 500; font-size: .82rem; color: var(--neutral-8); }
 .app-buttons .app-on { color: var(--ink); background: var(--secondary-soft); border-color: var(--secondary); border-width: 2px; }
-/* arrays with many axes (the post Why so many dimensions?): a tile whose colour is its own numbers,
+/* arrays with many axes (the post Why so many dimensions?): a tile whose color is its own numbers,
    the name over a grid, a shape read aloud, a sound as dots, and one line of buttons for each axis */
 .arr rect[data-i] { cursor: pointer; }
 .arr .shape rect { fill: var(--surface); stroke: var(--ax); stroke-width: 1.6; }
@@ -899,13 +899,13 @@ TOWN
 .arr .zero { stroke: var(--neutral-4); stroke-width: 1; }
 .arr .wave { fill: none; stroke: var(--ax); stroke-width: 1; opacity: .55; }
 .arr .dot { fill: var(--ax); }
-/* a run of the benchmark (docs/benchmarks.nim): the sea is narry, the purple is NumPy, grey is a tie */
+/* a run of the benchmark (docs/benchmarks.nim): the sea is narry, the purple is NumPy, gray is a tie */
 .bench .ours { fill: var(--secondary); } .bench .theirs { fill: var(--primary); } .bench .same { fill: var(--neutral-5); }
 .bench .line { fill: none; stroke-width: 2; stroke-linejoin: round; }
 .bench .line.ours { stroke: var(--secondary); } .bench .line.theirs { stroke: var(--primary); }
 .bench .grid { stroke: var(--neutral-3); stroke-width: 1; } .bench .axis { stroke: var(--neutral-6); stroke-width: 1; }
 .bench text.lab { font-size: 10.5px; } .bench text.name { font: 600 11.5px var(--mono); fill: var(--ink); }
-/* whole programs (the post How fast is narry?, and the page Benchmark): a cell says how many times faster or slower than NumPy, the deeper the colour the more */
+/* whole programs (the post How fast is narry?, and the page Benchmark): a cell says how many times faster or slower than NumPy, the deeper the color the more */
 .board text.col { font: 600 10.5px var(--font); fill: var(--ink); } .board text.num { font: 500 11px var(--mono); fill: var(--ink); } .board text.name { font: 600 11px var(--font); }
 .board .e { fill: var(--neutral-2); }
 .board .f1 { fill: color-mix(in srgb, var(--secondary) 16%, var(--paper)); } .board .f2 { fill: color-mix(in srgb, var(--secondary) 32%, var(--paper)); } .board .f3 { fill: color-mix(in srgb, var(--secondary) 50%, var(--paper)); }
@@ -930,7 +930,7 @@ TOWN
 .app-heights p { position: relative; display: flex; justify-content: space-between; margin: .15rem 0 0; font: 500 .8rem/1.4 var(--mono); color: var(--neutral-8); }
 /* a program typed in the page (narry in PyScript): its lines scroll sideways rather than fold */
 .app-program { white-space: pre; overflow-x: auto; resize: vertical; margin: .6rem 0 0; }
-/* the same with its Python in colour (docs/playground/pyeditor.nim): the coloured letters lie under a textarea whose own cannot be seen */
+/* the same with its Python in color (docs/playground/pyeditor.nim): the colored letters lie under a textarea whose own cannot be seen */
 .app div.app-code { position: relative; margin: .6rem 0 0; }
 .app-code textarea { display: block; margin: 0; resize: none; }
 .app-code textarea { position: relative; background: transparent; color: transparent; -webkit-text-fill-color: transparent; caret-color: var(--ink); }
@@ -1009,9 +1009,9 @@ svg.snow { display: block; width: 100%; max-width: 560px; height: auto; margin: 
 .snow.chart .kind { fill: var(--paper); stroke: var(--ink); stroke-width: 1.1; stroke-linejoin: round; stroke-linecap: round; }
 .snow.chart .note { font-size: 10px; fill: var(--neutral-8); }
 .snow.chart text { font-size: 10px; }
-figure.maths { margin: 1.2rem 0; }
-.maths-tex { overflow-x: auto; overflow-y: hidden; padding: .2rem 0; font-size: .95em; }
-.maths-tex .katex-display { margin: 0; }
+figure.math { margin: 1.2rem 0; }
+.math-tex { overflow-x: auto; overflow-y: hidden; padding: .2rem 0; font-size: .95em; }
+.math-tex .katex-display { margin: 0; }
 /* a small floor drawn tile by tile, as hexagons or as the array it is kept in (the same post) */
 svg.floor { display: block; width: 100%; max-width: 480px; height: auto; margin: 0 auto; }
 .floor .tile polygon { fill: var(--paper); stroke: var(--neutral-5); stroke-width: 1; }
@@ -1068,9 +1068,9 @@ svg.orbit { display: block; width: 100%; max-width: 480px; height: auto; margin:
 .app-squares i { width: 12px; height: 12px; background: var(--success); border-radius: var(--dot); }
 .app-squares .fooled { background: var(--secondary); } .app-squares .doubted { background: var(--warning); }
 /* a picture painted pixel by pixel on a canvas, and two of them side by side */
-.app-greys { margin: .5rem 0; }
-.app-greys svg, .app-greys canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
-/* a photograph with its own colours, that turns under a finger (Rays through a glass ball) */
+.app-grays { margin: .5rem 0; }
+.app-grays svg, .app-grays canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+/* a photograph with its own colors, that turns under a finger (Rays through a glass ball) */
 .app-photo { position: relative; margin: .5rem 0; }
 .app-drag { position: absolute; left: 50%; bottom: .7rem; transform: translateX(-50%); padding: .35rem .8rem; border-radius: var(--sheet); white-space: nowrap;
   font: 600 .84rem/1.3 var(--display); color: var(--paper); background: var(--ink); opacity: .88; pointer-events: none; }
@@ -1172,7 +1172,7 @@ svg.orbit { display: block; width: 100%; max-width: 480px; height: auto; margin:
 """
   # >>> only narry
   var town = ":root {"
-  for (name, colours) in townColours: town.add " --town-" & name & ": " & colours & ";"
+  for (name, colors) in townColors: town.add " --town-" & name & ": " & colors & ";"
   result = result.replace("TOWN\n", town & " }\n")
   # <<< only narry
   result = drawCss() & result   # the library's rules first: the page's own may add to them
@@ -1198,7 +1198,7 @@ const css* = fonts & tokens & marks & rules & lookRules & arrayRules() & filterR
 
 const wordmarkSvg* = """<svg viewBox="0 0 32 32" aria-hidden="true"><rect class="bead" x="3" y="3" width="12" height="12" rx="1.6"/><rect class="bead one" x="17" y="3" width="12" height="12" rx="1.6"/><rect class="bead" x="3" y="17" width="12" height="12" rx="1.6"/><rect class="bead" x="17" y="17" width="12" height="12" rx="1.6"/></svg>"""
   ## narry's mark: four tiles, a 2 by 2 array, one of them in the reference's purple. The
-  ## header puts it before the name; its colours come from the tokens.
+  ## header puts it before the name; its colors come from the tokens.
 
 proc assetHref*(name, pageFile: string): string =
   ## The link from a page (its HTML file) to a file the pages share, `docs/assets/<name>`.
@@ -1219,12 +1219,12 @@ proc siteCss*(pageFile: string): string =
     if not fileExists(file) or readFile(file) != css: writeFile(file, css)
     &"""<link rel="stylesheet" href="{assetHref("site.css", pageFile, css)}">"""
 
-const tokenColours* = ["--paper", "--shade", "--line", "--muted", "--ink", "--surface",
+const tokenColors* = ["--paper", "--shade", "--line", "--muted", "--ink", "--surface",
   "--primary", "--primary-soft", "--primary-text", "--secondary", "--secondary-soft", "--secondary-text",
   "--warning", "--warning-soft", "--success", "--success-soft", "--success-text"]
-  ## The tokens a page may name in a table colour, as `tint("--secondary")`.
+  ## The tokens a page may name in a table color, as `tint("--secondary")`.
 
 func tint*(token: string): string =
-  ## A token as a CSS colour, for tabelline's colour arguments: `style.fill(tint("--secondary-soft"))`.
-  doAssert token in tokenColours, "not a token: " & token
+  ## A token as a CSS color, for tabelline's color arguments: `style.fill(tint("--secondary-soft"))`.
+  doAssert token in tokenColors, "not a token: " & token
   "var(" & token & ")"

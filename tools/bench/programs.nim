@@ -84,14 +84,14 @@ proc bell(x: Array): float {.canFail.} =
   ## One formula over a million numbers: the density of the normal distribution, and its mean.
   toFloat(mean(exp(-0.5 * square((x - 0.1) / 0.7)) / 1.7546))
 
-proc standardise(t: Array): float {.canFail.} =
+proc standardize(t: Array): float {.canFail.} =
   ## Every column of a table shifted to mean 0 and scaled to spread 1.
   toFloat(sum(abs((t - mean(t, axis = 0)) / std(t, axis = 0))))
 
-proc clusters(points, centres: Array): float {.canFail.} =
-  ## A step of k-means: the closest of 16 centres for each of 100,000 points.
-  let across = matmul(points, centres.T)
-  let far = sum(points * points, axis = 1, keepdims = true) - 2.0 * across + sum(centres * centres, axis = 1)
+proc clusters(points, centers: Array): float {.canFail.} =
+  ## A step of k-means: the closest of 16 centers for each of 100,000 points.
+  let across = matmul(points, centers.T)
+  let far = sum(points * points, axis = 1, keepdims = true) - 2.0 * across + sum(centers * centers, axis = 1)
   result = toFloat(sum(astype(argmin(far, axis = 1), dtype(points))))
 
 proc life(board: Array): float {.canFail.} =
@@ -141,13 +141,13 @@ proc run() {.canFail.} =
   of "bell":
     let x = table(1_000_000, 1, 3)[_, 0]
     timed(asked, bell(x))
-  of "standardise":
+  of "standardize":
     let t = table(100_000, 20, 4)
-    timed(asked, standardise(t))
+    timed(asked, standardize(t))
   of "clusters":
     let points = table(100_000, 10, 5)
-    let centres = table(16, 10, 6)
-    timed(asked, clusters(points, centres))
+    let centers = table(16, 10, 6)
+    timed(asked, clusters(points, centers))
   of "life":
     let board = to(astype(randomState(7).randint(0, 2, 512 * 512), dtInt32), place)
     let a = reshape(board, @[512, 512])

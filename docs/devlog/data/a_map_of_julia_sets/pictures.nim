@@ -1,7 +1,7 @@
 ## Computes the still pictures of the post, with the loops of deep.nim, and writes them as PPM files: pictures.nim FOLDER
 import std/os
 import narry
-import digits, deep, colours, panel, ends, arrays
+import digits, deep, colors, panel, ends, arrays
 
 proc write*(file: string; wide, high: int; at: proc (x, y: int): Rgb) =
   var bytes = "P6 " & $wide & " " & $high & " 255\n"
@@ -17,7 +17,7 @@ proc view(file, x, y: string; width: float; limit: int; julia = false; cx = "0",
            else: paths(follow(long(0.0), long(0.0), parseLong(x), parseLong(y), limit)))
   write(file, wide, high, proc (i, j: int): Rgb =
     for (a, b) in [(0.25, 0.25), (0.75, 0.25), (0.25, 0.75), (0.75, 0.75)]:
-      let c = colour(look(p, julia, (float(i) + a - float(wide) / 2.0) * pixel, (float(high) / 2.0 - float(j) - b) * pixel, pixel, limit), which)
+      let c = color(look(p, julia, (float(i) + a - float(wide) / 2.0) * pixel, (float(high) / 2.0 - float(j) - b) * pixel, pixel, limit), which)
       for k in 0 .. 2: result[k] += c[k] / 4.0)
 
 when isMainModule:
@@ -35,6 +35,6 @@ when isMainModule:
   let sheet = reshape(permuteDims(sets, [0, 2, 1, 3]), [rows * size, columns * size])
   write(to / "wall.ppm", columns * size, rows * size, proc (i, j: int): Rgb =
     let stayed = toInt(sheet[j, i])
-    result = colour(Seen(turns: (if stayed == 90: -1.0 else: float(stayed) + 1.0), distance: 1.0), 1)
+    result = color(Seen(turns: (if stayed == 90: -1.0 else: float(stayed) + 1.0), distance: 1.0), 1)
     # a thin line between the pictures
     if i mod size == 0 or j mod size == 0: result = [0.03, 0.02, 0.07])

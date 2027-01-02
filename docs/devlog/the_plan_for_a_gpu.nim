@@ -16,7 +16,7 @@ let linux = readFile(here / "linux.txt")
 let mac = readFile(here / "mac.txt")
 
 proc step(target, version, way, steps: string): float =
-  ## Microseconds of a step of the optimiser, from remembers.txt.
+  ## Microseconds of a step of the optimizer, from remembers.txt.
   for line in lines(here / "remembers.txt"):
     let p = line.split(" | ")
     if p.len == 5 and p[0 .. 3] == @[target, version, way, steps]: return parseFloat(p[4])
@@ -37,7 +37,7 @@ Three trials came before the plan. narry has no GPU backend yet, so the first tr
 ## In short
 
 - **No new word to type.** An array on a GPU computes late: it writes down what you ask, and works when a number is read. We feared a program would have to say *compute this now*. It does not, if the library keeps the numbers it has computed, and does not compute them again.
-  With that change, a step of our optimiser went from {step("c", "old", "records", "40") / 1000:.1f} ms to {step("c", "new", "records", "40") / 1000:.2f}, on the processor.
+  With that change, a step of our optimizer went from {step("c", "old", "records", "40") / 1000:.1f} ms to {step("c", "new", "records", "40") / 1000:.2f}, on the processor.
 - **A GPU's functions are fast, and some are wrong.** On Apple's, tanh(100) is not a number. So before the first backend (the part of narry that stores the numbers and computes with them) we say what a right answer is, and we write the bad functions ourselves. We tried two: they are right to a few units in the last digit, and cost little.
 - **Through WebGPU, a number has 32 bits.** WebGPU, the way we chose to reach GPUs, has no `float64`. An array made without naming a dtype will be `float32` on such a backend, if Pietro, narry's author, agrees.
 - **Being right comes first, being fast second.** The first backend answers every operation on the dtypes it has, and sends to the processor what it cannot do yet.
@@ -53,7 +53,7 @@ A backend that writes down the operations and runs them later exists already: `b
 
 ## Trial one: a tape that remembers
 
-An optimiser looks for the numbers that make a loss smallest. It goes round and round, and carries arrays from one round to the next. On the tape as it is, each round makes the story longer:
+An optimizer looks for the numbers that make a loss smallest. It goes round and round, and carries arrays from one round to the next. On the tape as it is, each round makes the story longer:
 """
 
 nbText: """
@@ -73,7 +73,7 @@ Only the array that was *read* kept its numbers, here the loss. The numbers of `
 The way out other libraries chose is a word. In MLX, Apple's library for its GPUs, you write `mx.eval(w)` once a round. The people of the Array API standard discuss such a word [too](https://github.com/data-apis/array-api/issues/839), and it is open.
 We tried something else: **while the tape runs, whatever it computes for an array that the program still holds, it keeps**. Whether somebody holds an array is a question Nim can answer, since it counts who refers to an object.
 
-We timed this on our own optimiser. L-BFGS is its method, the one that scikit-learn's logistic regression uses too. The numbers are microseconds for one step, on average, with the loss and its slopes, so less is better. The machine was not written down, so only the ratios count:
+We timed this on our own optimizer. L-BFGS is its method, the one that scikit-learn's logistic regression uses too. The numbers are microseconds for one step, on average, with the loss and its slopes, so less is better. The machine was not written down, so only the ratios count:
 
 | L-BFGS, 650 numbers to learn | The tape today | A tape that remembers | No tape |
 | --- | ---: | ---: | ---: |
@@ -81,7 +81,7 @@ We timed this on our own optimiser. L-BFGS is its method, the one that scikit-le
 | C, 40 steps | {many(step("c", "old", "records", "40"))} | {many(step("c", "new", "records", "40"))} | {many(step("c", "new", "cpu", "40"))} |
 | JavaScript, 40 steps | {many(step("js", "old", "records", "40"))} | {many(step("js", "new", "records", "40"))} | {many(step("js", "new", "cpu", "40"))} |
 
-With today's tape a step costs more the longer the optimiser runs. With the one that remembers, it costs about twice what it costs with no tape. When Nim compiles to JavaScript, nobody counts who holds an array. There the tape keeps the numbers of every array it computes, as if the program still held them all. That takes more memory, and the times are still good.
+With today's tape a step costs more the longer the optimizer runs. With the one that remembers, it costs about twice what it costs with no tape. When Nim compiles to JavaScript, nobody counts who holds an array. There the tape keeps the numbers of every array it computes, as if the program still held them all. That takes more memory, and the times are still good.
 
 The heart of the change is a few lines, run when an array on the tape has been read. Here `r` is a step of the tape, one operation written down, and `left[r]` is how many later steps still have to read its numbers, which are in `done[r]`.
 `alone` says whether only the tape still refers to the step, `keep` stores the numbers in it, and `skHeld` marks a step that has its numbers already.
@@ -188,7 +188,7 @@ If numbers there have seven digits, does a model still learn? We took the nine l
 - **Two stop because the loss stands still.** The loss is a sum over all the points, and near its lowest value a step changes it by less than its last digit. In one it does no harm. In the other, where one column is ten thousand times larger than another, the fit stops at step 26, where `float64` needs 45, and its coefficients are a tenth away from the
   best ones.
 
-So our examples, the programs we write with narry, can run in `float32`, and one thing in them has to change, so that a fit does not stop too early: either the sum of the loss keeps the digits it loses, or the optimiser looks at the slope before it stops. It is better to know now that 32 bits are the cause, when it cannot be blamed on a GPU.
+So our examples, the programs we write with narry, can run in `float32`, and one thing in them has to change, so that a fit does not stop too early: either the sum of the loss keeps the digits it loses, or the optimizer looks at the slope before it stops. It is better to know now that 32 bits are the cause, when it cannot be blamed on a GPU.
 
 One more thing came out: our examples turned everything into `float64` themselves. On a GPU they would have failed on their first line.
 
@@ -235,7 +235,7 @@ let waits = block:      # told by the library, asked again and again
   w
 let five = (linux: numbersOf(linux, "five", "10000000"), mac: numbersOf(mac, "five", "10000000"))
 nbText: &"""
-**1. Before the GPU.** The three trials become three steps: the tape remembers, the interface knows a backend without 64 bits, and the referee, our program that compares narry's answers with NumPy's, learns what a right `float32` is. Only the last one needs GPUs, to try our functions on. Each of the three would have stopped the first backend: the optimiser would compute all its rounds again, `zeros(3)` would ask for a dtype that is not there, and nobody could say whether an answer is right. The
+**1. Before the GPU.** The three trials become three steps: the tape remembers, the interface knows a backend without 64 bits, and the referee, our program that compares narry's answers with NumPy's, learns what a right `float32` is. Only the last one needs GPUs, to try our functions on. Each of the three would have stopped the first backend: the optimizer would compute all its rounds again, `zeros(3)` would ask for a dtype that is not there, and nobody could say whether an answer is right. The
 interface without 64 bits is tried first with a small backend that computes on the processor, so what fails for lack of 64 bits is found and mended there, before there is a GPU to suspect. Beside them goes the research on **WebAssembly**, the fast way to run code in a web page, because it does not depend on any other step.
 
 **2. A GPU, slowly.** Every operation has a kernel of its own, or goes to the processor and back. That is slow and right, so all our tests run with the GPU backend from the first day, for the dtypes it has. Of the {many(counts["cases"].getFloat)} cases of the referee, {many(counts["fit_webgpu"].getFloat)} use only what WebGPU has. The others need a dtype it lacks, and the first stretch
@@ -257,7 +257,7 @@ The milestone, M6, is what must be shown when the phase ends. It asked for *a pr
 
 ## What can go wrong
 
-- **The GPU never wins for a fit.** A step of the optimiser waits for a number, and a wait costs between {waits[1]:.1f} and {waits[0]:.1f} ms on the shared Mac, depending on how we ask. In that time the processor does a whole step on small data. So before we make a model learn on the GPU, we count the waits.
+- **The GPU never wins for a fit.** A step of the optimizer waits for a number, and a wait costs between {waits[1]:.1f} and {waits[0]:.1f} ms on the shared Mac, depending on how we ask. In that time the processor does a whole step on small data. So before we make a model learn on the GPU, we count the waits.
 - **The times are not to be trusted.** GitHub's Mac is shared, and moved by a factor of two between runs. Times that decide something are taken on a real Mac.
 - **Nimony cannot compile the way to WebGPU.** Nimony is the new Nim compiler, and narry has to compile on it too. We try first. If so, it is an exception written in a record, as for [Arraymancer](../arraymancer-as-a-backend/), another array library for Nim.
 - **Each GPU is wrong in its own way.** We have two, and need a third before we write how far from the right answer a function may be.

@@ -20,7 +20,7 @@ template best(times: int; body: untyped): float =
   least * 1e6
 
 proc walk(n, steps: int; backend: Backend): float =
-  ## An optimiser that walks down a function of n numbers: it carries its last ten steps along.
+  ## An optimizer that walks down a function of n numbers: it carries its last ten steps along.
   let scale = exp(linspace(0.0, 6.0, n, backend = backend))
   var w = lbfgs(ones([n], backend = backend), gtol = 0.0, ftol = 0.0, maxiter = steps)
   while w.why == walking:
@@ -65,7 +65,7 @@ var kept = 0.0
 let large = not defined(js) and not defined(before)
 for n in (if large: @[100, 1_000, 10_000, 100_000, 1_000_000] else: @[100, 1_000, 10_000]):
   let times = max(2, 200_000 div n)
-  both("a step of the optimiser", n, min(times, 20), 30.0, on): best(min(times, 20), (kept += walk(n, 30, on)))
+  both("a step of the optimizer", n, min(times, 20), 30.0, on): best(min(times, 20), (kept += walk(n, 30, on)))
   let r = randomState(1)
   let (p, q) = (r.randomSample(size = [n]), r.randomSample(size = [n]))
   both("a formula and its sum", n, times, 1.0, on):

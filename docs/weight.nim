@@ -82,7 +82,7 @@ block:
     optCssTheme()
   nbTable t
 
-nbSvg(barChart(releases.mapIt(Bar(name: "narry " & it["version"].getStr, value: it["nimble"].getFloat / 1e6, colour: 1)),
+nbSvg(barChart(releases.mapIt(Bar(name: "narry " & it["version"].getStr, value: it["nimble"].getFloat / 1e6, color: 1)),
                "MB", "What nimble downloads to install each release"),
       "What nimble downloads to install each release.")
 

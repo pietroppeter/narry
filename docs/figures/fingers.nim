@@ -1,10 +1,10 @@
 ## A picture of the plane that moves with one finger and zooms with two: pointers, a pinch, the wheel and a double tap, turned into one
 ## kind of news. It knows nothing of the picture, and keeps no place: it says how the window moved, in fractions of its width, so the
-## centre can be a float or a number with more digits.
+## center can be a float or a number with more digits.
 ##
 ##     fingers(canvas, proc (m: Move) =
-##         centre.x += m.right * width       # with the width before the move
-##         centre.y += m.up * width
+##         center.x += m.right * width       # with the width before the move
+##         center.y += m.up * width
 ##         width *= m.zoom
 ##         drawQuickly()
 ##       , rested = drawWell)
@@ -12,7 +12,7 @@ import std/[dom, tables]
 
 type
   Move* = object
-    right*, up*: float      ## where the centre goes, in widths of the window as it was before the move
+    right*, up*: float      ## where the center goes, in widths of the window as it was before the move
     zoom*: float            ## what the width is multiplied by: less than 1 is closer
   Finger = tuple[x, y: float]
 
@@ -39,7 +39,7 @@ proc fingers*(on: Element; moved: proc (m: Move); rested: proc () = nil; tapped:
   ## (give the element `touch-action: pan-y` then, and `none` once it is awake). The wheel zooms when Ctrl is held, as a pinch on a
   ## trackpad does, or whenever `wheel` says yes.
   var down = initOrderedTable[int, Finger]()
-  var travelled = 0.0
+  var traveled = 0.0
   var most = 0                       # how many fingers this touch has had
   var lastTap = (at: -1e9, x: 0.0, y: 0.0)
 
@@ -65,7 +65,7 @@ proc fingers*(on: Element; moved: proc (m: Move); rested: proc () = nil; tapped:
 
   on.addEventListener("pointerdown", proc (ev: Event) =
     if down.len == 0:
-      travelled = 0.0
+      traveled = 0.0
       most = 0
     down[ev.id] = ev.place
     most = max(most, down.len)
@@ -75,19 +75,19 @@ proc fingers*(on: Element; moved: proc (m: Move); rested: proc () = nil; tapped:
     if not down.hasKey(ev.id): return
     let (before, apart) = middle()
     let p = ev.place
-    travelled += hypot(p.x - down[ev.id].x, p.y - down[ev.id].y)
+    traveled += hypot(p.x - down[ev.id].x, p.y - down[ev.id].y)
     down[ev.id] = p
     if awake != nil and not awake(): return
     let (after, apartNow) = middle()
     let zoom = (if apart > 0.0 and apartNow > 0.0: apart / apartNow else: 1.0)
     moved Move(right: before.x - after.x * zoom, up: before.y - after.y * zoom, zoom: zoom))
 
-  proc up(ev: Event; cancelled: bool) =
+  proc up(ev: Event; canceled: bool) =
     if not down.hasKey(ev.id): return
     let p = ev.place
     down.del ev.id
     if down.len > 0: return
-    if not cancelled and most == 1 and travelled < 0.03:
+    if not canceled and most == 1 and traveled < 0.03:
       if awake == nil or awake():
         if now() - lastTap.at < 350.0 and hypot(p.x - lastTap.x, p.y - lastTap.y) < 0.12:
           lastTap.at = -1e9

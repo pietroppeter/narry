@@ -26,33 +26,33 @@ proc facts(a, whole: Toy): string =
   else: result.add "<span class=\"app-copy\">a new array</span></p>"
 
 # ------------------------------------------------------------------------------ the picture
-type Sheet* = enum shColour, shRed, shGreen, shBlue, shGrey
+type Sheet* = enum shColor, shRed, shGreen, shBlue, shGray
 
-const sheetNames = ["colour", "red", "green", "blue", "grey"]
+const sheetNames = ["color", "red", "green", "blue", "gray"]
 
 proc sheetCode(sheet: Sheet): string =
   case sheet
-  of shColour: "picture  # shape (10, 12, 3)"
+  of shColor: "picture  # shape (10, 12, 3)"
   of shRed: "picture[:, :, 0]  # shape (10, 12)"
   of shGreen: "picture[:, :, 1]  # shape (10, 12)"
   of shBlue: "picture[:, :, 2]  # shape (10, 12)"
-  of shGrey: "picture.sum(axis=2) // 3"
+  of shGray: "picture.sum(axis=2) // 3"
 
 proc sheetNote(sheet: Sheet): string =
   case sheet
-  of shColour: "All three numbers of each pixel, mixed as a screen mixes them."
+  of shColor: "All three numbers of each pixel, mixed as a screen mixes them."
   of shRed: "Only the first number of each pixel: how much red. The ladybird's back is bright here, the leaf is dark."
   of shGreen: "Only the second number: how much green. Now the leaf is bright and the ladybird is a dark hole."
   of shBlue: "Only the third number: how much blue. There is little blue anywhere, except in the drop of dew."
-  of shGrey: "The mean of the three numbers of each pixel: the axis of the colours is folded away, and the ladybird's back sinks into the leaf."
+  of shGray: "The mean of the three numbers of each pixel: the axis of the colors is folded away, and the ladybird's back sinks into the leaf."
 
 proc sheetPicture*(sheet: Sheet; sel = -1; tap = true): Picture =
   let whole = picture()
   let axes = pictureAxes()
   case sheet
-  of shColour: Picture(a: whole, axes: axes, look: lkColour, tint: -1, sel: sel, tap: tap)
-  of shGrey: Picture(a: grey(whole), axes: axes[0 .. 1], look: lkGrey, tint: -1, sel: sel, tap: tap)
-  else: Picture(a: whole.pick(2, ord(sheet) - 1), axes: axes[0 .. 1], look: lkGrey, tint: ord(sheet) - 1, sel: sel, tap: tap)
+  of shColor: Picture(a: whole, axes: axes, look: lkColor, tint: -1, sel: sel, tap: tap)
+  of shGray: Picture(a: gray(whole), axes: axes[0 .. 1], look: lkGray, tint: -1, sel: sel, tap: tap)
+  else: Picture(a: whole.pick(2, ord(sheet) - 1), axes: axes[0 .. 1], look: lkGray, tint: ord(sheet) - 1, sel: sel, tap: tap)
 
 proc picturePanel*(sheet: Sheet; sel: int): string =
   var names: seq[(string, string)]
@@ -68,7 +68,7 @@ proc picturePanel*(sheet: Sheet; sel: int): string =
     let col = sel mod pictureCols
     let pixel = whole.pick(0, row).pick(0, col)
     result.add "<p class=\"app-where\"><code>picture[" & $row & ", " & $col & "]</code>, row " & $row & " and column " & $col &
-      ", is three numbers: <code>" & shapeText(pixel.values).replace("(", "[").replace(")", "]") & "</code>. Their mean, the grey, is " & $grey(whole).at(@[row, col]) & ".</p>"
+      ", is three numbers: <code>" & shapeText(pixel.values).replace("(", "[").replace(")", "]") & "</code>. Their mean, the gray, is " & $gray(whole).at(@[row, col]) & ".</p>"
     result.add "<div class=\"app-drawing\">" & drawPixel(pixel.values) & "</div>"
 
 # ---------------------------------------------------------------- an array, a choice an axis
@@ -84,8 +84,8 @@ proc slicerPanel*(s: Scene; choice: seq[int]; playing = false): string =
       "<span class=\"app-value\">" & (if kept: "all " & $s.a.shape[axis] else: esc(stepName(s.axes[axis], choice[axis]))) & "</span>" &
       button("+", "data-do=\"more\" aria-label=\"the next step\"", false, "app-step") & "</div>"
   result.add "</div><p class=\"app-note\">" & s.words(choice) & "</p>" & facts(p.a, s.a)
-  result.add "<div class=\"app-drawing\">" & (if p.look == lkColour and p.a.shape.len == 1: drawPixel(p.a.values) else: drawNd(p)) & "</div>"
-  if s.colour:
+  result.add "<div class=\"app-drawing\">" & (if p.look == lkColor and p.a.shape.len == 1: drawPixel(p.a.values) else: drawNd(p)) & "</div>"
+  if s.color:
     result.add "<div class=\"app-buttons\">" & button(playName(playing, "play the frames"), "data-do=\"play\"") & "</div>"
 
 # -------------------------------------------------------------------------------- the sound

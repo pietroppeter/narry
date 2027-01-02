@@ -78,7 +78,7 @@ proc balance(a: var Grid; order: var seq[int]; by: var seq[float]) =
   ## and with them eigenvalues (the post *Eigenvalues that were lost*).
   ##
   ## The method is Osborne's and Parlett and Reinsch's, as LAPACK's `zgebal` does it, written from its description. The lengths count the number on the diagonal too, as James, Langou
-  ## and Lowery say (arXiv 1401.5766): without it a table that needs nothing is pulled apart, and its vectors are spoilt.
+  ## and Lowery say (arXiv 1401.5766): without it a table that needs nothing is pulled apart, and its vectors are spoiled.
   ##
   ## Place `k` of the table that comes out was `order[k]`, and an eigenvector's number there is to be multiplied by `by[k]`.
   let n = a.rows

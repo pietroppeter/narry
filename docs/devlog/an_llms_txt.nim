@@ -205,7 +205,7 @@ nbText: """
     ## line in `llms.txt`, so the two cannot disagree.
     group*: string      ## the question a reader brings: Use it, Follow the work, How it is made
     title*, href*, cadence*, what*: string
-    kind*: NoteKind     ## the colour of its card
+    kind*: NoteKind     ## the color of its card
 
 const sitePages* = [
   SitePage(group: "Use it", title: "Reference", href: "api/", cadence: "kept up to date", kind: nkNim,

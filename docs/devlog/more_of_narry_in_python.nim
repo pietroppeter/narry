@@ -72,7 +72,7 @@ This is what a notebook then shows under a cell that ends with `x`:
 """
 
 let x = reshape(arange(12), [3, 4])
-nbSvg(draw(x, siteDrawing(drawOptions())), "An array of 3 by 4 as a notebook shows it, in the colours of this site.", "let x = reshape(arange(12), [3, 4])\ndraw(x)")
+nbSvg(draw(x, siteDrawing(drawOptions())), "An array of 3 by 4 as a notebook shows it, in the colors of this site.", "let x = reshape(arange(12), [3, 4])\ndraw(x)")
 
 nbText: """
 The pictures of this page were drawn from Nim, when the page was built, so the code under them is Nim. Python calls the same function.

@@ -12,12 +12,12 @@ On a GPU the game is one small function, called for every cell at once. It needs
 
 ## Facts
 
-- With one board, a cell counts neighbours that are already new. With two, they change places after each generation.
-- narry's shortest way adds three neighbours in a row, then three of those sums in a column: four additions, not eight.
+- With one board, a cell counts neighbors that are already new. With two, they change places after each generation.
+- narry's shortest way adds three neighbors in a row, then three of those sums in a column: four additions, not eight.
 - On GitHub's Mac, C, 1,024 by 1,024 cells, nanoseconds a cell, less is better: sums of three 0.41 on the processor and 0.91 on the GPU; a plain loop 1.70, a tuned one 0.13.
 - With 32 cells in a number: 0.34 on the processor, 0.31 on the GPU.
 - In Chrome, a generation of that board takes 0.35 ms with the kernel, written by hand without narry, and 32 with a loop in JavaScript. At 60 generations a second the kernel plays 4,096 by 4,096 cells (the largest tried), with 32 cells in a number 16,384 by 16,384 (the largest tried in the figure), the loop 512 by 512. A board of 32,768 by 32,768 took 12.9 ms.
-- No request for neighbours in narry: about three times as fast, for this one game.
+- No request for neighbors in narry: about three times as fast, for this one game.
 - Gliders make a clock, bits and a *nor* gate, and every other gate can be made of *nor*.
 - One step of Rendell's Turing machine (11,040 generations), in seconds, less is better: kernel in a page 1.1, tuned loop on one core 2.2, narry 6.3 on the GPU and 18 on the processor. Golly's HashLife took 0.32 on another machine, and 0.50 for a hundred steps.
 - HashLife (Gosper, 1984) remembers what becomes of each square it has met, so it is far better where patterns repeat.

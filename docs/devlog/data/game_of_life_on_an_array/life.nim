@@ -4,7 +4,7 @@
 ## cells: every line works on the whole board.
 import narry
 
-proc neighbours*(board: Array): Array {.raises: ArrayError.} =
+proc neighbors*(board: Array): Array {.raises: ArrayError.} =
   ## For every cell inside the border, how many of the eight cells around it are alive.
   ## Each term is a view: the inside of the board, moved by one step in one of the eight
   ## directions. Nothing is copied to make them; adding them makes the counts.
@@ -14,8 +14,8 @@ proc neighbours*(board: Array): Array {.raises: ArrayError.} =
 
 proc step*(board: Array): Array {.raises: ArrayError.} =
   ## The next generation, as a new board. A cell is alive in it when it has three
-  ## neighbours alive, or when it is alive and has two. The border stays dead.
-  let around = neighbours(board)
+  ## neighbors alive, or when it is alive and has two. The border stays dead.
+  let around = neighbors(board)
   let alive = board[1 .. ^2, 1 .. ^2] == 1
   result = zerosLike(board)
   result[1 .. ^2, 1 .. ^2] = (around == 3) or (alive and (around == 2))
@@ -24,7 +24,7 @@ proc stepJoined*(board: Array): Array {.raises: ArrayError.} =
   ## The same generation without writing into an array: the inside is computed, and the
   ## dead border is joined around it with `concat`. For a backend whose arrays are not
   ## written to, such as the tape.
-  let around = neighbours(board)
+  let around = neighbors(board)
   let alive = board[1 .. ^2, 1 .. ^2] == 1
   let inside = astype((around == 3) or (alive and (around == 2)), dtUint8)
   let column = zerosLike(inside[_, 0 .. 0])
@@ -33,7 +33,7 @@ proc stepJoined*(board: Array): Array {.raises: ArrayError.} =
 
 proc wrap*(board: Array) {.raises: ArrayError.} =
   ## Makes the world of a board round: the border becomes a copy of the opposite edge of
-  ## the inside, so a cell on the left edge has the right edge as its neighbours. Four
+  ## the inside, so a cell on the left edge has the right edge as its neighbors. Four
   ## writes: two rows, then two columns, which carry the corners with them.
   board[0, _] = board[^2, _]
   board[^1, _] = board[1, _]

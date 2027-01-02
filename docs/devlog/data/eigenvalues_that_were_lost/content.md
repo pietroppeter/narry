@@ -18,7 +18,7 @@ did:
 - The cause is rounding. A float keeps about 16 digits, so 1e19 + 1 is 1e19, and the solver took for zero 18 of the 19 ones that define the polynomial's table, because a rounding of its largest number, 1.4e19, is above 3,000.
 - Balancing multiplies a column by a power of two and divides the row of the same number by it, until the two are about the same size. The eigenvalues do not change, and a power of two costs no digit.
 - `balance` first sets aside eigenvalues that can be read off, so a triangle is solved exactly.
-- It counts the number on the diagonal. Without it, a table that needs nothing can be spoilt (James, Langou and Lowery, 2014).
+- It counts the number on the diagonal. Without it, a table that needs nothing can be spoiled (James, Langou and Lowery, 2014).
 - What counts as zero is now decided for each separate part of the table, not beside the whole.
 - The old test put the eigenvalues back and allowed a difference in proportion to the largest number: well over a thousand here, so 0 for 1 passed. The exact eigenvalues are now computed with 120 digits, and each has its own allowance, 30 roundings.
 - Seven new tables joined the tests. The old solver fails on six of them, by 900,000 to 3 · 10²⁷ roundings.

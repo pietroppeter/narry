@@ -57,7 +57,7 @@ another array. A mistake in this code can cause four kinds of error:
 
 - **out of bounds**: the program reads or writes past the end of a piece;
 - **use after free**: the program uses a piece that was already given back;
-- **not initialised**: the program uses a number that was never written;
+- **not initialized**: the program uses a number that was never written;
 - **a leak**: a piece was not given back, and no variable leads to it any more.
 
 The first three may give a wrong number, stop the program, or have no visible effect that day. A leak gives no wrong number, but the program uses more and more memory, until there is none left.
@@ -201,7 +201,7 @@ nbCode:
 
   proc read(p: Pointer) =
     if problem(p) != "": echo "read: ", problem(p)
-    elif not memory[p.piece].written[p.offset]: echo "read: not initialised"
+    elif not memory[p.piece].written[p.offset]: echo "read: not initialized"
     else: echo "read: ", memory[p.piece].numbers[p.offset]
 
   let a = ask(3)
@@ -321,7 +321,7 @@ block:
     of "not-zeros": "zeros nobody wrote"
     of "never-given-back": "small arrays never given back"
     of "too-early": "a view of freed numbers"
-    of "neighbour": "a diagonal starts one item late"
+    of "neighbor": "a diagonal starts one item late"
     else: doAssert false, name; ""
   type Row = object
     bug, alone, asan, valgrind, lengi: string
@@ -400,7 +400,7 @@ building narry](../../agents/) has the command.
 nbNote(&"""
 With lengi, the test suite on both compilers, and the C program of `tests/library/`, which uses narry from four threads. **Not checked:** the GPU backend, because
 lengi does not know the functions of the GPU's library and stops at the first one; the backend that uses the library Arraymancer; and a build with `-d:release`,
-which the C compiler optimises.
+which the C compiler optimizes.
 """, nkDone, "What was checked")
 
 nbText: """

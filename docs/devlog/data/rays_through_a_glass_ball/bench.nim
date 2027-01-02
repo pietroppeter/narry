@@ -47,7 +47,7 @@ when compileOption("threads") and not defined(js):
     joinThreads(threads)
 
 proc apart(got: seq[float]; want: seq[float]): float =
-  ## The share of the numbers that are more than a grey of 256 away.
+  ## The share of the numbers that are more than a gray of 256 away.
   var far = 0
   for i in 0 ..< want.len:
     if not (abs(got[i] - want[i]) < 1.0 / 256.0): inc far

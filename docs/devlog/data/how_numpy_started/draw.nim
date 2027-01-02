@@ -1,6 +1,6 @@
 ## Draws the two figures of the post How NumPy started as SVG text: the three libraries as
 ## three lines that part and join, one row per event, and the commits of NumPy's repository
-## month by month. It names no colour of its own: the lines take the tokens of the look
+## month by month. It names no color of its own: the lines take the tokens of the look
 ## (`currentColor`, `var(--primary)`, `var(--muted)`).
 import std/[strformat, strutils]
 
@@ -28,7 +28,7 @@ const
 func esc(s: string): string = s.multiReplace(("&", "&amp;"), ("<", "&lt;"), (">", "&gt;"))
 
 func stroke(lane: Lane): string =
-  ## How a library's line is drawn: Numeric plain, numarray dashed, NumPy thick and coloured.
+  ## How a library's line is drawn: Numeric plain, numarray dashed, NumPy thick and colored.
   case lane
   of laNumeric: &"""stroke="{ink}" stroke-width="2" """
   of laNumarray: &"""stroke="{ink}" stroke-width="2" stroke-dasharray="5 4" """
@@ -78,7 +78,7 @@ proc splitDrawing*(events: openArray[Event]): string =
   result.add "</svg>"
 
 proc monthsDrawing*(months: openArray[Month]; mark = ""; markText = ""): string =
-  ## A bar for each month: its whole height is every commit of the month, the coloured part
+  ## A bar for each month: its whole height is every commit of the month, the colored part
   ## the commits of one author. The year is written under its first month, and `markText`
   ## above the bar of the month `mark`.
   const

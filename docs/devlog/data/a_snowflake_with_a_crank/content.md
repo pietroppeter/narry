@@ -13,7 +13,7 @@ A snow crystal grows as the reader turns a crank, in the page and on a Playdate,
 
 ## Facts
 
-- Model: Clifford Reiter, 2005. Six-sided tiles hold water; a tile with 1 or more is ice. Ice and the tiles that touch it keep their water and get a little more; all other water spreads to the six neighbours.
+- Model: Clifford Reiter, 2005. Six-sided tiles hold water; a tile with 1 or more is ice. Ice and the tiles that touch it keep their water and get a little more; all other water spreads to the six neighbors.
 - A name is the seed of the random numbers that draw the weather. They are NumPy's, so a name gives the same crystal everywhere.
 - The console's processor computes with `float32` and imitates `float64`. On an emulated processor a step is 3.8 million instructions in `float32`, 22.1 million in `float64` (gcc 13).
 - For six names, NumPy's crystals in the two dtypes have the same steps and the same tiles of ice. The sum of the water differs by less than two parts in a million.

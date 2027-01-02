@@ -12,7 +12,7 @@ type
   Example = tuple[name, text: string; x, y, width: float; note: string]
 
 proc getContext(canvas: Element): Context {.importjs: "#.getContext('2d', {willReadFrequently: true})".}
-proc fill(c: Context; colour: cstring) {.importjs: "#.fillStyle = #".}
+proc fill(c: Context; color: cstring) {.importjs: "#.fillStyle = #".}
 proc fillRect(c: Context; x, y, w, h: int) {.importjs: "#.fillRect(#, #, #, #)".}
 proc byteOf(c: Context; i: int): float {.importjs: "#.getImageData(0, 0, 1, 1).data[#]".}
 proc token(name: cstring): cstring {.importjs: "getComputedStyle(document.documentElement).getPropertyValue(#).trim()".}
@@ -51,8 +51,8 @@ const examples: seq[Example] = @[
   ("nothing there", "sqrt(1 - x^2) + log(y)", 0.0, 1.0, 5.0, "No number is the root of -1, so the map is blank there.")]
 
 let asker = document.createElement("canvas").getContext()
-proc colour(name: string): array[3, float] =
-  ## A colour of the look, asked of a canvas, which knows every way to write one.
+proc color(name: string): array[3, float] =
+  ## A color of the look, asked of a canvas, which knows every way to write one.
   asker.fill(token(name.cstring))
   asker.fillRect(0, 0, 1, 1)
   for b in 0 .. 2: result[b] = asker.byteOf(b)
@@ -61,9 +61,9 @@ proc mixed(a, b: array[3, float]; t: float): array[3, float] =
   for i in 0 .. 2: result[i] = a[i] + (b[i] - a[i]) * t
 
 proc paletteNow(): seq[float] =
-  ## The colours of a map, mixed from the look's: the sea is blue glass, and the land goes from malachite over gold to marble.
-  let (night, snow) = (colour("--photo-dark"), colour("--photo-light"))
-  let (sea, green, gold, purple) = (colour("--secondary"), colour("--success"), colour("--warning"), colour("--primary"))
+  ## The colors of a map, mixed from the look's: the sea is blue glass, and the land goes from malachite over gold to marble.
+  let (night, snow) = (color("--photo-dark"), color("--photo-light"))
+  let (sea, green, gold, purple) = (color("--secondary"), color("--success"), color("--warning"), color("--primary"))
   let ramp = @[(-1.0, mixed(sea, night, 0.62)), (-0.45, mixed(sea, night, 0.12)), (-0.0001, mixed(sea, snow, 0.55)),
                (0.0, mixed(green, snow, 0.12)), (0.3, mixed(green, gold, 0.55)), (0.55, mixed(gold, snow, 0.25)),
                (0.78, mixed(purple, gold, 0.35)), (1.0, snow)]
@@ -73,7 +73,7 @@ proc paletteNow(): seq[float] =
     while k < ramp.len - 2 and v > ramp[k + 1][0]: inc k
     let c = mixed(ramp[k][1], ramp[k + 1][1], clamp((v - ramp[k][0]) / (ramp[k + 1][0] - ramp[k][0]), 0.0, 1.0))
     for b in 0 .. 2: result.add c[b]
-  let blank = mixed(colour("--paper"), colour("--ink"), 0.12)
+  let blank = mixed(color("--paper"), color("--ink"), 0.12)
   for b in 0 .. 2: result.add blank[b]
 
 proc short(v: float; digits = 3): string =
@@ -146,7 +146,7 @@ proc figure(root: Element) =
     if abs(v) < here.width * 1e-4: "0" else: short(v, digits)
 
   proc facts(points: int; ms: float) =
-    ## What stands under the picture: its colours with their heights, where it is, and what it took.
+    ## What stands under the picture: its colors with their heights, where it is, and what it took.
     let span = s.top - s.base
     let first = clamp(int(floor((s.low - s.base) / span * float(half))) + half, 0, half)
     var row: seq[float]

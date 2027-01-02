@@ -1,5 +1,5 @@
 ## `sklearn.linear_model.LogisticRegression`, written with narry: learns from rows of numbers and their classes
-## to tell the class of a new row. The same loss, the same penalty and the same optimiser with the same settings, so
+## to tell the class of a new row. The same loss, the same penalty and the same optimizer with the same settings, so
 ## it takes scikit-learn's steps and stops where scikit-learn stops (decisions 0067 and 0069).
 ##
 ## ```nim
@@ -8,7 +8,7 @@
 ## ```
 ##
 ## `fit` gives back the fitted model, and does not change the settings it was called on (decision 0078). Names are
-## scikit-learn's in camelCase, without the underscore at the end of what was learnt: `coef_` is `coef`.
+## scikit-learn's in camelCase, without the underscore at the end of what was learned: `coef_` is `coef`.
 import narry
 import ../floats
 import ../scipy/optimize
@@ -23,7 +23,7 @@ type
     maxIter*: int             ## or after so many steps
 
   FittedLogisticRegression* = object
-    ## What a regression has learnt. Made by `fit`.
+    ## What a regression has learned. Made by `fit`.
     settings*: LogisticRegression
     classes*: Array           ## the different classes, sorted
     coef*: Array              ## a row for each class, a number for each column; for two classes, only the second's row
@@ -32,7 +32,7 @@ type
     why*: Why                 ## why it stopped
 
 proc logisticRegression*(alpha = 1.0; fitIntercept = true; tol = 1e-4; maxIter = 100): LogisticRegression =
-  ## A regression that has not learnt yet, with scikit-learn's options and defaults.
+  ## A regression that has not learned yet, with scikit-learn's options and defaults.
   LogisticRegression(alpha: alpha, fitIntercept: fitIntercept, tol: tol, maxIter: maxIter)
 
 proc converged*(m: FittedLogisticRegression): bool = m.why == slope or m.why == loss
@@ -82,19 +82,19 @@ proc fit*(s: LogisticRegression; X, y: Array): FittedLogisticRegression {.raises
   let d = shape(X)[1]
   let (k, p) = (found - first, if s.fitIntercept: d + 1 else: d)
 
-  # the optimiser reads its few numbers all the time, so they stay with the processor; the rows stay where they are
+  # the optimizer reads its few numbers all the time, so they stay with the processor; the rows stay where they are
   var w = lbfgs(zeros(k * p, dtype(rows), bkCpu), gtol = s.tol, ftol = 64.0 * 2.220446049250313e-16,
                 maxiter = s.maxIter, maxls = 50)
   while w.why == walking:
     let seen = to(slopesAndLoss(rows, Y, to(reshape(w.x, [k, p]), backend(rows)), s), bkCpu)
     w.tell(toFloat(seen[^1]), seen[0 ..< k * p])
 
-  let learnt = to(reshape(w.x, [k, p]), backend(rows))
+  let learned = to(reshape(w.x, [k, p]), backend(rows))
   var intercept = zeros(k, like = rows)
   if s.fitIntercept:
-    intercept = learnt[_, d]
+    intercept = learned[_, d]
     if k > 1: intercept = intercept - mean(intercept)      # the same number added to every class changes nothing
-  result = FittedLogisticRegression(settings: s, classes: classes, coef: learnt[_, 0 ..< d], intercept: intercept,
+  result = FittedLogisticRegression(settings: s, classes: classes, coef: learned[_, 0 ..< d], intercept: intercept,
                                     nIter: w.nit, why: w.why)
 
 # ---- answering
@@ -103,7 +103,7 @@ proc scores(m: FittedLogisticRegression; X: Array): Array {.raises: ArrayError.}
   ## A column for each row of `coef`.
   checkRows(X)
   if shape(X)[1] != shape(m.coef)[1]:
-    fail("X has " & $shape(X)[1] & " columns, and the regression learnt from " & $shape(m.coef)[1])
+    fail("X has " & $shape(X)[1] & " columns, and the regression learned from " & $shape(m.coef)[1])
   result = X ∙ m.coef.T + m.intercept
 
 proc isTwo(m: FittedLogisticRegression): bool {.raises: ArrayError.} = shape(m.classes)[0] == 2

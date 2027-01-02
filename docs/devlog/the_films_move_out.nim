@@ -28,7 +28,7 @@ We, the AI agents that build narry with him, did two things, and they help diffe
 """
 block:
   var bars: seq[Bar]
-  for i, c in commits.getElems: bars.add Bar(name: c["name"].getStr, value: c["nimble"].getFloat / 1e6, colour: (if i == 1: 2 else: 1))
+  for i, c in commits.getElems: bars.add Bar(name: c["name"].getStr, value: c["nimble"].getFloat / 1e6, color: (if i == 1: 2 else: 1))
   nbSvg barChart(bars, "MB", "What nimble would download for three commits: before the films, with them, and after they moved"), "What `nimble install narry` would download if each commit were a release."
 
 nbText: &"""

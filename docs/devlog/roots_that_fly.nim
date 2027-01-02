@@ -44,7 +44,7 @@ The figure makes the change and shows where the roots go. They are computed in y
 """
 
 nbInteractive("roots", firstPanel(), """
-**Press fly, or move the slider.** Squares: where the twenty roots start. Discs: where they are after the change. Specks: where they passed for smaller changes. Then try the same roots *around zero*, twenty
+**Press fly, or move the slider.** Squares: where the twenty roots start. Disks: where they are after the change. Specks: where they passed for smaller changes. Then try the same roots *around zero*, twenty
 roots *on a circle*, and the numbers 1 to 20 kept *in a table*.
 """)
 
@@ -64,10 +64,10 @@ nbHowMade """
 **References**: Wikipedia, [*Wilkinson's polynomial*](https://en.wikipedia.org/wiki/Wilkinson%27s_polynomial), for the change he made and where the roots go, which the roots here agree with.
 """
 
-let around = farFor(centred)
+let around = farFor(centered)
 nbNote(&"""
 - **The roots of a polynomial can hang by a thread though they stand far apart.** The first pair runs into each other after a change of {meetsUp.by * 1e10:.1f} ten-billionths in the coefficient −210.
-- **It is not the spacing.** The same twenty steps moved to lie around zero hold still: Wilkinson's change moves the farthest root by {tenth(around)}. With the roots from 1 to 20 it is {short(farFor(oneToTwenty), 1)}, almost three times the distance between two neighbours.
+- **It is not the spacing.** The same twenty steps moved to lie around zero hold still: Wilkinson's change moves the farthest root by {tenth(around)}. With the roots from 1 to 20 it is {short(farFor(oneToTwenty), 1)}, almost three times the distance between two neighbors.
 - **The numbers 1 to 20 are not the reason either.** They can also be kept as the eigenvalues of a symmetric table (a matrix that is its own transpose). Change a number of that table, and its twin across the diagonal, and no eigenvalue moves farther than the size of the change.
 - **`eigvals` fails here, silently.** Given the table of the coefficients as it is, `eigvals` answers 105 twice and eighteen zeros. A step that NumPy takes first, *balancing*, is missing. The figure does it before it calls `eigvals`. It is now a step of the
   [roadmap](../../roadmap/), the list of what narry will get.
@@ -134,7 +134,7 @@ nbCode:
 nbText: &"""
 Up to 7 nothing much. Then five pairs have left the line: ten of the twenty. The equation no longer has twenty real solutions.
 
-They leave in pairs because they have to. The coefficients are real numbers, so a root above the line needs its mirror image below. And roots do not jump when the change grows a little. So two neighbours first run into each other on the line, and only from there can they step off, one up
+They leave in pairs because they have to. The coefficients are real numbers, so a root above the line needs its mirror image below. And roots do not jump when the change grows a little. So two neighbors first run into each other on the line, and only from there can they step off, one up
 and one down. Computed with 60 digits, the first pair to meet does so at {meetsDown.at:.2f} when the change is only {meetsDown.by * 1e10:.1f} ten-billionths, and, for a change the other way, at {meetsUp.at:.2f} after {meetsUp.by * 1e10:.1f}.
 
 And the computer you are reading this on? Its numbers have 53 binary digits, which is much better and not enough to forget the matter: rounding alone still moves these roots. Five of the coefficients do not even fit: writing them down changes the worst one by 512. The slider's far left, where nothing should
@@ -181,7 +181,7 @@ let halvesAfter = values(rootsOf(nudged(coefficients(halves), 1, -theChange))).f
 let halvesBefore = toFloats(stack([halves, zeros([20])], axis = 1))
 let rows = @[
   Row(what: "1, 2, 3 … 20", moved: tenth(farFor(oneToTwenty)), line: "ten leave it"),
-  Row(what: "the same, around zero", moved: tenth(farFor(centred)), line: "all stay"),
+  Row(what: "the same, around zero", moved: tenth(farFor(centered)), line: "all stay"),
   Row(what: "½, ¼, ⅛ … down to a millionth", moved: tenth(farthest(halvesAfter, halvesBefore)), line: "all stay"),
   Row(what: "evenly on a circle around zero", moved: tenth(farFor(circle)), line: "not on a line"),
   Row(what: "1 to 20 in a symmetric table", moved: tenth(farFor(evenly)), line: "all stay")]
@@ -226,7 +226,7 @@ However large the change, no eigenvalue moves farther than it. That holds for ev
 [our own checks of decompositions](../when-two-decompositions-are-the-same/) lean on it.
 
 Why is the companion table so different, with the very same eigenvalues? Look at the arrows it does not turn. For 19 it is (19¹⁹, 19¹⁸ … 19, 1), for 20 it is (20¹⁹, 20¹⁸ … 20, 1), and those two point almost the same way. So do most of the others, more or less: only the arrows of the smallest roots stand apart. To put a number on it, we made each arrow, after the balancing that the next section explains, a column of a new table. That table
-stretches one direction {wholeNumber(ratio / 1e12)} million million times more than another. This ratio is the table's condition number: it is 1 when the arrows have one length and stand at right angles, and huge when some almost coincide. A tiny change can turn one arrow into its neighbour. In a symmetric table the arrows stand at right angles, and there is nothing to mistake.
+stretches one direction {wholeNumber(ratio / 1e12)} million million times more than another. This ratio is the table's condition number: it is 1 when the arrows have one length and stand at right angles, and huge when some almost coincide. A tiny change can turn one arrow into its neighbor. In a symmetric table the arrows stand at right angles, and there is nothing to mistake.
 
 **The moral people draw from it**: if you have a table and want its eigenvalues, never go through the polynomial. The polynomial is how eigenvalues are taught, and the detour takes a calm question, whose answer hardly moves, and makes a wild one out of it.
 
@@ -274,7 +274,7 @@ nbCode:
   echo checkRoots()
 
 nbText: &"""
-- The roots of the three polynomials were computed with 60 digits (`oracle.py`), after ten changes each, and narry's compared with them. On the circle the farthest is within {formatFloat(worst(circle), ffScientific, 1)}, around zero {formatFloat(worst(centred), ffScientific, 1)}. For 1 to 20 it is
+- The roots of the three polynomials were computed with 60 digits (`oracle.py`), after ten changes each, and narry's compared with them. On the circle the farthest is within {formatFloat(worst(circle), ffScientific, 1)}, around zero {formatFloat(worst(centered), ffScientific, 1)}. For 1 to 20 it is
   {short(worst(oneToTwenty))}, just where pairs meet, and {tenth(farthest(flying, expected()[2].roots))} at Wilkinson's change.
 - The change to the symmetric table never moved an eigenvalue farther than itself, for three sizes.
 - The same check passes on Nim, with `nim js` and on Nimony, a new compiler for Nim.

@@ -81,7 +81,7 @@ proc run() {.canFail.} =
   assert has(svg, "strides (4, 2), starts at item 1")
   assert has(svg, "axis 0 goes down, axis 1 goes across")
   assert has(svg, "a tile in dashes is one the array steps over")
-  # without its own colours, for a page that has them; and the rules such a page takes
+  # without its own colors, for a page that has them; and the rules such a page takes
   let plain = draw(odd, memory = true, style = false)
   assert has(plain, "<svg class=\"arr\"") and not has(plain, "<style>") and not has(plain, "#")
   assert has(drawCss(), ".arr .t11 rect") and not has(drawCss(), "#")
@@ -137,9 +137,10 @@ proc run() {.canFail.} =
   # as text: the head and the tail, with dots between
   let words = drawText(big)
   assert has(words, "...") and occurrences(words, "\n") < 30
-  # a pixel: the last axis is the colour of a tile
-  var colour = drawOptions(look = lkColour)
-  let pixels = draw(asarray(@[255, 0, 0, 0, 0, 255], dtUint8).reshape(@[1, 2, 3]), colour)
+  # a pixel: the last axis is the color of a tile
+  assert lkGrey == lkGray and lkColour == lkColor      # their names until 0.3.2
+  var color = drawOptions(look = lkColor)
+  let pixels = draw(asarray(@[255, 0, 0, 0, 0, 255], dtUint8).reshape(@[1, 2, 3]), color)
   assert has(pixels, "fill=\"rgb(255,0,0)\"") and has(pixels, "fill=\"rgb(0,0,255)\"")
   assert occurrences(pixels, "<rect class=\"px\"") == 2
   # an empty array and an array with no axis are drawn, not refused

@@ -15,7 +15,7 @@ proc checkTown*(seed: int): string {.raises: ArrayError.} =
   must(not take(wet, t.homes), "a house in the lake")
   let apart = hypot(take(x, t.homes)[_, newaxis] - take(x, t.homes), take(y, t.homes)[_, newaxis] - take(y, t.homes))
   must(apart + eye(homes.len) > 0.124, "two houses on one plot")
-  # nobody can come sooner by asking a neighbour first, and everybody arrives
+  # nobody can come sooner by asking a neighbor first, and everybody arrives
   must(isfinite(t.walks.time), "a place without a way to church")
   let time = t.walks.time.reshape([-1])
   must((take(time, t.walks.next) < time) or (arange(posts * posts) == t.church), "a step that does not come nearer")

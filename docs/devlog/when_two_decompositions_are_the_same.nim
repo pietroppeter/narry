@@ -241,9 +241,9 @@ the square root of the eigenvalues of such a table has to expect it.
 |---|---|
 | no rows, no columns, one number, one row, one column | loops that start at 1, a division by a length of zero |
 | zeros, ones, the identity | equal values, and a rotation computed from 0 over 0 |
-| a ring of points, each tied to its neighbours | values in exact pairs |
+| a ring of points, each tied to its neighbors | values in exact pairs |
 | Wilkinson's table | pairs that agree in all digits but the last few: a solver repeats its steps, and its rule for stopping may wait until two values can be told apart |
-| one large value and nine tiny, or the reverse; values that fall from 1 to epsilon | a stopping rule that compares with the neighbours, not with the table |
+| one large value and nine tiny, or the reverse; values that fall from 1 to epsilon | a stopping rule that compares with the neighbors, not with the table |
 | Hilbert's table, 1/(i+j+1) at row i and column j | digits: its rows nearly repeat each other, so its smallest values are almost zero |
 | Läuchli's table, a row of ones over a diagonal of 1e-8 | the short way to an SVD, through the table times itself, which loses the 1e-8; and Gram-Schmidt's QR, the schoolbook way, which loses the right angles |
 | numbers near 1e300 and near 1e-300 | anything that squares a number |

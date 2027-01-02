@@ -1,5 +1,5 @@
 ## The pictures of the post *What is the sound of snow?*, as SVG text: how loud each pitch is, a waveform, two flakes, their bubbles, how
-## much a layer keeps. They name no colour but the page's own, so they follow light and dark. The figures to press draw with them too.
+## much a layer keeps. They name no color but the page's own, so they follow light and dark. The figures to press draw with them too.
 import std/[math, strutils]
 import narry
 
@@ -21,14 +21,14 @@ func words(x, y: float; anchor, s: string; more = ""): string =
   "<text class=\"lab\" x=\"" & n(x) & "\" y=\"" & n(y) & "\" text-anchor=\"" & anchor & "\"" & more & ">" & s & "</text>"
 func line(x1, y1, x2, y2: float; more = faint): string =
   "<line x1=\"" & n(x1) & "\" y1=\"" & n(y1) & "\" x2=\"" & n(x2) & "\" y2=\"" & n(y2) & "\" " & more & "/>"
-func disc(x, y: float; more: string): string =
+func disk(x, y: float; more: string): string =
   "<circle cx=\"" & n(x) & "\" cy=\"" & n(y) & "\" r=\"3.6\" " & more & "/>"
 func svg(high: float; label, inside: string): string =
   "<svg class=\"arr\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 " & n(wide) & " " & n(high) & "\" width=\"" & n(wide) &
     "\" role=\"img\" aria-label=\"" & label & "\">" & inside & "</svg>"
 
 type Line* = object
-  ## A line of a chart and its name. `accent`: 1 the page's first colour, 2 its second, 0 grey. A chart with `dots` has marks and no line.
+  ## A line of a chart and its name. `accent`: 1 the page's first color, 2 its second, 0 gray. A chart with `dots` has marks and no line.
   name*: string
   x*, y*: seq[float]
   accent*: int
@@ -50,7 +50,7 @@ func py(s: Sheet; y: float): float = above + (s.y1 - clamp(y, s.y0, s.y1)) / (s.
 
 func drawn(s: Sheet; l: Line): string =
   if l.dots:
-    for i in 0 ..< l.x.len: result.add disc(s.px(l.x[i]), s.py(l.y[i]), "fill=\"" & l.ink & "\"")
+    for i in 0 ..< l.x.len: result.add disk(s.px(l.x[i]), s.py(l.y[i]), "fill=\"" & l.ink & "\"")
     return
   var d = ""
   for i in 0 ..< l.x.len: d.add (if i == 0: "M" else: "L") & n(s.px(l.x[i])) & " " & n(s.py(l.y[i]))
@@ -67,7 +67,7 @@ func chart(s: Sheet; xs, ys: seq[float]; xName, yName, label: string; lines: seq
   var y = foot + 48
   for l in lines:
     if l.name.len == 0: continue
-    body.add (if l.dots: disc(left + 9, y - 4, "fill=\"" & l.ink & "\"")
+    body.add (if l.dots: disk(left + 9, y - 4, "fill=\"" & l.ink & "\"")
               else: line(left, y - 4, left + 18, y - 4, "stroke=\"" & l.ink & "\" stroke-width=\"" & (if l.accent == 0: "1.4\" stroke-opacity=\".6" else: "2.2") & "\"" & (if l.dashed: " stroke-dasharray=\"4 3\"" else: "")))
     body.add words(left + 24, y, "start", l.name)
     y += 16

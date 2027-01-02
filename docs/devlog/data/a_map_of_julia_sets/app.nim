@@ -2,7 +2,7 @@
 ## plane: the map, whose middle is c, and the Julia set of that c. Each shows at once the latest picture it has, moved to where it belongs,
 ## then a quick picture, and when nothing has moved for a moment a fine one.
 import std/[asyncjs, dom, jsffi, math, strformat, strutils, sugar]
-import digits, deep, colours, engine, panel, ends
+import digits, deep, colors, engine, panel, ends
 import ../../../figures/fingers
 import ../../../figures/controls
 
@@ -315,9 +315,9 @@ proc explorer(root: Element; e: Engine) =
     of "same":
       together(not same)
       changed(map)
-    of "colours":
+    of "colors":
       which = (which + 1) mod paletteNames.len
-      b.innerHTML = cstring("Colours: " & paletteNames[which])
+      b.innerHTML = cstring("Colors: " & paletteNames[which])
       draw()
     of "copy":
       let digitsNeeded = min(max(int(ceil(-log10(map.width))) + 5, 6), 46)

@@ -200,7 +200,7 @@ should come first, the fourth stretch moves up and the plan still holds.
 """, nkQuestion, "For Pietro: functions first, then speed?")
 
 nbNote("""
-*A real photograph* was first on the list of side quests. It would read a photograph into an array, turn it grey, blur it and
+*A real photograph* was first on the list of side quests. It would read a photograph into an array, turn it gray, blur it and
 look for edges. It needs a picture of our own, so it left the short list and waits among the later quests until Pietro has one to give.
 """, nkQuestion, "For Pietro: a photograph")
 

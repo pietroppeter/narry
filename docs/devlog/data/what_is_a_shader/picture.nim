@@ -1,5 +1,5 @@
 ## Draws an array of numbers from -1 to 1 as SVG, for the pictures that the page has before any script runs: blue below 0, white
-## at 0, purple above, in 13 shades. Neighbours of one shade in a row become one piece of a path.
+## at 0, purple above, in 13 shades. Neighbors of one shade in a row become one piece of a path.
 import std/[strformat, strutils]
 import narry
 

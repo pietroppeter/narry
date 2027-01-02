@@ -1,6 +1,6 @@
 ## The two charts of the post, as SVG text, and the count of words behind the first. Neither
-## names a colour: they use the classes of the drawings of an array (`.arr`, and `.ax0`,
-## `.ax1` for two of the colours, in docs/theme.nim).
+## names a color: they use the classes of the drawings of an array (`.arr`, and `.ax0`,
+## `.ax1` for two of the colors, in docs/theme.nim).
 import std/[strutils, unicode]
 
 # ---- How long a line is
@@ -47,7 +47,7 @@ type Pair* = object
 
 proc lengthChart*(pairs: seq[Pair]): string =
   ## For each program a line from its length in APL (a square) to its length in narry (a
-  ## disc), on one scale of words.
+  ## disk), on one scale of words.
   const left = 128
   const right = 14
   const pitch = 21

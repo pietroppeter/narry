@@ -30,7 +30,7 @@ check a port of scikit-learn number by number, the port must draw the numbers Nu
   made with integer arithmetic and with float arithmetic that every machine rounds the same
   way. A normal draw is `sqrt(-2 log(r) / r) * x`, and an exponential one `-log(1 - x)`: the
   logarithm is one of the functions decision 0009 lets be 2 units in the last place away,
-  because no two maths libraries agree on it. Measured on 100,000 draws from seed 0
+  because no two math libraries agree on it. Measured on 100,000 draws from seed 0
   (`normals.json` in the same folder): compiled to C on the machine the reference values were
   stored on, every draw is NumPy's bits; in JavaScript and on Nimony about 3 normal draws in
   100 are not, the farthest 3 units away, and 7 exponential ones in 100, 1 unit away.

@@ -37,7 +37,7 @@ for n in (10, 1000, 100_000, 1_000_000):
         "twelve": lambda: (((((a * b + a) * b + a) * b + a) * b + a) * b + a) * b + a,
         "sigmoid": lambda: 1 / (1 + np.exp(-a)),
         "step": lambda: a - rate * b,
-        "centred": lambda: (table - means) / spread,
+        "centered": lambda: (table - means) / spread,
     }
     batch = max(1, 10_000 // n)
     rows.append({"n": n} | {name: round(ns_each(f, batch) / n, 3) for name, f in cases.items()})

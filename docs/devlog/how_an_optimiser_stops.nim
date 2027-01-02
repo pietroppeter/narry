@@ -1,4 +1,4 @@
-## devlog: 25 Dec 2026 V research.10 | How an optimiser stops | A fit is a walk downhill that ends when it is near enough. How L-BFGS chooses its steps, how far from the bottom scikit-learn stops, and why ours can still end in the same place to eleven digits.
+## devlog: 25 Dec 2026 V research.10 | How an optimizer stops | A fit is a walk downhill that ends when it is near enough. How L-BFGS chooses its steps, how far from the bottom scikit-learn stops, and why ours can still end in the same place to eleven digits.
 ## kind: research
 import std/[strutils, strformat, os, json, math, sequtils]
 import nimib
@@ -80,14 +80,14 @@ doAssert not converged(raw) and not converged(unscaled)
 
 nbText: """
 A regression is fitted by walking downhill. The ground is the loss, a height for every choice of the coefficients, and
-the best fit is its lowest point. No formula says where that is, so an optimiser starts somewhere, takes a step down, looks again, and stops when it
+the best fit is its lowest point. No formula says where that is, so an optimizer starts somewhere, takes a step down, looks again, and stops when it
 is near enough.
 
 *Near enough* is our problem. Soon we write scikit-learn's logistic regression [with narry](../two-ways-from-here/) and
 compare the two. If both stop early, how close must they be?
 
 narry is an array library for Nim. Pietro, its author, builds it with coding agents, the *we* of this post. To answer the question, we made nine logistic regressions with scikit-learn, with SciPy and
-with optimisers of our own in NumPy, on one Intel processor, before this page was written. Then we wrote the optimiser in Nim, with narry for its arrays and their products. That program
+with optimizers of our own in NumPy, on one Intel processor, before this page was written. Then we wrote the optimizer in Nim, with narry for its arrays and their products. That program
 made six of the nine fits again when the page was built, and it runs in the figure below.
 
 Here is the walker scikit-learn uses, a method called L-BFGS, in a valley made to be hard. Press *walk*, then let it remember nothing and walk again:
@@ -98,12 +98,12 @@ nbInteractive("valley", firstPanel(), """
 """)
 
 nbHowMade &"""
-**The ground** is a function that Howard Rosenbrock made up in 1960 to give optimisers a hard time: `(1 - x)² + 100 (y - x²)²`. Its valley follows
+**The ground** is a function that Howard Rosenbrock made up in 1960 to give optimizers a hard time: `(1 - x)² + 100 (y - x²)²`. Its valley follows
 the curve y = x², and its lowest point is (1, 1). A row of places and a column of places, broadcast, give the whole map in one line, and the logarithm keeps the valley
 visible beside walls a thousand times higher:
 
 {part("chart.nim", "proc ground(")}
-The heights are sorted into 12 bands, and equal neighbours in a row become one piece of an SVG path. Each band is the same blue, more or less transparent.
+The heights are sorted into 12 bands, and equal neighbors in a row become one piece of an SVG path. Each band is the same blue, more or less transparent.
 
 **The walk** is the list of places the walker accepted. Each press of *one look* tells it the height and the slope at the empty square:
 
@@ -249,7 +249,7 @@ is never as exact as its numbers look: about half their digits are real.
 
 ## SciPy's Cholesky, and why we leave it
 
-[The plan of this phase](../two-ways-from-here/) builds this regression before narry has any linear algebra beyond products, and one fact spoke against that order. SciPy's optimiser, L-BFGS-**B**, solves small systems of equations with a Cholesky decomposition, and narry has none.
+[The plan of this phase](../two-ways-from-here/) builds this regression before narry has any linear algebra beyond products, and one fact spoke against that order. SciPy's optimizer, L-BFGS-**B**, solves small systems of equations with a Cholesky decomposition, and narry has none.
 
 The last *B* is for *bounds*: a coefficient may be kept, say, above zero. With bounds the walker must know the curvature restricted to the coefficients that are still free, and the two loops cannot
 give that. So its authors wrote the same memory as one small matrix, 20 by 20 for ten pairs, which can be restricted and then solved.
@@ -309,7 +309,7 @@ fractions near 0.01. After 100 steps scikit-learn warns, and its coefficients ar
 
 There, the four settings are already {sci(machines(raw, "0.0001"))} apart. Nothing can be compared with such an answer. The warning is right, and so is its advice: scale the columns.
 
-### Another optimiser
+### Another optimizer
 
 What if we copied the two loops and not the search? We tried the simplest one: halve the step until it is low enough. On {sameSpot} of the seven fits that arrive it ends in the same place, since every first try is taken and the search has nothing to say. On *digits* it ends
 {sci(at(digits, 1e-4)["halving"]["from_scipy"].getFloat)} from SciPy's answer: about as near to the lowest point as scikit-learn ({sci(at(digits, 1e-4)["halving"]["off"].getFloat)} against {sci(digits["sklearn"]["off"].getFloat)}), and somewhere else. A test could not tell it from a mistake.
@@ -322,7 +322,7 @@ This is [decision 0069](../../decisions/):
 
 1. **First the loss and its gradient at one given point.** No walk, so almost no tolerance. A mistake in the formula shows here.
 2. **Then the walk, with scikit-learn's own answer**: as many steps, give or take one, and coefficients within 1e-6 of the largest. For fits that arrive within 100 steps.
-3. **Then the place, with the lowest point**: no further than twice the slope where it stopped times the reach. This holds for any optimiser, so it still stands on the day SciPy changes its walk.
+3. **Then the place, with the lowest point**: no further than twice the slope where it stopped times the reach. This holds for any optimizer, so it still stands on the day SciPy changes its walk.
 4. **A fit that runs out of steps** is only asked to run out in the original too.
 
 In the measurements the 1e-6 of the second rule has room: the worst we saw between two settings of the machine was {sci(worstMachine)}, and between SciPy's form and the two loops {sci(worstLoops)}. The third rule is loose. The slope times the reach, which the rule doubles to be safe, was already from {tightest:.1f} to
@@ -330,7 +330,7 @@ In the measurements the 1e-6 of the second rule has room: the worst we saw betwe
 """
 
 nbNote(&"""
-We propose **1e-6** for "the same coefficients as scikit-learn". It is hundreds of times the largest difference that we measured between two settings of the machine ({sci(worstMachine)}). And it is still a hundred times stricter than the lowest point would allow: of the fits that converged, scikit-learn's nearest answer is {sci(nearestPart)} from it, as a part of the largest coefficient. The other way is to compare only predictions or the loss. That is what a user cares about, but it would pass almost any optimiser, a wrong one included.
+We propose **1e-6** for "the same coefficients as scikit-learn". It is hundreds of times the largest difference that we measured between two settings of the machine ({sci(worstMachine)}). And it is still a hundred times stricter than the lowest point would allow: of the fits that converged, scikit-learn's nearest answer is {sci(nearestPart)} from it, as a part of the largest coefficient. The other way is to compare only predictions or the loss. That is what a user cares about, but it would pass almost any optimizer, a wrong one included.
 
 **Pietro's answer**, 25 December 2026: yes, that is the line for "the same fit". It is in [decision 0069](../../decisions/), and
 the step *A logistic regression, in scikit-learn's style*, on the [roadmap](../../roadmap/), is held to it.
@@ -372,7 +372,7 @@ What the library lacked, or made awkward:
 - **There is no norm.** `sqrt(d ∙ d)` does it; `vectorNorm` comes with linear algebra.
 - **A number at the end of an array** (the slope of the intercept) has to be reshaped before `concat` takes it.
 
-None of these stops the step that builds the optimiser.
+None of these stops the step that builds the optimizer.
 
 ## What was checked, and what was not
 
@@ -385,7 +385,7 @@ None of these stops the step that builds the optimiser.
 
 ## What this changes for narry
 
-- The step *An optimiser*, on the [roadmap](../../roadmap/), knows what to write: the two loops, SciPy's search and rules, no bounds, asked and told. `walk.nim` and `search.nim` are its first draft.
+- The step *An optimizer*, on the [roadmap](../../roadmap/), knows what to write: the two loops, SciPy's search and rules, no bounds, asked and told. `walk.nim` and `search.nim` are its first draft.
 - The files of answers from scikit-learn keep the lowest point and the reach of each fit beside its coefficients, and why it stopped.
 - [Decision 0069](../../decisions/) says how a fit is compared.
 - narry needs no Cholesky decomposition for this phase.
@@ -400,7 +400,7 @@ None of these stops the step that builds the optimiser.
 - Richard H. Byrd, Peihuang Lu, Jorge Nocedal and Ciyou Zhu, [*A limited memory algorithm for bound constrained optimization*](https://users.iems.northwestern.edu/~nocedal/PDFfiles/limited.pdf), 1994, and the
   [user's guide of L-BFGS-B](https://users.iems.northwestern.edu/~nocedal/PDFfiles/lbfgsb.pdf), for the bounds and the reverse communication.
 - Jorge J. Moré and David J. Thuente, *Line search algorithms with guaranteed sufficient decrease*, ACM Transactions on Mathematical Software 20(3), 1994.
-- The measurements are `stop.py`, with the data and the two optimisers in `fits.py`; the answers narry is compared with are from `expected.py`. All are in the fold below.
+- The measurements are `stop.py`, with the data and the two optimizers in `fits.py`; the answers narry is compared with are from `expected.py`. All are in the fold below.
 """
 
 nbAppScript "data/how_an_optimiser_stops/app.nim"

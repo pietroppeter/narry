@@ -26,7 +26,7 @@ Times are nanoseconds for one multiplication and its addition, `float64`, square
 
 ## Terms
 
-- **Line**: eight neighbouring `float64`, fetched at once.
+- **Line**: eight neighboring `float64`, fetched at once.
 - **Register**: where a processor holds the numbers it computes with; 16 or 32 of them.
 - **Kernel**: the small product that fills one tile of the answer.
 - **BLAS**: the family of libraries that NumPy takes its product from; OpenBLAS and BLIS are two.

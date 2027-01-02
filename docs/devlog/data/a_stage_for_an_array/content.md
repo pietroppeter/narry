@@ -24,7 +24,7 @@ Before its first array, narry has a place to grow (the stage): a repository whos
 - No OpenSpec requirements for now, because the standard already says what most functions must do.
 - First differences found: `echo` is in `std/syncio` on Nimony; Nimony reads neither `config.nims` nor `nim.cfg`, and rejects the pragma that switches a warning off.
 - The roadmap had 12 steps in 2 phases: preparation and research, then an array for a logistic regression.
-- Abaco has six colours for each mode, light and dark. The post shows every part of a page, because Pietro asked to see them all. On 24 December he chose another look, Tessere, and the page is drawn in it now.
+- Abaco has six colors for each mode, light and dark. The post shows every part of a page, because Pietro asked to see them all. On 24 December he chose another look, Tessere, and the page is drawn in it now.
 
 ## Terms
 

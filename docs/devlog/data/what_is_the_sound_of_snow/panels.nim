@@ -17,7 +17,7 @@ type
     crowd*: int                      ## which of `crowds`
     slower*: int                     ## which of `slowers`
     many*: bool                      ## a snowfall, not the flakes of 1987
-    deep*: int                       ## centimetres of snow over the sound
+    deep*: int                       ## centimeters of snow over the sound
 
 const
   clipSeconds* = 5.0
@@ -46,7 +46,7 @@ proc clipsOf*(cold, warm: string): Clips {.raises: ArrayError.} =
 
 
 proc bandLine*(db: Array; name: string; accent = 0; dashed = false): Line {.raises: ArrayError.} =
-  Line(name: name, x: toFloats(centres(db)), y: toFloats(db), accent: accent, dashed: dashed)
+  Line(name: name, x: toFloats(centers(db)), y: toFloats(db), accent: accent, dashed: dashed)
 
 # ---- two recordings
 
@@ -111,7 +111,7 @@ proc waterPanel*(b: Board; sound: Array): string {.raises: ArrayError.} =
 # ---- under the snow
 
 proc deepView*(b: Board; c: Clips): string {.raises: ArrayError.} =
-  let gone = fades(centres(c.db[0])) * float(b.deep)
+  let gone = fades(centers(c.db[0])) * float(b.deep)
   let at = toFloats(fades(asarray([500.0, 3000.0])) * float(b.deep))
   "<div class=\"app-drawing\">" & spectra(@[bandLine(c.db[0], "the steps in the open"), bandLine(c.db[0] - gone, "under " & $b.deep & " cm of snow", 1)],
     "How loud each pitch is under the snow", -60.0, marks = false) & "</div><p class=\"app-facts\"><span>500 hertz lose <b>" & formatFloat(at[0], ffDecimal, 1) &

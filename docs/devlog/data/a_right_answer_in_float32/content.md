@@ -16,7 +16,7 @@ narry is an array library for Nim, and this prepares its first backend on a GPU.
 
 - The limit is NumPy's: on four million numbers its `float32` functions are at most 3.7 steps away. The exception is `logaddexp`, 79,749 where two numbers nearly cancel; it is measured in the steps of the largest of its arguments and answer.
 - Half a step (the nearest number) for `+ - * /`, square root, remainder and roundings; 2 for `floor_divide`. Infinity and NaN come where NumPy has them. Below 1.2e-38, 0 is a right answer.
-- The judge, `tools/judge32.nim`, asks one in four thousand of all `float32`, the neighbours of the difficult places, and a million pairs. The right answers are computed in 64 bits.
+- The judge, `tools/judge32.nim`, asks one in four thousand of all `float32`, the neighbors of the difficult places, and a million pairs. The right answers are computed in 64 bits.
 - Machines: Apple's GPU on GitHub's Mac, the only real one, and three programs that do a GPU's work on the processor (Microsoft's on Windows, Mesa's on Linux, Google's in Chrome).
 - Of the GPU's own 36, 6 pass on Apple, 7 on Windows, 7 on Linux, 9 in Chrome. The worst places are where the answer is close to 0. WGSL's rules allow it: `atan` may be 4,096 steps away.
 - `+`, `-`, `*`, `negative` and the four roundings are right everywhere, so the GPU's are used.

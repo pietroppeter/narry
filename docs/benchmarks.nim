@@ -15,7 +15,7 @@ const
   threeSizes* = [10, 1000, 1_000_000]
   curveSizes* = [10, 1000, 10_000, 1_000_000, 10_000_000]
   even* = 1.25   ## within this factor, in either direction, two times count as the same
-  shadeLimits = [2.0, 5.0]   ## how many times faster or slower the second and the third shade of a colour start
+  shadeLimits = [2.0, 5.0]   ## how many times faster or slower the second and the third shade of a color start
 
 proc readBench*(path: string): Bench = Bench(data: parseFile(path))
 
@@ -79,7 +79,7 @@ func items*(n: int): string =
   else: insertSep($n, ',')
 
 # --------------------------------------------------------------------------------- the drawings
-# They name no colour: the classes `.bench` of docs/theme.nim have them, the sea of narry and the purple of
+# They name no color: the classes `.bench` of docs/theme.nim have them, the sea of narry and the purple of
 # the reference. Every mark has a `<title>`, which a browser shows when the pointer rests on it.
 
 func esc(s: string): string = s.multiReplace(("&", "&amp;"), ("<", "&lt;"), (">", "&gt;"), ("\"", "&quot;"))
@@ -172,7 +172,7 @@ type
     ## A column of `board`: a way to run and its dtype, the way it is compared with in the same dtype, and what stands over the column, in two lines.
   Moment* = tuple[commit, name: string]   ## a version of the library in the history
 
-const programs* = [("planets", "Five planets, 200 steps"), ("bell", "One long formula"), ("standardise", "Standardise a table"), ("chances", "Scores to chances"),
+const programs* = [("planets", "Five planets, 200 steps"), ("bell", "One long formula"), ("standardize", "Standardize a table"), ("chances", "Scores to chances"),
   ("clusters", "A step of k-means"), ("over", "Pick with a mask"), ("orders", "Sort and count"), ("life", "Game of life"), ("learn", "Regression by hand"),
   ("product", "Matrix product"), ("solve", "500 equations"), ("spectrogram", "Spectrogram"), ("fit", "Fit ten classes"), ("pca", "PCA")]
   ## The programs of tools/bench/programs.nim, and their names for a reader.
@@ -215,18 +215,18 @@ func tone(ratio: float): string =
   if verdict(ratio) == vEven: "e" else: (if ratio < 1: "f" else: "s") & (if far < shadeLimits[0]: "1" elif far < shadeLimits[1]: "2" else: "3")
 
 func tint*(ratio: float): string =
-  ## The colour of `board` for a cell of a table: the sea for faster than NumPy, the purple for slower, grey for about the same.
+  ## The color of `board` for a cell of a table: the sea for faster than NumPy, the purple for slower, gray for about the same.
   let t = tone(ratio)
   if t == "e": return "var(--neutral-2)"
   let (ink, much) = if t[0] == 'f': ("--secondary", [16, 32, 50]) else: ("--primary", [14, 29, 46])
   &"color-mix(in srgb, var({ink}) {much[ord(t[1]) - ord('1')]}%, var(--paper))"
 
-func colourKey*(): Text =
-  ## What the colours of `tint` mean, for the foot of a table: a line for faster, for about the same and for slower, with the shades in use.
+func colorKey*(): Text =
+  ## What the colors of `tint` mean, for the foot of a table: a line for faster, for about the same and for slower, with the shades in use.
   func dots(ratios: varargs[float]): string =
     for r in ratios: result.add "<span class=\"swatch\" style=\"--swatch:" & tint(r) & "\"></span>"
   let (two, five) = ($int(shadeLimits[0]), $int(shadeLimits[1]))
-  html("<div class=\"colour-key\">" & dots(1 / 1.5, 1 / 3.0, 1 / 9.0) & "faster than NumPy<br>" &
+  html("<div class=\"color-key\">" & dots(1 / 1.5, 1 / 3.0, 1 / 9.0) & "faster than NumPy<br>" &
        dots(1.0) & "about the same, within " & $int((even - 1) * 100) & "%<br>" &
        dots(1.5, 3.0, 9.0) & "slower than NumPy<br>" &
        "Each time is compared with NumPy's on the same number of cores. The three shades: up to " & two & " times, " & two & " to " & five & " times, more than " & five & " times.</div>")

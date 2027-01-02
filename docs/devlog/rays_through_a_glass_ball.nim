@@ -72,7 +72,7 @@ Hold a ball of glass in front of your eyes and the room behind it hangs upside d
 **ray tracing**. The figure below does it in your browser, with narry, our array library for Nim, which gives NumPy's answers. Each of its rays is a column of one table.
 """
 
-nbInteractive("look", lookPanel(photo("ball.jpg", "A ball of glass over a chequered floor. In it the floor is above and the sky below", 640, 480)), """
+nbInteractive("look", lookPanel(photo("ball.jpg", "A ball of glass over a checkered floor. In it the floor is above and the sky below", 640, 480)), """
 **Drag the picture** to walk around the ball. **The slider** says how much the ball bends light, and the buttons put it where water, glass and diamond are. A ball of *air* bends nothing and is gone: only its shadow stays. While you move, the picture is made of 4,800 rays; when you stop, a finer one is drawn over
 it, strip by strip.
 """)
@@ -108,14 +108,14 @@ The last lines are the directions of the first three rays, at the top left of th
 
 Every question about a ray becomes a formula on the tables. The first one: how far away is a ball?
 
-A line passes a ball at some smallest distance from its centre. If that is more than the radius, it misses. Otherwise Pythagoras says how much of the line is inside, and half of that, taken back from the nearest point, is where the line goes in.
+A line passes a ball at some smallest distance from its center. If that is more than the radius, it misses. Otherwise Pythagoras says how much of the line is inside, and half of that, taken back from the nearest point, is where the line goes in.
 """ & codeOf("tracer.nim", "distance") & """
 
 `dot` multiplies two tables and adds up each column, so it gives one number for each ray. The `maximum` keeps the square root away from negative numbers, for the rays that miss, and `where` then puts `never`, a very large number, in their place. There is no `if`: all rays go through all the
-arithmetic, and the choice comes last. A meeting nearer than `tiny`, 0.001, does not count, because that ray has only just left the surface of the ball. `centre` takes `rays.start` for its dtype and its backend, and `{.raises: ArrayError.}` says how the procedure can fail.
+arithmetic, and the choice comes last. A meeting nearer than `tiny`, 0.001, does not count, because that ray has only just left the surface of the ball. `center` takes `rays.start` for its dtype and its backend, and `{.raises: ArrayError.}` says how the procedure can fail.
 
-The colours of the floor, of the painted balls and of the sky are more of the same, in the procedure `colours`. It computes the distance to the floor and to each painted ball, and with `where` keeps the nearest for each ray. From the points found there, a second table of rays goes towards the sun: where one of them meets a painted ball, the point is in shadow.
-Last comes the haze: the farther a thing is from the middle of the scene, the more its colour is mixed with that of the sky. The code is in the fold *How this picture was made*, further down.
+The colors of the floor, of the painted balls and of the sky are more of the same, in the procedure `colors`. It computes the distance to the floor and to each painted ball, and with `where` keeps the nearest for each ray. From the points found there, a second table of rays goes towards the sun: where one of them meets a painted ball, the point is in shadow.
+Last comes the haze: the farther a thing is from the middle of the scene, the more its color is mixed with that of the sky. The code is in the fold *How this picture was made*, further down.
 
 ## The bend
 
@@ -125,7 +125,7 @@ Light is slower in glass than in air. Where it goes in at a slant it changes dir
 nbMath("\\sin(\\text{angle inside}) = \\frac{\\sin(\\text{angle outside})}{n}", "Both angles are measured from the line that stands straight up on the surface, and *n* is the index.")
 
 nbText: """
-A ball bends light twice, on the way in and on the way out, both times towards its axis, the line through its centre along which the light travels. This is the ball cut in half, with light from the top of a tree and from its foot:
+A ball bends light twice, on the way in and on the way out, both times towards its axis, the line through its center along which the light travels. This is the ball cut in half, with light from the top of a tree and from its foot:
 """
 
 nbInteractive("bend", bendPanel(150), """
@@ -167,7 +167,7 @@ block:
 Straight on, glass mirrors {wholeNumber(straight * 100)}% of the light, and at the rim all of it. The tracer follows the light through one bounce inside the ball. After it a small part would bounce again, and the program lets that part out too, so that no light is lost. This is the code:
 """ & codeOf("tracer.nim", "seenInGlass") & """
 
-The procedure `trace` puts the picture together. It computes the colours of all the rays as if the glass were not there. Then a mask, one bool for each ray, picks the columns of the rays that meet the glass before anything else. `seenInGlass` computes the colours of those, and `result[_, mask] = seen` writes them over the first ones.
+The procedure `trace` puts the picture together. It computes the colors of all the rays as if the glass were not there. Then a mask, one bool for each ray, picks the columns of the rays that meet the glass before anything else. `seenInGlass` computes the colors of those, and `result[_, mask] = seen` writes them over the first ones.
 """
 
 nbText: "With another index the same ball is made of something else:"
@@ -177,11 +177,11 @@ Top left 1.0, no ball at all, only a shadow. Top right 1.33, a ball of water. Bo
 """)
 
 nbHowMade """
-**1.** `eye` makes a ray for each pixel (or nine, to soften the edges), `trace` finds their colours, and `picture` puts them in rows and columns:
+**1.** `eye` makes a ray for each pixel (or nine, to soften the edges), `trace` finds their colors, and `picture` puts them in rows and columns:
 """ & codeOf("tracer.nim", "eye", "trace", "picture") & """
 
 **2.** What a ray sees in the world without the glass:
-""" & codeOf("tracer.nim", "colours", "sky", "shadow") & """
+""" & codeOf("tracer.nim", "colors", "sky", "shadow") & """
 
 **3.** `pictures.nim` traced the still pictures and `pictures.sh` saved them as JPEG files. The two figures you can touch run the same `tracer.nim`, compiled to JavaScript.
 
@@ -243,11 +243,11 @@ Now the same picture is timed two ways: with whole tables, on narry's own backen
 """
 
 nbSvg(barChart(@[
-    Bar(name: "a loop for each ray, four threads", value: mac.loop(960, "four threads"), colour: 0),
-    Bar(name: "a loop for each ray, one core", value: mac.loop(960), colour: 0),
-    Bar(name: "tables, narry's own backend, one core", value: mac.tables0("cpu", "bkCpu", 960), colour: 1),
-    Bar(name: "tables, the Mac's GPU", value: mac.tables0("gpu", "bkGpu", 960), colour: 2),
-    Bar(name: "tables, Arraymancer, one core", value: mac.tables0("arraymancer", "bkArraymancer", 960), colour: 2)],
+    Bar(name: "a loop for each ray, four threads", value: mac.loop(960, "four threads"), color: 0),
+    Bar(name: "a loop for each ray, one core", value: mac.loop(960), color: 0),
+    Bar(name: "tables, narry's own backend, one core", value: mac.tables0("cpu", "bkCpu", 960), color: 1),
+    Bar(name: "tables, the Mac's GPU", value: mac.tables0("gpu", "bkGpu", 960), color: 2),
+    Bar(name: "tables, Arraymancer, one core", value: mac.tables0("arraymancer", "bkArraymancer", 960), color: 2)],
   "milliseconds for a picture, less is better", "Times of one picture: the loop is fastest, then narry's own backend, the GPU, Arraymancer"),
   "One picture of 1,228,800 rays on a virtual Apple M1. The tables are in `float32`, the loop in `float64`.")
 
@@ -279,7 +279,7 @@ block:
 nbText: &"""
 **Why the loop wins.** To see why the plain loop is faster, we counted what the program with whole tables asks of narry's backend, the part of the library that stores the arrays and computes with them. For one picture of 240 by 320, the program makes {insertSep($requests, ',')} requests, and the backend computes
 {insertSep($numbers, ',')} numbers, about {wholeNumber(perRay)} for each ray. The backend computes each number in well under a nanosecond, which is quick. But for most requests the backend writes a whole new table to memory, and for the next request it reads that table back. The plain loop avoids this traffic, because it keeps
-a ray in the processor's registers, the small storage inside the processor itself, until the ray's colour is known.
+a ray in the processor's registers, the small storage inside the processor itself, until the ray's color is known.
 
 The plain loop can also skip work. When it finds that a point is in the shadow of one ball, it does not check the other balls for that point. The program with whole tables checks every ball for every point, because each request computes a whole table.
 
@@ -309,7 +309,7 @@ We compared the pictures with those of the second program, on the two backends t
 """, nkDone, "Checked")
 
 nbNote("""
-The Mac is a virtual machine that shares its hardware with others, and its times move from run to run. An iPhone was not timed: the figure at the top shows your own numbers. Colours that bend by different amounts, which give glass and diamonds their rainbows, are left out, and so is the bright spot that real glass makes in its shadow.
+The Mac is a virtual machine that shares its hardware with others, and its times move from run to run. An iPhone was not timed: the figure at the top shows your own numbers. Colors that bend by different amounts, which give glass and diamonds their rainbows, are left out, and so is the bright spot that real glass makes in its shadow.
 """, nkWarning, "Not checked, or not there")
 
 nbText: &"""
@@ -319,7 +319,7 @@ nbText: &"""
 - **A formula with many steps is where whole arrays lose to a loop**, because the answer of every step goes through memory. A planned step of the roadmap joins a whole formula into one kernel, first for the GPU, where a kernel is a program that runs for each number. When it is done, this tracer should be timed again.
 - **Vectors go in columns**, a row for all the x. A program that keeps its points as rows of three, as most data comes, takes {turned(mac)} times as long on narry's own backend on the Mac, and {turned(cloud)} times on Linux, in `float32`. On Arraymancer, on one core, the difference is much smaller, except for the largest picture on Linux ({times(cloud.tables0("arraymancer-row", "bkArraymancer", 960) / cloud.tables0("arraymancer", "bkArraymancer", 960))} times).
 - Nothing was missing from the library: the tracer needed no function that narry does not have.
-- One quest proposed: **a rainbow from one drop**. The same `meet`, on a ball of water, with an index that changes a little with the colour. It should give the 42 degrees at which the common rainbow stands.
+- One quest proposed: **a rainbow from one drop**. The same `meet`, on a ball of water, with an index that changes a little with the color. It should give the 42 degrees at which the common rainbow stands.
 
 ## Sources
 

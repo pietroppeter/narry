@@ -13,7 +13,7 @@ proc ms(rounds: int; body: proc ()): string =
 
 let t = buildTown(7)
 let s = sceneOf(t)
-let g = repeat("808080 ", 20)      # the colours change nothing here, only how many there are
+let g = repeat("808080 ", 20)      # the colors change nothing here, only how many there are
 let p = paletteOf(g, g, g, g, g, g, g)
 echo "{\"build\": ", ms(10, proc () = discard buildTown(7)), ", \"light\": ", ms(20, proc () = discard lit(t, s, p, 17.3, 1.0)),
      ", \"turn\": ", ms(60, proc () = discard seen(s, 0.4)), "}"

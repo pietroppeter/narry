@@ -51,7 +51,7 @@ nbText: &"""
 
 A *register* is one of the few places inside a processor where numbers must be to be added or multiplied. A *wide* one holds several, and one instruction works on all of them. Most Intel and AMD processors of the last ten years have registers of four `float64`, and some have registers of eight. Apple's have registers of two, but 32 of them, where a processor with registers of four has 16.
 
-A *kernel* is the small loop at the centre of a product. It makes a *tile* of the answer, such as six rows by eight columns, and keeps it in registers for a few hundred steps, so the memory is not asked for it each time. In one step, each number of the tile gets one more product added to it. The code around the kernel takes the two tables a *block* at a time, and copies each block so that the kernel finds its numbers one after the other. In the tables below, *blocks* is this whole way to make a product, kernel included. Yesterday's post shows [the code of the blocks](../a-product-as-wide-as-the-processor/) and of the plain loops, and the fold at the end of this page has the blocks as they are now.
+A *kernel* is the small loop at the center of a product. It makes a *tile* of the answer, such as six rows by eight columns, and keeps it in registers for a few hundred steps, so the memory is not asked for it each time. In one step, each number of the tile gets one more product added to it. The code around the kernel takes the two tables a *block* at a time, and copies each block so that the kernel finds its numbers one after the other. In the tables below, *blocks* is this whole way to make a product, kernel included. Yesterday's post shows [the code of the blocks](../a-product-as-wide-as-the-processor/) and of the plain loops, and the fold at the end of this page has the blocks as they are now.
 
 ## Why Nimony was left out
 
@@ -72,7 +72,7 @@ There is no assembly and no name of an instruction in it. `vector_size(32)` tell
 
 `-ffp-contract=off`, in the line that adds the C file, is there for the bits. A processor can multiply and add with one rounding in place of two, which is faster and ends in other last digits. If the C compiler used that, the answer would depend on the machine.
 
-Two rules of Nimony's shaped the Nim side. Nimony checks a generic procedure, one written for any dtype, before the dtype is known. At that moment it cannot tell which kernel fits, so the procedure that goes through the blocks receives the kernel as an argument. And Nimony refuses a global variable that threads could read without synchronisation, so the width that was found is kept in the C file.
+Two rules of Nimony's shaped the Nim side. Nimony checks a generic procedure, one written for any dtype, before the dtype is known. At that moment it cannot tell which kernel fits, so the procedure that goes through the blocks receives the kernel as an argument. And Nimony refuses a global variable that threads could read without synchronization, so the width that was found is kept in the C file.
 
 ## On Nimony
 
@@ -113,7 +113,7 @@ On a Mac laptop the distance is far larger. The one of the page Benchmark takes 
 """
 
 nbNote("""
-- **The bits**: `tests/test_wide.nim` compares the blocks with the plain loops, at each width, on shapes where the tiles end at the edge of the answer and on shapes where they hang over it. It passes on Nim 2 with gcc and with clang, on Nimony, on the Mac and on Linux with ARM, with and without optimisation.
+- **The bits**: `tests/test_wide.nim` compares the blocks with the plain loops, at each width, on shapes where the tiles end at the edge of the answer and on shapes where they hang over it. It passes on Nim 2 with gcc and with clang, on Nimony, on the Mac and on Linux with ARM, with and without optimization.
 - **Nim 2 is as fast as before** on Intel, with its kernels now in C.
 - **The Mac of the table** is GitHub's, shared with others, and each time is the best of three passes. The laptop on the page Benchmark has not been timed again.
 - **Nimony on a Mac** gets the same code. There we did not time it.

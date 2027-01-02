@@ -9,12 +9,13 @@ from contextlib import redirect_stderr, redirect_stdout
 import narry as ny
 from pyodide.code import eval_code
 
-COLOURS = {  # from the lowest number to the highest
+COLORS = {  # from the lowest number to the highest
     "ice": ["#0d1b2e", "#24507d", "#7fb2d6", "#e3f1fa", "#ffffff"],
     "fire": ["#120d1f", "#6b1f52", "#d2553a", "#f6b14a", "#fff6d8"],
     "sea": ["#0c4a6e", "#4fa3b8", "#f4f1e8", "#d88a5a", "#7c2d3a"],
-    "grey": ["#111111", "#f5f5f5"],
+    "gray": ["#111111", "#f5f5f5"],
 }
+COLORS_BEFORE = {"grey": "gray"}      # a program shared by its address may still say it
 
 
 class Picture:
@@ -22,9 +23,11 @@ class Picture:
         self.rgba, self.high, self.wide, self.hexagons = rgba, high, wide, hexagons
 
 
-def picture(x, colours="ice", low=None, high=None, hexagons=False):
-    """A table of numbers as a picture, a tile for each. `colours` is a name (ice, fire, sea, grey) or a list such as ["#000000", "#ffffff"],
+def picture(x, colors="ice", low=None, high=None, hexagons=False, **before):
+    """A table of numbers as a picture, a tile for each. `colors` is a name (ice, fire, sea, gray) or a list such as ["#000000", "#ffffff"],
     from `low` to `high`, which are the smallest and the largest number unless you say. `hexagons=True` leans the rows, for a floor of six-sided tiles."""
+    colors = before.pop("colours", colors)      # as it was written until 2 January 2027
+    if before: raise TypeError(f"picture has no argument called {next(iter(before))}")
     x = ny.asarray(x)
     if x.ndim != 2: raise ValueError(f"a picture needs a table, with two axes: this array has {x.ndim}")
     if x.size == 0 or x.size > 1_000_000: raise ValueError(f"a picture has from 1 to 1,000,000 tiles: this one has {x.size}")
@@ -32,11 +35,11 @@ def picture(x, colours="ice", low=None, high=None, hexagons=False):
     fine = ny.isfinite(x)
     if low is None: low = float(ny.min(ny.where(fine, x, ny.inf)))
     if high is None: high = float(ny.max(ny.where(fine, x, -ny.inf)))
-    stops = COLOURS.get(colours) if isinstance(colours, str) else colours
-    if not stops: raise ValueError(f"the colours are {', '.join(COLOURS)}, or a list of your own")
+    stops = COLORS.get(COLORS_BEFORE.get(colors, colors)) if isinstance(colors, str) else colors
+    if not stops: raise ValueError(f"the colors are {', '.join(COLORS)}, or a list of your own")
     if len(stops) == 1: stops = [stops[0], stops[0]]
     stops = ny.asarray([[int(c.lstrip("#")[k:k + 2], 16) for k in (0, 2, 4)] + [255] for c in stops], dtype=ny.float64)
-    # 256 colours between the stops, then a colour for each number
+    # 256 colors between the stops, then a color for each number
     at = ny.linspace(0, stops.shape[0] - 1, 256)
     left = ny.astype(ny.clip(ny.floor(at), 0, stops.shape[0] - 2), ny.int64)
     part = (at - ny.astype(left, ny.float64))[:, None]

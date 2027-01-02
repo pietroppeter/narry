@@ -11,8 +11,8 @@ nb.usePost()
 
 let here = docsDir / "devlog" / "data" / "are_sparse_tables_worth_it"
 proc data(name: string): JsonNode = parseFile(here / name & ".json")
-let (words, categories, neighbours, system, models, cost, asks, fitPython) =
-  (data("words"), data("categories"), data("neighbours"), data("system"), data("models"), data("cost"), data("asks"), data("fit_python"))
+let (words, categories, neighbors, system, models, cost, asks, fitPython) =
+  (data("words"), data("categories"), data("neighbors"), data("system"), data("models"), data("cost"), data("asks"), data("fit_python"))
 let clusters = data("clusters")
 let times = readTimes(readFile(here / "crossover.txt"))
 let theirs = readTimes(readFile(here / "crossover_numpy.txt"))
@@ -33,7 +33,7 @@ proc took(seconds: float): string =
   else: fixed(seconds * 1000, (if seconds < 0.001: 2 elif seconds < 0.01: 1 else: 0)) & " ms"
 
 # ---- what fit.nim printed: table, kind, seconds, steps, sum of squares, right
-type Fit = tuple[seconds: float, steps: int, learnt, right: float]
+type Fit = tuple[seconds: float, steps: int, learned, right: float]
 proc ours(table, kind: string): Fit =
   for line in readFile(here / "fit.txt").splitLines:
     let p = line.splitWhitespace
@@ -74,12 +74,12 @@ let allWords = words["by_words"][^1]
 let income = categories["tables"][0]
 let stays = categories["tables"][1]
 let photo = system["sizes"][^1]
-let digits = neighbours["sizes"][^1]
+let digits = neighbors["sizes"][^1]
 let slices = readFile(here / "system.txt").splitWhitespace       # rows, columns, seconds, steps, distance
 let byProducts = asks["products"].len
 proc right(row: JsonNode): string = percent(row.num("right"), 1)
 let products = ours("words", "sparse")
-doAssert products.steps == fitPython["words"]["steps"].getInt and abs(products.learnt / fitPython["words"].num("coef_sum_of_squares") - 1) < 1e-6
+doAssert products.steps == fitPython["words"]["steps"].getInt and abs(products.learned / fitPython["words"].num("coef_sum_of_squares") - 1) < 1e-6
 
 nbText: &"""
 Pietro, narry's author, reading [*Where each function lives*](../where-each-function-lives/), was not sure that sparse tables are always required, or worth it. Both doubts hold. A **sparse table** keeps only the numbers that are not zero, and where they are. This post takes the four
@@ -91,7 +91,7 @@ narry is an array library for Nim, with the functions of the Array API standard,
 | --- | --- |
 | A full product against a sparse one | narry and a toy sparse table written in Nim for this post; NumPy and SciPy |
 | Words, categories, and every model taught twice | scikit-learn |
-| Neighbours | SciPy |
+| Neighbors | SciPy |
 | A photograph smoothed | SciPy; and narry as it is, without a table |
 | Our logistic regression on a sparse table | narry and the toy, beside scikit-learn |
 
@@ -100,10 +100,10 @@ All of them ran on one machine in the cloud, on one core unless a line says othe
 What we found:
 
 - **One use needs it: words in texts.** {thousands(words["rows_of_table"].getInt)} messages with {thousands(allWords["words"].getInt)} different words take {size(allWords.num("full_bytes"))} as a full table and {size(allWords.num("sparse_bytes"))} as a sparse one. With only the 4,000 commonest words a full table fits, but the model learns {fixed(words["by_words"][2].num("full_s") / words["by_words"][2].num("sparse_s"), 0)} times slower and is right {percent(words["by_words"][2].num("right"))} of the time, not {percent(allWords.num("right"))}.
-- **Two uses have a plainer way.** Categories turned into columns need only the *position* of each 1, and a graph of nearest neighbours starts as two ordinary arrays.
+- **Two uses have a plainer way.** Categories turned into columns need only the *position* of each 1, and a graph of nearest neighbors starts as two ordinary arrays.
 - **Large systems of equations need a product, not always a table.** A photograph gives {thousands(photo["n"].getInt)} equations. narry solves them in {took(parseFloat(slices[2]))} today without a table: four slices do the work of its product.
 - **A table need not be very empty for the sparse one to win.** On narry a product is faster below about {percent(times.crossing(20))} to {percent(times.crossing(1))} filled, and memory is saved below two thirds. The real tables here are between {percent(stays.num("filled"), 1)} and {percent(photo.num("filled"), 3)} filled, except the small one of incomes, at {percent(income.num("filled"), 1)}.
-- **A third of the models ask for little more than two products.** {byProducts} of the {models["models"].len} models of scikit-learn that take a sparse table ask it for products: the table times something, and something times the table. Our logistic regression learnt from a sparse table with a toy of some sixty lines, took scikit-learn's steps, and finished in {took(products.seconds)} where scikit-learn takes {took(fitPython["words"].num("seconds"))}.
+- **A third of the models ask for little more than two products.** {byProducts} of the {models["models"].len} models of scikit-learn that take a sparse table ask it for products: the table times something, and something times the table. Our logistic regression learned from a sparse table with a toy of some sixty lines, took scikit-learn's steps, and finished in {took(products.seconds)} where scikit-learn takes {took(fitPython["words"].num("seconds"))}.
 - **The proposal: a few models, those that only multiply their table.** A small sparse table in algy, not a backend of narry's, and no support asked of every model.
 
 ## What a sparse table is
@@ -142,7 +142,7 @@ What a sparse table cannot do is as important. Add 1 to every number, and there 
 Real ones are very empty. These are pieces of three tables of this post, 60 rows by 60 columns of each:
 """
 nbSvg(cornersPicture(data("corners"), [("words", "words"), ("stays", "categories"), ("photo", "a photograph")]), &"""
-A tile is a number that is not zero. **Words**: 60 messages, and 60 words taken evenly from the commonest to the rarest; the filled column on the left is the commonest of all. **Categories**: stays in hospital, a run of columns for each question, one 1 in each run. **A photograph**: each point and its four neighbours. The whole tables are emptier still: {percent(allWords.num("filled"), 2)}, {percent(stays.num("filled"), 1)} and {percent(photo.num("filled"), 3)} filled.
+A tile is a number that is not zero. **Words**: 60 messages, and 60 words taken evenly from the commonest to the rarest; the filled column on the left is the commonest of all. **Categories**: stays in hospital, a run of columns for each question, one 1 in each run. **A photograph**: each point and its four neighbors. The whole tables are emptier still: {percent(allWords.num("filled"), 2)}, {percent(stays.num("filled"), 1)} and {percent(photo.num("filled"), 3)} filled.
 """)
 nbHowMade(&"""
 The three tables are made by the scripts of the measurements below. `corners.py` takes 60 rows and 60 columns of each and writes the places that are not zero, and this draws a tile for each.
@@ -193,7 +193,7 @@ scikit-learn's advice is [*10% non-zeros max*](https://scikit-learn.org/stable/c
 
 ### Words in texts
 
-The commonest way to give a text to a model is to count its words: a row for each text, a column for each word of all the texts. The 20 newsgroups are messages from twenty groups of the 1990s, and the model has to say which group a message is from. It learnt from {thousands(words["rows_of_table"].getInt)} and was asked about {thousands(words["tested_on"].getInt)} others.
+The commonest way to give a text to a model is to count its words: a row for each text, a column for each word of all the texts. The 20 newsgroups are messages from twenty groups of the 1990s, and the model has to say which group a message is from. It learned from {thousands(words["rows_of_table"].getInt)} and was asked about {thousands(words["tested_on"].getInt)} others.
 
 The full table with all the words, {size(allWords.num("full_bytes"))}, was not tried. The usual advice when a table is too wide is to keep the commonest words. So does one need the rest? In this table, *right* is the part of the other messages whose group the model found, and naive Bayes is a simpler model, for comparison:
 """
@@ -267,17 +267,17 @@ nbCode:
 nbText: &"""
 That takes {size(stays.num("positions_bytes"))} for the stays, where the sparse table takes {size(stays.num("sparse_bytes"))}. And the two ways without columns did as well or better on the larger table, in less time. **This use does not need a sparse table.**
 
-### Neighbours
+### Neighbors
 
 Several models join each point to the ones most like it and then work on that graph: clusters by spectral methods, maps in two dimensions, labels that spread. Written as a table, the graph has a row and a column for each point, so {thousands(digits["n"].getInt)} handwritten digits make {size(digits.num("full_bytes"))}.
 
-But the search does not give a table. It gives, for each point, the positions of its 10 neighbours and their distances: **two ordinary arrays of {thousands(digits["n"].getInt)} by 10**. What comes after asks for the smallest eigenvalues, and their eigenvectors, of a table made from the graph, its Laplacian (they are also called the lowest vibrations of the graph). Those vectors give each point a few numbers, and points that are well joined get similar ones. They can be found with products alone:
+But the search does not give a table. It gives, for each point, the positions of its 10 neighbors and their distances: **two ordinary arrays of {thousands(digits["n"].getInt)} by 10**. What comes after asks for the smallest eigenvalues, and their eigenvectors, of a table made from the graph, its Laplacian (they are also called the lowest vibrations of the graph). Those vectors give each point a few numbers, and points that are well joined get similar ones. They can be found with products alone:
 """
 type NearRow = object
   n: string
   full, sparse: string
 var nearRows: seq[NearRow]
-for r in neighbours["sizes"]:
+for r in neighbors["sizes"]:
   nearRows.add NearRow(n: thousands(r["n"].getInt), full: size(r.num("full_bytes")) & ", " & took(r.num("full_s")), sparse: size(r.num("sparse_bytes")) & ", " & took(r.num("sparse_s")))
 let nearTable = tabella(nearRows, rownameCol = "n"):
   tabHeader "The eight lowest vibrations of a graph of digits", "memory and time, SciPy; the full table was asked for the eigenvalues only"
@@ -288,11 +288,11 @@ let nearTable = tabella(nearRows, rownameCol = "n"):
   optCssTheme()
 nbTable nearTable
 nbText: &"""
-The gain is not only the table's: the second column also uses another method, which only ever multiplies. How much of the gain is the method's was not measured. (There is one snag: a neighbour of mine may not have me among its own, so every link is added in the other direction too, and rows then have different lengths. A product can still be written from the two arrays. For the links as they were found, take the numbers at the positions of the neighbours and add them up; for the other direction, add each point's number at the positions of its neighbours.)
+The gain is not only the table's: the second column also uses another method, which only ever multiplies. How much of the gain is the method's was not measured. (There is one snag: a neighbor of mine may not have me among its own, so every link is added in the other direction too, and rows then have different lengths. A product can still be written from the two arrays. For the links as they were found, take the numbers at the positions of the neighbors and add them up; for the other direction, add each point's number at the positions of its neighbors.)
 
 ### Large systems of equations
 
-This is the use SciPy's sparse part was first made for: physics on a grid or a mesh, where each unknown touches only its neighbours. Here the system smooths a photograph (`china.jpg`, an example that comes with scikit-learn) and keeps its edges. Every point wants to stay as it is and to be like its four neighbours, less so across an edge. That is one equation for each point, {thousands(photo["n"].getInt)} for a photograph of {photo["height"].getInt} by {photo["width"].getInt}.
+This is the use SciPy's sparse part was first made for: physics on a grid or a mesh, where each unknown touches only its neighbors. Here the system smooths a photograph (`china.jpg`, an example that comes with scikit-learn) and keeps its edges. Every point wants to stay as it is and to be like its four neighbors, less so across an edge. That is one equation for each point, {thousands(photo["n"].getInt)} for a photograph of {photo["height"].getInt} by {photo["width"].getInt}.
 
 It was solved in four ways: with the full table; with the sparse one split into two triangles (an LU decomposition); and by a method that only multiplies, explained under the table, once with a sparse table and once with none.
 """
@@ -314,7 +314,7 @@ let systemTable = tabella(systemRows, rownameCol = "n"):
 nbTable systemTable
 let sys = readFile(here / "system.nim")
 nbText: &"""
-From about 400 equations the full table is the slowest, and soon it does not fit. The last two columns are **conjugate gradients**: start from a guess, multiply it by the table, see what is wrong, correct the guess, and repeat, {photo["steps"].getInt} times here. The method never looks inside the table. So the last column has none. A row of this table only compares a point with its four neighbours, and on a grid that is a subtraction of `x` and `x` moved by one place: *the table times x* is a few slices. This is narry, with nothing added.
+From about 400 equations the full table is the slowest, and soon it does not fit. The last two columns are **conjugate gradients**: start from a guess, multiply it by the table, see what is wrong, correct the guess, and repeat, {photo["steps"].getInt} times here. The method never looks inside the table. So the last column has none. A row of this table only compares a point with its four neighbors, and on a grid that is a subtraction of `x` and `x` moved by one place: *the table times x* is a few slices. This is narry, with nothing added.
 `down` and `right` are two arrays made from the photograph beforehand. They say how strongly each point holds the one below it and the one on its right: up to 5, and little across an edge. In the brackets `_` is a whole axis or its open end, and `0 .. ^2` stops one before the last:
 
 ```nim
@@ -329,7 +329,7 @@ and that is a large piece of work of its own: SciPy's is [SuperLU](https://porta
 scikit-learn's models say whether they accept a sparse table. All those that do, and need no other model to be made, were taught the same table twice, full and sparse: {thousands(models["rows"].getInt)} messages and their {thousands(models["columns"].getInt)} commonest words, {percent(models.num("filled"), 1)} filled. {both} of the {models["models"].len} finished both, {late} did not finish within 25 seconds on one of them or on both, and {unfit} stopped at these messages with an error (most want several answers for a row, or many more columns).
 
 - **{faster} were faster on the sparse one**, {slower} slower, and {both - faster - slower} the same within a quarter. The middle one was {fixed(middle, 1)} times faster.
-- **{same} learnt the same**, within a thousandth, and {others.len} did not. {nearOnes} of those look for neighbours, and probably have an excuse: at equal distances, neighbours come in another order. But some are really two programs under one name. `HDBSCAN` looks for its clusters another way when the table is sparse, and found {clusters["sparse"]["clusters"].getInt} where it found {clusters["full"]["clusters"].getInt} in the full one. `SGDClassifier` moves its intercept, on a sparse table,
+- **{same} learned the same**, within a thousandth, and {others.len} did not. {nearOnes} of those look for neighbors, and probably have an excuse: at equal distances, neighbors come in another order. But some are really two programs under one name. `HDBSCAN` looks for its clusters another way when the table is sparse, and found {clusters["sparse"]["clusters"].getInt} where it found {clusters["full"]["clusters"].getInt} in the full one. `SGDClassifier` moves its intercept, on a sparse table,
   [a hundred times more slowly](https://github.com/scikit-learn/scikit-learn/blob/1.10.0/sklearn/linear_model/_base.py), on purpose: almost every row changes the intercept, while a weight changes only when its word is in the row. `PCA` uses another solver, {fixed(1 / pcaRatio, 1)} times slower here.
 
 So on a table this empty, a sparse version pays for most models that have one. That is the strongest argument for *all of them*, and the next section is the one against.
@@ -357,7 +357,7 @@ What does a model do with its table? Reading scikit-learn's code for those that 
 
 All three gain from a sparse table: at the median, the first kind was {fixed(middleOf("products"), 1)} times faster on it, the second {fixed(middleOf("inside"), 1)} and the third {fixed(middleOf("passing"), 1)}. So the gain does not decide between them. The work does. **All of the first kind go through the same two products**, written once. Each of the second needs a version of its own.
 
-And the classic models for words are of the first kind. Trees and neighbours can learn from words too, once the table is brought down to its main directions, and finding those takes only products. **Even taking the mean away can be a product**: scikit-learn never fills the sparse table to centre it, but [wraps it](https://github.com/scikit-learn/scikit-learn/blob/1.10.0/sklearn/utils/sparsefuncs.py) in an object that multiplies by the table and then subtracts the product of the means with the same weights, which is what taking them away from every row would have changed.
+And the classic models for words are of the first kind. Trees and neighbors can learn from words too, once the table is brought down to its main directions, and finding those takes only products. **Even taking the mean away can be a product**: scikit-learn never fills the sparse table to center it, but [wraps it](https://github.com/scikit-learn/scikit-learn/blob/1.10.0/sklearn/utils/sparsefuncs.py) in an object that multiplies by the table and then subtracts the product of the means with the same weights, which is what taking them away from every row would have changed.
 SciPy has a name for such an object, a `LinearOperator`: something that can multiply.
 
 ### Tried on our regression
@@ -372,7 +372,7 @@ type FitRow = object
   memory, narry, scikit: string
 proc fitRow(what, table, kind: string; bytes: float): FitRow =
   let f = ours(table, kind)
-  doAssert f.steps == ours(table, "sparse").steps and abs(f.learnt - ours(table, "sparse").learnt) < 1e-4
+  doAssert f.steps == ours(table, "sparse").steps and abs(f.learned - ours(table, "sparse").learned) < 1e-4
   FitRow(what: what, memory: size(bytes), narry: took(f.seconds), scikit: (if kind == "sparse": took(fitPython[table].num("seconds")) else: "·"))
 proc bytesOf(table: string): (float, float) =
   let f = fitPython[table]
@@ -400,7 +400,7 @@ let changed = asks["lines_changed"].getInt
 nbText: &"""
 (The times are not those of the tables above: the regression has other settings here, and learns from all the stays, not from three quarters of them.)
 
-On each table every kind took the same steps and learnt the same numbers. On the words those are scikit-learn's too; on the stays, both were stopped at 100 steps, before they arrived, and there the numbers differ a little.
+On each table every kind took the same steps and learned the same numbers. On the words those are scikit-learn's too; on the stays, both were stopped at 100 steps, before they arrived, and there the numbers differ a little.
 
 {changed} lines of the regression changed, all of them where a type, a name or a backend is said, and not one in the arithmetic. The sparse table is {toy.countLines - 1} lines and the one of positions {readFile(here / "positions.nim").countLines - 1}, and both were checked against the full one on Nim, in JavaScript and on Nimony. One trap was found on the way: in a generic procedure Nim 2 does not take `a[_, 0]`, and it has to be `a[wholeAxis, 0]`. It is now on [the page of differences](../../two-compilers/).
 
@@ -438,15 +438,15 @@ nbText: """
 ## What this changes for narry
 
 - **Nothing in the library.** The question is answered by the libraries after it, and by a [decision](../../decisions/#0118-sparse-tables-come-in-by-two-products).
-- **A rule for models that learn by products**: write them so that the table is only multiplied, and never filled, centred or copied. Then a model can be made to accept sparse tables later by changing the types, as it was here.
+- **A rule for models that learn by products**: write them so that the table is only multiplied, and never filled, centered or copied. Then a model can be made to accept sparse tables later by changing the types, as it was here.
 - **One more reason for a function such as NumPy's `bincount`.** Adding numbers at given positions, which the standard lacks, is what the product of a full table with a sparse one does. It was already on the page [*Upstream debt*](../../upstream/), our list of what other projects could have and we work around, and now has this post beside it.
 - **A trap of generic procedures**, `a[_, 0]` on Nim 2, is written down with a program that shows it.
 """
 
 nbNote(&"""
-All times are of the same virtual machine in the cloud, which has four cores, on one thread unless it says otherwise. The products, the models taught twice, the systems and our regression were timed a few times, and the fastest is shown (a slow one was timed once); the words, the categories and the neighbours were timed once. The answers of each way were compared with those of the others, except for the full table of all the words, which was not made. The limits found for narry (how full a table may be before the full product is faster) are for Nim 2 and gcc.
+All times are of the same virtual machine in the cloud, which has four cores, on one thread unless it says otherwise. The products, the models taught twice, the systems and our regression were timed a few times, and the fastest is shown (a slow one was timed once); the words, the categories and the neighbors were timed once. The answers of each way were compared with those of the others, except for the full table of all the words, which was not made. The limits found for narry (how full a table may be before the full product is faster) are for Nim 2 and gcc.
 The models were sorted into three by reading their code for what they do with the table, not by running it, and the counts of scikit-learn's code are of words in its text: a test that mentions sparse tables may be about something else too.
-**Not checked**: `float32`; tables with many more rows; a graph of neighbours or a sparse system on narry; anything on a GPU; and systems from real meshes.
+**Not checked**: `float32`; tables with many more rows; a graph of neighbors or a sparse system on narry; anything on a GPU; and systems from real meshes.
 """, nkDone, "What was checked, and what was not")
 
 nbText: """

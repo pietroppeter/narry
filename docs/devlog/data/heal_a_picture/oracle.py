@@ -3,7 +3,7 @@
 # dependencies = ["numpy==2.5.5"]
 # ///
 """Writes expected.nim: a small picture with holes, one of them at a corner, and what the holes
-settle to. NumPy finds it in one step: "every missing pixel is the mean of its neighbours" is a
+settle to. NumPy finds it in one step: "every missing pixel is the mean of its neighbors" is a
 system of linear equations, one for each missing pixel, and numpy.linalg.solve solves it.
    uv run docs/devlog/data/heal_a_picture/oracle.py > docs/devlog/data/heal_a_picture/expected.nim"""
 import numpy as np

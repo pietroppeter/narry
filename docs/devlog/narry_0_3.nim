@@ -150,7 +150,7 @@ The GPU is worth it for products of large tables: on a Mac, the product of two t
 
 ## Your own function
 
-A taxi takes 4 to start, 1.5 for each of the first ten kilometres, and 1.1 for each one after. For one trip it is three lines. For an array of trips it is now the same three lines, and a word. This is Nim, in a program that starts with `import narry`:
+A taxi takes 4 to start, 1.5 for each of the first ten kilometers, and 1.1 for each one after. For one trip it is three lines. For an array of trips it is now the same three lines, and a word. This is Nim, in a program that starts with `import narry`:
 """
 
 nbCode:
@@ -214,7 +214,7 @@ A side quest is a small project, made for fun, that uses narry for something. Th
 | [Drawing with distances](../drawing-with-distances/) | a snowy valley, and no model of it anywhere |
 | [What happens in a snow globe](../what-happens-in-a-snow-globe/) | why you shake a globe from the wrist |
 | [Rays through a glass ball](../rays-through-a-glass-ball/) | why a ball of glass turns the world upside down |
-| [What is a shader?](../what-is-a-shader/) | a small function that is asked for the colour of every point |
+| [What is a shader?](../what-is-a-shader/) | a small function that is asked for the color of every point |
 | [Recreating the sound of a walk in the snow](../a-walk-made-from-numbers/) | the sound of a walk, made from 130 numbers: can you tell it from a real recording? |
 | [Not a number, a biography](../not-a-number-a-biography/) | the number that is not equal to itself |
 | [The Game of Life on a GPU](../the-game-of-life-on-a-gpu/) | 600,000 cells to draw on |

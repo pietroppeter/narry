@@ -14,7 +14,7 @@ const start: Cells = block:
   b
 
 func around(b: Cells; i: int): int =
-  ## How many neighbours of cell `i` are alive. Past the edge everybody is dead.
+  ## How many neighbors of cell `i` are alive. Past the edge everybody is dead.
   let (r, c) = (i div side, i mod side)
   for y in max(r - 1, 0) .. min(r + 1, side - 1):
     for x in max(c - 1, 0) .. min(c + 1, side - 1):
@@ -37,8 +37,8 @@ func grid(b: Cells; left, top: int; name: string; looked, written: int; done = w
   result = &"<text class=\"mark\" x=\"{left}\" y=\"{top - 8}\">{name}</text>"
   for i in 0 ..< work:
     let (x, y) = (left + (i mod side) * 30, top + (i div side) * 30)
-    let colour = (if i >= done: "none" elif b[i]: "var(--primary)" else: "var(--photo-light)")
-    result.add &"<rect x=\"{x}\" y=\"{y}\" width=\"28\" height=\"28\" fill=\"{colour}\" stroke=\"var(--{(if i == written: \"ink\" else: \"line\")})\" stroke-width=\"{(if i == written: 3 else: 1)}\"" &
+    let color = (if i >= done: "none" elif b[i]: "var(--primary)" else: "var(--photo-light)")
+    result.add &"<rect x=\"{x}\" y=\"{y}\" width=\"28\" height=\"28\" fill=\"{color}\" stroke=\"var(--{(if i == written: \"ink\" else: \"line\")})\" stroke-width=\"{(if i == written: 3 else: 1)}\"" &
       (if i >= done: " stroke-dasharray=\"3 3\"" else: "") & "/>"
   if looked >= 0:
     let (r, c) = (looked div side, looked mod side)

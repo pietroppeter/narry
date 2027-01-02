@@ -1,4 +1,4 @@
-## The picture of the post, as SVG text: slices of the Ising cube. No colour is named: it uses the
+## The picture of the post, as SVG text: slices of the Ising cube. No color is named: it uses the
 ## classes of the drawings of an array (`.arr` and `.ax0`, in docs/theme.nim).
 import std/strutils
 import narry

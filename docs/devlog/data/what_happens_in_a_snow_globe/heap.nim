@@ -1,5 +1,5 @@
 ## Flakes that touch: no two in the same place, none outside the glass, and enough friction to make a heap. Plain Nim, on rows of floats:
-## each flake looks at its neighbours one by one. The way is that of position based dynamics (M. Müller and others, 2007), with the
+## each flake looks at its neighbors one by one. The way is that of position based dynamics (M. Müller and others, 2007), with the
 ## friction of M. Macklin and others (2014).
 import std/math
 

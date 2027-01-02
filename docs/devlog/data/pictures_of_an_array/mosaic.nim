@@ -1,5 +1,5 @@
 ## A small mosaic: a fish of 192 tiles, as an array of shape (12, 16). Each item is the
-## number of a colour. It is there so that reading memory in another order can be seen.
+## number of a color. It is there so that reading memory in another order can be seen.
 import toy
 
 const rows = [

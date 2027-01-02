@@ -1,5 +1,5 @@
 ## The keys of a telephone as sound, and back: each key plays the pitch of its row and the pitch of its column at once. Part of the
-## post *Recognising a song, the way Shazam does*, where it is the simple case: seven pitches to look for, and nothing to look up.
+## post *Recognizing a song, the way Shazam does*, where it is the simple case: seven pitches to look for, and nothing to look up.
 when defined(nimony): import std/syncio
 import narry
 

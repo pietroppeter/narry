@@ -13,7 +13,7 @@ proc whole(x: float): string = $int(x + 0.5)
 
 # ---- One drop
 
-const redIndex = 1.33141          ## of water at 20 degrees for light of 660 nanometres
+const redIndex = 1.33141          ## of water at 20 degrees for light of 660 nanometers
 const blueIndex = 1.34029         ## and of 440
 const red = "rgb(214, 48, 38)"
 const blue = "rgb(62, 98, 226)"
@@ -64,12 +64,12 @@ proc dropDrawing*(percent, bounces: int): string {.raises: ArrayError.} =
     let t = through(entry(20 + 40 * k, bounces), redIndex, bounces)
     let (x, y) = (t.x[^1], t.y[^1])
     result.add line(@[(x, y), (x + 5.0 * t.toX, y + 5.0 * t.toY)], bounces, "stroke=\"var(--neutral-6)\" stroke-width=\"1\" stroke-opacity=\".55\"")
-  for (index, colour) in [(blueIndex, blue), (redIndex, red)]:
+  for (index, color) in [(blueIndex, blue), (redIndex, red)]:
     let t = through(entry(percent, bounces), index, bounces)
     var points: seq[(float, float)] = @[]
     for k in 0 ..< t.x.len: points.add (t.x[k], t.y[k])
     points.add (t.x[^1] + 5.0 * t.toX, t.y[^1] + 5.0 * t.toY)
-    result.add line(points, bounces, "stroke=\"" & colour & "\" stroke-width=\"2.2\" stroke-linejoin=\"round\"")
+    result.add line(points, bounces, "stroke=\"" & color & "\" stroke-width=\"2.2\" stroke-linejoin=\"round\"")
   let sunY = middleY(bounces) - radius * entry(percent, bounces)
   result.add "<text class=\"lab\" x=\"3\" y=\"" & one(sunY - 5.0) & "\">from the sun →</text>" &
     "<text class=\"lab\" x=\"3\" y=\"245\" stroke=\"var(--surface)\" stroke-width=\"5\" paint-order=\"stroke\">↙ down to an eye on the ground</text></svg>"
@@ -89,12 +89,12 @@ proc turnGraph*(percent, bounces: int): string {.raises: ArrayError.} =
     result.add "<path d=\"M34 " & y & "H330\" stroke=\"var(--line)\" stroke-width=\"1\"/><text class=\"lab\" x=\"29\" y=\"" & y &
       "\" dy=\"3.5\" text-anchor=\"end\">" & $tick & "°</text>"
   let heights = linspace(0.0, 0.9999, 149)
-  for (index, colour) in [(blueIndex, blue), (redIndex, red)]:
+  for (index, color) in [(blueIndex, blue), (redIndex, red)]:
     var d = ""
     for k, a in toFloats(seenAt(expandDims(heights, 0), index, bounces)):
       d.add (if k == 0: "M" else: "L") & xOf(float(k) * 0.9999 / 148.0) & " " & yOf(a, low, high)
-    result.add "<path d=\"" & d & "\" fill=\"none\" stroke=\"" & colour & "\" stroke-width=\"2\"/>" &
-      "<circle cx=\"" & xOf(float(percent) / 1000.0) & "\" cy=\"" & yOf(seen(percent, bounces, index), low, high) & "\" r=\"4.5\" fill=\"" & colour & "\"/>"
+    result.add "<path d=\"" & d & "\" fill=\"none\" stroke=\"" & color & "\" stroke-width=\"2\"/>" &
+      "<circle cx=\"" & xOf(float(percent) / 1000.0) & "\" cy=\"" & yOf(seen(percent, bounces, index), low, high) & "\" r=\"4.5\" fill=\"" & color & "\"/>"
   result.add "<text class=\"lab\" x=\"34\" y=\"138\">enters at the middle</text><text class=\"lab\" x=\"330\" y=\"138\" text-anchor=\"end\">at the rim</text></svg>"
 
 proc dropFacts*(percent, bounces: int): string {.raises: ArrayError.} =
@@ -165,7 +165,7 @@ proc skyPanel*(sun: int; still: string): string {.raises: ArrayError.} =
 # ---- The two bows, straightened
 
 proc bowStrip*(table: Array): string {.raises: ArrayError.} =
-  ## The sky from 36 to 58 degrees away from the shadow of your head, as a strip of its colours, and how bright each of three colours is.
+  ## The sky from 36 to 58 degrees away from the shadow of your head, as a strip of its colors, and how bright each of three colors is.
   const (first, last) = (360, 580)
   let rows = table[first ..< last, _]
   let light = clip(0.75 * rows + 0.02, 0.0, 1.0)

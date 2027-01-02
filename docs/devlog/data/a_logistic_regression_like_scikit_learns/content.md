@@ -18,7 +18,7 @@ A logistic regression written with narry, in `examples/`, takes scikit-learn's s
 - Both programs stop well before the lowest point of the loss, at the same place, because of the default tolerance. With a tolerance 10,000 times smaller (284 steps, scikit-learn 291) one answer of the 597 changes, and 47 are still wrong.
 - `softmax` and `logsumexp` subtract the largest score of a row first, because `exp(1000)` is too big for a float.
 - The loss is not written with `log(p)`, because `p` can be 0 and that gave NaN. For two classes it is `logaddexp(0.0, z) - Y * z`.
-- The optimiser has the settings that scikit-learn passes to SciPy, since others would stop somewhere else.
+- The optimizer has the settings that scikit-learn passes to SciPy, since others would stop somewhere else.
 - The most common mistake, 10 times, is a 1 taken for a 9: the stem of these 1s is where a 9 has its right side.
 - One difference: scikit-learn's logarithm of a very small probability is `-inf`. With two classes it happens early, because the other probability is taken as `1 - p`. Ours computes each logarithm from its own score and gives the number, such as -45.63.
 - `fit` gives back another object (decision 0078, accepted by Pietro), so `predict` before `fit` does not compile. `model.fit(X, y)` alone on a line does not compile either.
@@ -38,5 +38,5 @@ A logistic regression written with narry, in `examples/`, takes scikit-learn's s
 
 ## Links
 
-- [Watch a line learn to separate points](https://pietroppeter.github.io/narry/devlog/watch-a-line-learn/), [An optimiser beside SciPy's](https://pietroppeter.github.io/narry/devlog/an-optimiser-beside-scipys/), [Where a fit spends its time](https://pietroppeter.github.io/narry/devlog/where-a-fit-spends-its-time/)
+- [Watch a line learn to separate points](https://pietroppeter.github.io/narry/devlog/watch-a-line-learn/), [An optimizer beside SciPy's](https://pietroppeter.github.io/narry/devlog/an-optimiser-beside-scipys/), [Where a fit spends its time](https://pietroppeter.github.io/narry/devlog/where-a-fit-spends-its-time/)
 - Decisions 0069 and 0078; [the digits](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits), CC BY 4.0

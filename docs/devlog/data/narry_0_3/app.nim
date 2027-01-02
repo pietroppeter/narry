@@ -40,11 +40,11 @@ proc closePath(p: Pen) {.importjs: "#.closePath()".}
 proc fill(p: Pen) {.importjs: "#.fill()".}
 proc stroke(p: Pen) {.importjs: "#.stroke()".}
 proc sky(p: Pen; high, low: cstring) {.importjs: "(function(p, a, b) { const g = p.createLinearGradient(0, -292, 0, 60); g.addColorStop(0, a); g.addColorStop(1, b); p.fillStyle = g; })(@)".}
-proc paintFaces(p: Pen; order: seq[int]; xy: seq[float]; colours: seq[cstring]) {.importjs: """(function(p, order, xy, colours) {
+proc paintFaces(p: Pen; order: seq[int]; xy: seq[float]; colors: seq[cstring]) {.importjs: """(function(p, order, xy, colors) {
   p.lineWidth = 0.0025; p.lineJoin = 'round';
   for (const f of order) {
     const k = 8 * f;
-    p.fillStyle = p.strokeStyle = colours[f];
+    p.fillStyle = p.strokeStyle = colors[f];
     p.beginPath(); p.moveTo(xy[k], xy[k + 1]); p.lineTo(xy[k + 2], xy[k + 3]); p.lineTo(xy[k + 4], xy[k + 5]); p.lineTo(xy[k + 6], xy[k + 7]); p.closePath();
     p.fill(); p.stroke();
   } })(@)""".}
@@ -71,7 +71,7 @@ type Show = ref object
   paper: Paper
   g: Globe
   plate: Plate
-  high, low: cstring                       ## the colours of the sky
+  high, low: cstring                       ## the colors of the sky
   hour, angle, before, cover: float        ## how far the glass is turned now and a step ago; how much snow the town has
   was, x: seq[float]                       ## where the flakes were a step ago, and where they are
   next: float                              ## how far the glass is turned after the step under way
@@ -99,7 +99,7 @@ proc css(a: Array): seq[cstring] {.raises: ArrayError.} =
   let v = toInts(astype(a * 255.0 + 0.5, dtInt32))
   for i in 0 ..< v.len div 3: result.add cstring("rgb(" & $v[3 * i] & "," & $v[3 * i + 1] & "," & $v[3 * i + 2] & ")")
 
-proc colour(s: Show) {.raises: ArrayError.} =
+proc color(s: Show) {.raises: ArrayError.} =
   ## Paints the town at its hour, twice.
   for (canvas, snowing) in [(s.bare, 0.12), (s.white, 1.0)]:
     let p = canvas.pen
@@ -116,7 +116,7 @@ proc settle(s: Show) {.raises: ArrayError.} =
   s.town = buildTown(s.seed)
   s.scene = sceneOf(s.town)
   s.paper = paper(s.scene)
-  s.colour()
+  s.color()
 
 # ---- what is seen
 
@@ -384,7 +384,7 @@ proc mount(root: Element) =
     discard window.setTimeout(proc () =
       if mine != s.asked or not s.ready: return
       try:
-        s.colour()
+        s.color()
         s.tread()
         s.draw(1.0)
       except ArrayError as e: s.say(e.msg), 60))

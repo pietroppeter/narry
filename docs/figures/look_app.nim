@@ -1,5 +1,5 @@
 ## The figures of the page The look (docs/look.nim): the controls of controls.nim at work on the look itself, a note through the
-## loudspeaker, a line of Python in colour, and a floor of tiles that moves under a finger.
+## loudspeaker, a line of Python in color, and a floor of tiles that moves under a finger.
 import std/[dom, math, strutils]
 import controls, loudspeaker, fingers
 import ../playground/pyeditor
@@ -12,13 +12,13 @@ proc give(e: Element; name, value: cstring) {.importjs: "#.style.setProperty(#, 
 const uses = [(4, "the shade under a table's head"), (14, "a line between two rows"), (20, "the paper of a note"), (65, "words that matter less")]
 
 proc mixer(app: Element) =
-  ## A colour of the look mixed into the paper, as theme.nim mixes all but six of them.
-  var colour = "ink"
+  ## A color of the look mixed into the paper, as theme.nim mixes all but six of them.
+  var color = "ink"
   var words = true
   var timer: Interval
   var playing = false
   app.innerHTML = cstring("<div class=\"app-mix\"><span>Tessere</span></div>" &
-    choice("colour", [("ink", "ink"), ("primary", "primary"), ("secondary", "secondary"), ("warning", "warning"), ("success", "success")], colour) &
+    choice("color", [("ink", "ink"), ("primary", "primary"), ("secondary", "secondary"), ("warning", "warning"), ("success", "success")], color) &
     slider("In the paper", 0, 100, 20, marks = [("shade", 4.0), ("soft", 20.0), ("muted", 65.0), ("full", 100.0)], left = "nothing", right = "nothing else") &
     "<div class=\"app-buttons\">" & switchButton("data-words", "words on it", words) & "<button type=\"button\" data-play>" & playName(false) & "</button></div>" &
     "<p class=\"app-note\" data-said></p>")
@@ -27,19 +27,19 @@ proc mixer(app: Element) =
   let play = app.querySelector("[data-play]")
   proc show() =
     let share = slide.wholeValue
-    let mixed = "color-mix(in oklab, var(--" & colour & ") " & $share & "%, var(--paper))"
+    let mixed = "color-mix(in oklab, var(--" & color & ") " & $share & "%, var(--paper))"
     box.give("--mixed", cstring(mixed))
     slide.say($share & "%")
     var use = ""
     for (at, what) in uses:
-      if at == share: use = " In grey or in a colour, this is " & what & "."
+      if at == share: use = " In gray or in a color, this is " & what & "."
     app.querySelector("[data-said]").innerHTML = cstring("<code>" & mixed & "</code>" & use)
   proc stop() =
     if playing: window.clearInterval(timer)
     playing = false
     play.innerHTML = cstring(playName(false))
-  app.whenChosen("colour", proc (value: string) =
-    colour = value
+  app.whenChosen("color", proc (value: string) =
+    color = value
     show())
   slide.addEventListener("input", proc (e: Event) = show())
   app.querySelector("[data-words]").addEventListener("click", proc (e: Event) =
@@ -99,19 +99,19 @@ proc note(app: Element) =
     if sounding: silence() else: sound())
 
 proc editor(app: Element) =
-  ## A line or two of Python that a reader may change, in the colours of a block of code.
+  ## A line or two of Python that a reader may change, in the colors of a block of code.
   app.innerHTML = "<textarea class=\"app-line app-program\" rows=\"3\" spellcheck=\"false\" autocapitalize=\"off\" autocorrect=\"off\" aria-label=\"Python\"></textarea>"
   let area = app.querySelector("textarea")
   area.innerHTML = "import narry as ny\n\na = ny.arange(6)      # type here"
-  discard area.coloured()
+  discard area.colored()
 
 proc moving(app: Element) =
   ## A floor larger than its window: a tap wakes it, then a finger moves it and two zoom.
   var tiles = ""
   for i in 0 ..< 24:
     for j in 0 ..< 24:
-      let colour = ["primary", "secondary", "neutral-3", "secondary-soft", "neutral-2", "success", "primary-soft"][(i * 5 + j * 3 + i * j) mod 7]
-      tiles.add "<rect x=\"" & $(j * 10 + 1) & "\" y=\"" & $(i * 10 + 1) & "\" width=\"8\" height=\"8\" rx=\"1\" fill=\"var(--" & colour & ")\"/>"
+      let color = ["primary", "secondary", "neutral-3", "secondary-soft", "neutral-2", "success", "primary-soft"][(i * 5 + j * 3 + i * j) mod 7]
+      tiles.add "<rect x=\"" & $(j * 10 + 1) & "\" y=\"" & $(i * 10 + 1) & "\" width=\"8\" height=\"8\" rx=\"1\" fill=\"var(--" & color & ")\"/>"
   app.innerHTML = cstring("<div class=\"app-photo app-moving\"><svg viewBox=\"0 0 120 72\" role=\"img\" aria-label=\"A floor of tiles\"><g>" & tiles &
     "</g></svg><span class=\"app-drag\">tap to move it with a finger</span></div>")
   let window = app.querySelector(".app-moving")

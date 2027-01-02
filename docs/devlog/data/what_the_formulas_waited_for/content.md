@@ -28,7 +28,7 @@ The post *How array formulas are written* typed 34 real formulas with narry and 
 
 - **Detour**: the longer way a formula is written when narry lacks something.
 - **Request**: an operation that the library asks a backend for.
-- **Stride**: how far apart in memory two neighbours along an axis are.
+- **Stride**: how far apart in memory two neighbors along an axis are.
 
 ## Not known
 

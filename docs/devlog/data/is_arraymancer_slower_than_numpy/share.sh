@@ -14,7 +14,7 @@ echo '{
  "about": "Written by share.sh: for each program on the Arraymancer backend, the part of its time in Arraymancer'"'"'s own code, and the part in the code of narry that the backend calls.",
  "share": {' > "$here/share.json"
 comma=""
-for name in planets bell standardise chances clusters over orders life learn product solve spectrogram fit pca; do
+for name in planets bell standardize chances clusters over orders life learn product solve spectrogram fit pca; do
   "$copy/program" $name float64 | sed -n "s/^\([a-z]*\) share \([^ ]*\) \([^ ]*\)$/$comma  \"\1\": {\"arraymancer\": \2, \"narry\": \3}/p" >> "$here/share.json"
   comma=","
 done

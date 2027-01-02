@@ -148,7 +148,7 @@ proc broadcastTo*(a: Toy; shape: seq[int]): Toy =
       assert a.shape[k] == 1, "cannot broadcast: an axis is neither equal nor 1"
 
 proc windows*(a: Toy; width: int): Toy =
-  ## Every run of `width` neighbours of a row, as the rows of a table
+  ## Every run of `width` neighbors of a row, as the rows of a table
   ## (`sliding_window_view`). Nothing moves: both axes step by the row's stride.
   assert a.shape.len == 1 and width <= a.shape[0]
   result = Toy(buffer: a.buffer, shape: @[a.shape[0] - width + 1, width],

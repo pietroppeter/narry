@@ -34,7 +34,7 @@
   phase: 6
   about: docs
   context: "The page showed one example and seven films, and the phases of the work were only on the Roadmap."
-  decision: "Show what narry is by what each phase brought: arrays, one interface, Fourier transforms, linear algebra. Feature the drawings of arrays, and bring back the phases with their coloured squares, because how it was built matters."
+  decision: "Show what narry is by what each phase brought: arrays, one interface, Fourier transforms, linear algebra. Feature the drawings of arrays, and bring back the phases with their colored squares, because how it was built matters."
   kind: review
   weight: own
   source: SaP8NN5nxNaATTgh9KHKrs
@@ -58,7 +58,7 @@
   phase: 6
   about: look
   context: "The new top of the home page had a small title on the left and one line of facts."
-  decision: "A larger title in the centre, the facts in italics, and where narry runs: Nim 2 to C and JavaScript, Nimony, Python, soon PyScript. Six latest posts in place of three."
+  decision: "A larger title in the center, the facts in italics, and where narry runs: Nim 2 to C and JavaScript, Nimony, Python, soon PyScript. Six latest posts in place of three."
   kind: review
   weight: own
   source: MtWDBYNABChPjdD4FppBMU

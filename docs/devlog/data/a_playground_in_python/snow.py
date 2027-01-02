@@ -6,7 +6,7 @@ water = 0.50     # 0.30 to 0.90
 added = 0.001    # 0.000 to 0.050
 size = 60        # 30 to 90
 
-def around(x):   # the sum of the six neighbours
+def around(x):   # the sum of the six neighbors
     six = [(1, 0), (-1, 0), (0, 1), (0, -1), (1, -1), (-1, 1)]
     return sum(ny.roll(x, move, axis=(0, 1)) for move in six)
 

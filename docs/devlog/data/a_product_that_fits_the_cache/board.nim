@@ -1,5 +1,5 @@
 ## Draws the small product of toy.nim: x on the left, y above, z where they cross, and in the free corner what the cache
-## holds. SVG text in the classes of the drawings of an array (docs/theme.nim), with no colour named here.
+## holds. SVG text in the classes of the drawings of an array (docs/theme.nim), with no color named here.
 import toy
 import ../are_smaller_strides_faster/cache
 

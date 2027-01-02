@@ -133,7 +133,7 @@ So the limits, which are [decision 0117](../../decisions/#0117-what-a-right-answ
 - **Infinity and NaN where NumPy has them.** NaN is *not a number*, the answer to 0 / 0. It is part of how a program finds its own mistakes.
 - **Below 1.2e-38, 0 is a right answer.** Smaller numbers exist, with fewer and fewer digits, and most GPUs drop them.
 
-The judge is a program, `tools/judge32.nim`. It takes one in every four thousand of all the `float32` there are, from the tiniest to the largest, and the 2,000 neighbours on each side of the places where functions go wrong: 0, 1, quarter turns, the end of `exp`.
+The judge is a program, `tools/judge32.nim`. It takes one in every four thousand of all the `float32` there are, from the tiniest to the largest, and the 2,000 neighbors on each side of the places where functions go wrong: 0, 1, quarter turns, the end of `exp`.
 For functions of two numbers it takes a million pairs. It does not ask for all of them, so a worse answer may hide between two. The right answer is computed with 64 bits. The heart of it, in Nim, takes one answer (`got`) and the right one (`want`). `unit(w)` is the step around `w`, `isTiny` is below 1.2e-38, `isEveryday` is between 0.001 and 100, and `odd` counts infinities and NaNs:
 """
 
@@ -181,7 +181,7 @@ And it is allowed. WGSL is the language in which one writes programs for a GPU t
 | `tanh` | whatever comes out of `sinh(x) / cosh(x)` |
 | infinity and NaN | the GPU may act as if they never came |
 
-These functions were made for pictures, where an error of a thousandth is less than a shade of grey. A model that learns to tell classes apart, such as our [logistic regression](../a-logistic-regression-like-scikit-learns/), needs more: its error is the logarithm of a probability, and the surer the model becomes, the closer that probability is to 1.
+These functions were made for pictures, where an error of a thousandth is less than a shade of gray. A model that learns to tell classes apart, such as our [logistic regression](../a-logistic-regression-like-scikit-learns/), needs more: its error is the logarithm of a probability, and the surer the model becomes, the closer that probability is to 1.
 
 Now all of them, on all the numbers. A ✓ is within the limit, 1.3K is 1,300 steps, 1M+ is over a million, and ∞ says that an infinity or a NaN was wrong too. Where a GPU has no function of that name, such as `copysign`, we asked for the simplest formula made of its own ones.
 """

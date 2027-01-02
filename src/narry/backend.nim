@@ -33,9 +33,9 @@ export dispatch.Array
 ## Its fields, and why there is one type, are on the page [Backends](../backends/#one-type-for-every-array).
 ##
 ## ```nim
-## proc centred(x: Array): Array = x - mean(x)
-## echo centred(asarray([1.0, 2.0, 6.0]))
-## echo centred(asarray([1, 2, 6], dtFloat32))
+## proc centered(x: Array): Array = x - mean(x)
+## echo centered(asarray([1.0, 2.0, 6.0]))
+## echo centered(asarray([1, 2, 6], dtFloat32))
 ## ```
 ## ```text
 ## [-2.0, -1.0, 3.0]

@@ -1,4 +1,4 @@
-## Draws figure 8 of the post *Drawing with distances*, the valley in grey, with narry alone, and says how long the walk and the light
+## Draws figure 8 of the post *Drawing with distances*, the valley in gray, with narry alone, and says how long the walk and the light
 ## took. Writes a picture in the PGM format, one byte for each pixel:
 ##   nim r -d:release --path:../../../../src picture.nim OUT.pgm
 import std/[os, times, monotimes]

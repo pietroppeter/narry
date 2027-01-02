@@ -6,7 +6,7 @@ import town
 
 type
   Palette* = object
-    paints*: Array           ## [paints, 3]: a colour for each `Paint`, from the look of the site
+    paints*: Array           ## [paints, 3]: a color for each `Paint`, from the look of the site
     glow*, mark*: Array      ## [3]: the light of a lamp, and what the second figure paints on the land
     hours*: Array            ## [rows]: the hours the next four are given at
     high*, low*: Array       ## [rows, 3]: the sky above, and near the ground
@@ -14,7 +14,7 @@ type
   Scene* = object            ## what does not change while the town turns
     mesh*: Mesh
     normals*: Array          ## [faces, 3]
-    centres*: Array          ## [faces, 3]
+    centers*: Array          ## [faces, 3]
     grounds*: int            ## the first faces are the ground
     lots*: Array             ## [faces]: a number between 0 and 1 for each face, that decides who is at home
   Picture* = object
@@ -22,12 +22,12 @@ type
     order*: Array            ## which faces are seen, the far ones first
 
 const
-  townHours* = [12.0, 15.0, 16.4, 17.2, 18.5, 21.0]   ## the hours the colours of the sky are given at
+  townHours* = [12.0, 15.0, 16.4, 17.2, 18.5, 21.0]   ## the hours the colors of the sky are given at
   paperWide* = 720.0
   paperHigh* = 560.0
 
 proc rgb*(list: string): Array {.raises: ArrayError.} =
-  ## A list of colours, as a page writes them, as a table with a row of red, green and blue for each.
+  ## A list of colors, as a page writes them, as a table with a row of red, green and blue for each.
   var v: seq[float] = @[]
   var digit = 0
   for c in list:
@@ -53,14 +53,14 @@ proc sceneOf*(t: Town): Scene {.raises: ArrayError.} =
   let up = c[_, 3, _] - c[_, 1, _]
   let n = cross(across, up)
   let long = maximum(vectorNorm(n, 1, keepdims = true), 1e-12)
-  Scene(mesh: mesh, normals: n / long, centres: mean(c, 1), grounds: shape(t.ground.faces)[0], lots: randomState(t.seed).randomSample(count))
+  Scene(mesh: mesh, normals: n / long, centers: mean(c, 1), grounds: shape(t.ground.faces)[0], lots: randomState(t.seed).randomSample(count))
 
-proc between*(p: Palette; colours: Array; hour: float): Array {.raises: ArrayError.} =
-  ## The colour of an hour: a mix of the two rows it falls between.
+proc between*(p: Palette; colors: Array; hour: float): Array {.raises: ArrayError.} =
+  ## The color of an hour: a mix of the two rows it falls between.
   let k = max(1, min(toInt(searchsorted(p.hours, hour)), p.hours.size - 1))
   let part = (hour - toFloat(p.hours[k - 1])) / toFloat(p.hours[k] - p.hours[k - 1])
   let w = max(0.0, min(1.0, part))
-  colours[k - 1, _] * (1.0 - w) + colours[k, _] * w
+  colors[k - 1, _] * (1.0 - w) + colors[k, _] * w
 
 proc lantern*(hour: float): float = max(0.0, min(1.0, (hour - 16.2) / 1.0))      ## 0 by day, 1 when the lamps are lit
 
@@ -95,10 +95,10 @@ proc glowing*(at, sources: Array; strength: Array): Array {.raises: ArrayError.}
   let apart = at[_, newaxis, _] - sources[newaxis, _, _]
   sum(strength / (sum(apart ^ 2, 2) + 0.0012), 1)
 
-proc colour(p: Palette; which: Paint): Array {.raises: ArrayError.} = p.paints[newaxis, ord(which), _]
+proc color(p: Palette; which: Paint): Array {.raises: ArrayError.} = p.paints[newaxis, ord(which), _]
 
 proc lit*(t: Town; s: Scene; p: Palette; hour, snowing: float): Array {.raises: ArrayError.} =
-  ## The colour of every face, [faces, 3].
+  ## The color of every face, [faces, 3].
   let l = t.land
   let count = shape(s.normals)[0]
   let (sun, night) = (sunAt(hour), lantern(hour))
@@ -121,22 +121,22 @@ proc lit*(t: Town; s: Scene; p: Palette; hour, snowing: float): Array {.raises: 
   let up = s.normals[_, 2]
   var paint = take(p.paints, s.mesh.paints, 0)
   let ground = arange(count) < tiles * tiles
-  let height = s.centres[_, 2]
+  let height = s.centers[_, 2]
   let bare = zeros(count)
   bare[0 ..< tiles * tiles] = 1.0 - rise(up[0 ..< tiles * tiles] - 0.35 * (height[0 ..< tiles * tiles] - 0.25), 0.62, 0.80)
   let (worn, wet) = (zeros(count), zeros(count))
   worn[0 ..< tiles * tiles] = corner(t.trodden)
   wet[0 ..< tiles * tiles] = rise(corner(astype(l.water, dtFloat64)), 0.4, 0.9)
-  let land = p.colour(grass) * (1.0 - bare[_, newaxis]) + p.colour(rock) * bare[_, newaxis]
+  let land = p.color(grass) * (1.0 - bare[_, newaxis]) + p.color(rock) * bare[_, newaxis]
   paint = where(ground[_, newaxis], land, paint)
   let amount = snowing * 1.55 + (if snowing > 0.0: 0.9 else: 0.0) * height
   var cover = clip(amount - 1.55 * (1.0 - up), 0.0, 1.0)
   let glass = (s.mesh.paints == ord(window)) or (s.mesh.paints == ord(lamp)) or (s.mesh.paints == ord(earth))
   cover = where(glass, 0.0, where(s.mesh.paints == ord(needles), 0.62 * cover, cover))[_, newaxis]
-  paint = paint * (1.0 - cover) + p.colour(snow) * cover
+  paint = paint * (1.0 - cover) + p.color(snow) * cover
   let walked = (0.75 * worn)[_, newaxis]
-  paint = paint * (1.0 - walked) + p.colour(path) * walked
-  let lake = p.colour(water) * (1.0 - snowing) + p.colour(ice) * snowing
+  paint = paint * (1.0 - walked) + p.color(path) * walked
+  let lake = p.color(water) * (1.0 - snowing) + p.color(ice) * snowing
   paint = paint * (1.0 - wet[_, newaxis]) + lake * wet[_, newaxis]
 
   # light: from everywhere, from the sun or the moon, and from the lamps
@@ -147,7 +147,7 @@ proc lit*(t: Town; s: Scene; p: Palette; hour, snowing: float): Array {.raises: 
     let front = t.houses.at + stack([sin(h.angle), -cos(h.angle), full([h.size.size], 0.4)], 1) * (0.9 * h.size[_, newaxis])
     let sources = concat([t.lamps.at + asarray([0.0, 0.0, 0.05]), front], 0)
     let strength = concat([0.0011 * astype(t.lamps.size > 0.0, dtFloat64), 0.0006 * astype(h.size > 0.0, dtFloat64)])
-    let glow = minimum(glowing(s.centres, sources, strength), 0.85) * where(ground, 1.0, 0.55)
+    let glow = minimum(glowing(s.centers, sources, strength), 0.85) * where(ground, 1.0, 0.55)
     light = light + night * glow[_, newaxis] * p.glow
   result = paint * light
   let home = (s.mesh.paints == ord(lamp)) or ((s.mesh.paints == ord(window)) and (s.lots < 0.72))
@@ -177,8 +177,8 @@ proc seen*(s: Scene; turned: float; tilt = 0.52): Picture {.raises: ArrayError.}
   let order = argsort(near)
   Picture(points: points, order: order[facing[order]])
 
-proc marked*(colours, much: Array; p: Palette): Array {.raises: ArrayError.} =
-  ## The same colours, with a number for each post (0 to 1) painted over the land.
+proc marked*(colors, much: Array; p: Palette): Array {.raises: ArrayError.} =
+  ## The same colors, with a number for each post (0 to 1) painted over the land.
   let w = (0.85 * corner(much))[_, newaxis]
-  result = copy(colours)
-  result[0 ..< tiles * tiles, _] = colours[0 ..< tiles * tiles, _] * (1.0 - w) + p.mark * w
+  result = copy(colors)
+  result[0 ..< tiles * tiles, _] = colors[0 ..< tiles * tiles, _] * (1.0 - w) + p.mark * w

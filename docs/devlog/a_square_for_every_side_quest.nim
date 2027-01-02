@@ -105,7 +105,7 @@ Here are six of the films, as six moments of each, evenly apart:
 
 let moments = encode(readFile(here / "moments.webp"))
 nbSvg "<svg viewBox=\"0 0 920 920\" role=\"img\" aria-label=\"Six films, six moments of each\"><image width=\"920\" height=\"920\" href=\"data:image/webp;base64," & moments & "\"/></svg>",
-  "Six of the films, six moments of each: once around the glass ball; a digit that is drawn and recognised; a picture built by adding up simple ones; a shaken snow globe; the Mandelbrot set, one turn of its rule after the other; and the orbit of a planet, which changes when one of the sightings it was computed from is moved."
+  "Six of the films, six moments of each: once around the glass ball; a digit that is drawn and recognized; a picture built by adding up simple ones; a shaken snow globe; the Mandelbrot set, one turn of its rule after the other; and the orbit of a planet, which changes when one of the sightings it was computed from is moved."
 nbHowMade """
 `film.js` made the pictures of each film from the built pages of the posts, as told above. Six of each, evenly apart, were put side by side. The films are in `docs/assets/band/`.
 """

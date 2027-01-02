@@ -242,7 +242,7 @@ The Mersenne Twister MT19937, as NumPy carries it (numpy/random/src/mt19937/LICE
   SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
   Original algorithm for the implementation of rk_interval function from
-  Richard J. Wagner's implementation of the Mersenne Twister RNG, optimised by
+  Richard J. Wagner's implementation of the Mersenne Twister RNG, optimized by
   Magnus Jonsson.
 
   Constants used in the rk_double implementation by Isaku Wada.

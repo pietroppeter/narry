@@ -22,7 +22,7 @@ proc first*(p: Parts; k: int): Array {.raises: ArrayError.} =
   p.columns[_, 0 ..< k] ∙ p.rows[0 ..< k]
 
 proc off*(a, b: Array): float {.raises: ArrayError.} =
-  ## How far two pictures are from each other, in greys of 256: the root of the mean square.
+  ## How far two pictures are from each other, in grays of 256: the root of the mean square.
   toFloat(sqrt(mean((a - b) ^ 2))) * 255.0
 
 proc offAfter*(p: Parts; k: int): float {.raises: ArrayError.} =
@@ -30,10 +30,10 @@ proc offAfter*(p: Parts; k: int): float {.raises: ArrayError.} =
   let pixels = p.columns.shape[0] * p.rows.shape[1]
   toFloat(sqrt(sum(p.weights[k .. _] ^ 2) / float(pixels))) * 255.0
 
-proc enough*(p: Parts; greys: float): int {.raises: ArrayError.} =
-  ## How many parts it takes to come within so many greys.
+proc enough*(p: Parts; grays: float): int {.raises: ArrayError.} =
+  ## How many parts it takes to come within so many grays.
   result = 0
-  while result < p.count and p.offAfter(result) > greys: inc result
+  while result < p.count and p.offAfter(result) > grays: inc result
 
 proc simplest*(picture: Array; rounds: int): tuple[column, row: Array] {.raises: ArrayError.} =
   ## The one column times one row that comes closest to a picture, found without `svd`: the best column for a row, then the

@@ -3,7 +3,7 @@
  "share": {
   "planets": {"arraymancer": 0.21431479004468457, "narry": 0.05714240992281041}
 ,  "bell": {"arraymancer": 0.9483147581908875, "narry": 0.04540247088068967}
-,  "standardise": {"arraymancer": 0.24907484152436868, "narry": 0.7465764236509254}
+,  "standardize": {"arraymancer": 0.24907484152436868, "narry": 0.7465764236509254}
 ,  "chances": {"arraymancer": 0.5618536349843689, "narry": 0.4236406210517976}
 ,  "clusters": {"arraymancer": 0.42887708437539995, "narry": 0.5641267322766592}
 ,  "over": {"arraymancer": 0.20092092712622678, "narry": 0.7906556651634976}

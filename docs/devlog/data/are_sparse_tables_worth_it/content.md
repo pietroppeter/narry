@@ -8,7 +8,7 @@ did:
 
 ## Point
 
-A sparse table keeps only the numbers that are not zero, and where they are. Words in texts need one; categories, graphs of neighbours and systems on a grid have a plainer way. A third of scikit-learn's models that accept a sparse table ask it for little more than products, so narry gets no sparse arrays, and a few models of the later libraries will accept one.
+A sparse table keeps only the numbers that are not zero, and where they are. Words in texts need one; categories, graphs of neighbors and systems on a grid have a plainer way. A third of scikit-learn's models that accept a sparse table ask it for little more than products, so narry gets no sparse arrays, and a few models of the later libraries will accept one.
 
 ## Facts
 
@@ -20,7 +20,7 @@ Times are on one thread; lower is better.
 - Time: on narry the sparse product is faster below 26% to 42% filled. On one core it wins below 10% in every product measured; NumPy on four cores needs about 5% for twenty columns.
 - Words: 11,314 messages by 101,631 words are 9.2 GB full, 13 MB sparse. With 4,000 words the full table learns 8 times slower (15 s and 1.9 s) and 62% of the answers are right, not 69%.
 - Categories: for 76,324 stays in hospital the full table takes 52 s, the sparse one 1.4 s. Each stored number is 1, so positions are enough (14 MB, not 43). Two ways without new columns did better, faster.
-- Neighbours: the search gives two arrays of 5,620 by 10. The smallest eigenvalues take 44 ms by products, 11 s on the full table (without the eigenvectors there), by another method.
+- Neighbors: the search gives two arrays of 5,620 by 10. The smallest eigenvalues take 44 ms by products, 11 s on the full table (without the eigenvectors there), by another method.
 - Systems: 273,280 equations from a photograph take narry 0.16 s by conjugate gradients, with slices for the table. A mesh needs one.
 - scikit-learn: 95 of 112 models finished on both tables; 79 were faster on the sparse one, 2 slower; 14 did not learn the same.
 - There 328 places ask whether a table is sparse, and 12% of the tests mention one.

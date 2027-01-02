@@ -19,7 +19,7 @@ func line(x1, y1, x2, y2: float; class: string): string =
   "<line class=\"" & class & "\" x1=\"" & n(x1) & "\" y1=\"" & n(y1) & "\" x2=\"" & n(x2) & "\" y2=\"" & n(y2) & "\"/>"
 func words(x, y: float; text: string; class = ""; anchor = "start"): string =
   "<text x=\"" & n(x) & "\" y=\"" & n(y) & "\" text-anchor=\"" & anchor & "\"" & (if class.len > 0: " class=\"" & class & "\"" else: "") & ">" & text & "</text>"
-func disc(x, y, r: float; class: string): string =
+func disk(x, y, r: float; class: string): string =
   "<circle class=\"" & class & "\" cx=\"" & n(x) & "\" cy=\"" & n(y) & "\" r=\"" & n(r) & "\"/>"
 
 # ---- the sky
@@ -44,11 +44,11 @@ func skyX(p: Part; long: float): float = (p.left - long) * wide / (p.left - p.ri
 func skyY(p: Part; lat: float): float = 10.0 + (p.high - lat) * wide / (p.left - p.right)
 
 proc skyMarks*(marks: openArray[Mark]; part = widePart): string =
-  ## Discs with a name. One that is off the map waits at its edge.
+  ## Disks with a name. One that is off the map waits at its edge.
   for m in marks:
     let x = min(max(part.skyX((m.long + 360.0) mod 360.0), 6.0), wide - 6.0)
     let y = min(max(part.skyY(m.lat), 16.0), part.skyHigh - 22.0)
-    result.add disc(x, y, (if m.small: 2.2 else: 4.5), m.class)
+    result.add disk(x, y, (if m.small: 2.2 else: 4.5), m.class)
     if m.name.len > 0:
       let anchor = if x > wide - 60.0: "end" elif x < 60.0: "start" else: "middle"
       let at = if anchor == "end": min(x + 6.0, wide - 2.0) elif anchor == "start": max(x - 6.0, 2.0) else: x
@@ -105,7 +105,7 @@ proc onOrbit*(orbit: Array; class: string): string {.raises: ArrayError.} =
   let (x, y) = placeOn(orbit, foundAt)
   let home = toFloats(skyOf(asarray([foundAt])).earth)
   result = ellipse(orbit, class) & path(seen, class & " thick", close = false) &
-    line(px(home[0]), py(home[1]), x, y, "look") & disc(x, y, 5.0, "fill-" & class)
+    line(px(home[0]), py(home[1]), x, y, "look") & disk(x, y, 5.0, "fill-" & class)
 
 proc aboveFrame*(): string {.raises: ArrayError.} =
   ## The sun, and the earth's year with the piece of it from which Piazzi looked.
@@ -113,8 +113,8 @@ proc aboveFrame*(): string {.raises: ArrayError.} =
   let weeks = skyOf(linspace(1.0, 42.0, 9)).earth
   let home = toFloats(skyOf(asarray([foundAt])).earth)
   let was = toFloats(skyOf(asarray([21.0])).earth)
-  result = path(year, "axis") & path(weeks, "round thick", close = false) & disc(px(0.0), py(0.0), 7.0, "fill-sun") &
-    words(px(0.0), py(0.0) + 20.0, "sun", anchor = "middle") & disc(px(home[0]), py(home[1]), 4.0, "fill-round") &
+  result = path(year, "axis") & path(weeks, "round thick", close = false) & disk(px(0.0), py(0.0), 7.0, "fill-sun") &
+    words(px(0.0), py(0.0) + 20.0, "sun", anchor = "middle") & disk(px(home[0]), py(home[1]), 4.0, "fill-round") &
     words(px(home[0]) + 8.0, py(home[1]) + 4.0, "earth, 7 Dec") & words(px(was[0]) + 5.0, py(was[1]) + 14.0, "Jan")
 
 proc above*(inside, label: string): string {.raises: ArrayError.} =
@@ -135,7 +135,7 @@ func curve*(day, y: seq[float]; class: string; reach = reach): string =
 
 func dots*(day, y: seq[float]; moved = -1; reach = reach): string =
   for i in 0 ..< day.len:
-    result.add disc(stripX(day[i]), stripY(y[i], reach), (if i == moved: 7.0 else: 4.0), (if i == moved: "fill-moved" else: "fill-seen"))
+    result.add disk(stripX(day[i]), stripY(y[i], reach), (if i == moved: 7.0 else: 4.0), (if i == moved: "fill-moved" else: "fill-seen"))
 
 func stripFrame*(reach = reach; tick = 60.0): string =
   for t in [-2.0 * tick, -tick, 0.0, tick, 2.0 * tick]:

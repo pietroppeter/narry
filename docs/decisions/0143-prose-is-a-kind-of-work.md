@@ -17,7 +17,7 @@ Pietro, 1 January 2027: "I am thinking about a new type of activity which is wha
 
 - There is an eighth kind, `prose`, with the code `prose`: work that changes how we tell something that is already there. Titles, openings, captions, pictures that explain and the order of an article belong to it.
 - The article of a new piece of work is part of that work, and has the kind of that work.
-- Its colour is pink. Pietro: "I do like pink for the colour." It is a colour of its own, `--pink` in `docs/theme.nim`, one value for each mode, because no mix of the six colours of the look gives a pink that can be told from the purple of `build` in a small square.
+- Its color is pink. Pietro: "I do like pink for the colour." It is a color of its own, `--pink` in `docs/theme.nim`, one value for each mode, because no mix of the six colors of the look gives a pink that can be told from the purple of `build` in a small square.
 - The post *Every post, rewritten to be clear* was `tool.26` and is now `prose.1`. Pietro: "I would also change the old rewriting post and update accordingly." Its address is the same. The number `tool.26` is not used again.
 - This is an exception to decision 0098, where a number never changes. The rule stays for every other post.
 

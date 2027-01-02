@@ -242,7 +242,7 @@ nbText: """
 - **A post costs more to write.** It needs four or five agents, and some of them read its data and code as well as its text. While all the posts were rewritten, we twice reached the limit on how much our agents may be used, and had to wait until it was renewed.
 - **Rewriting is also a check of the facts.** The mistake to look for first is a statement more general than what was seen.
 - **More explanation is not always clearer.** In the two passages where the judges preferred the old text, the new one had grown by details that most of them did not need. Whoever repairs a text after a reader's list should also ask what can go.
-- **One line may help all the posts.** Most readers of a whole page asked who *we* are, and some learnt only late what narry is. A line under the title of each post could say both. It is not decided.
+- **One line may help all the posts.** Most readers of a whole page asked who *we* are, and some learned only late what narry is. A line under the title of each post could say both. It is not decided.
 
 ## Sources
 

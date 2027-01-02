@@ -68,14 +68,14 @@ narry is an array library for Nim, a compiled language: what NumPy is for Python
 
 ## Try it
 
-Two stones fall into the water, and their waves cross. narry computes the height of the water at 86,400 places for every picture. The line under it says who did it: your GPU, or the processor when your browser has no way to its GPU. A short loop of the figure, in Nim too, then turns the heights into colours.
+Two stones fall into the water, and their waves cross. narry computes the height of the water at 86,400 places for every picture. The line under it says who did it: your GPU, or the processor when your browser has no way to its GPU. A short loop of the figure, in Nim too, then turns the heights into colors.
 """
 
-nbInteractive("stones", stillWater, "**Waves from two stones, computed by narry on your GPU.** Move the slider to drop them closer together or further apart. White is still water, one colour is below it and the other above.")
+nbInteractive("stones", stillWater, "**Waves from two stones, computed by narry on your GPU.** Move the slider to drop them closer together or further apart. White is still water, one color is below it and the other above.")
 
 nbHowMade """
 The formula is the whole of `waves.nim`, and it knows nothing about a page or a GPU. The arrays `x` and `y` were made on `bkGpu`, narry's name for its GPU backend, so the rest happens there, in a few kernels. `stones` is the loop of the figure: it asks for the picture, waits for it with
-`fetch`, and turns the numbers into colours.
+`fetch`, and turns the numbers into colors.
 """ & codeOf("waves.nim", "ring", "water") & codeOf("app.nim", "stones")
 
 nbText: """
@@ -120,18 +120,18 @@ Two libraries of arrays run on the GPU of a page. We read the code they publish.
 | [TensorFlow.js](https://www.tensorflow.org/js) | `await y.data()` | `y.dataSync()` | the program: `tidy(...)`, `dispose()` |
 | [jax-js](https://github.com/ekzhang/jax-js) | `await y.jsAsync()` | `y.js()` | the program: it counts the users of each array, with `x.ref` |
 
-**Both can read at once, and both do it with a trick.** A browser refuses to hand over a GPU's memory at once, but it lets a page read a *picture* at once. So the GPU paints its numbers as if they were colours, and the page reads the picture.
+**Both can read at once, and both do it with a trick.** A browser refuses to hand over a GPU's memory at once, but it lets a page read a *picture* at once. So the GPU paints its numbers as if they were colors, and the page reads the picture.
 Both libraries warn that it is slow.
 
 The people who write WebGPU, the standard through which a page uses a GPU, know. They have discussed [a real way to wait](https://github.com/gpuweb/gpuweb/issues/2217) since 2021. It would be for *web workers*, the helper programs that a page can start beside itself and that have no screen to keep alive. Chrome has it
 [as an experiment](https://developer.chrome.com/blog/new-in-webgpu-145).
 
-## Numbers as colours
+## Numbers as colors
 
-A pixel has four bytes: red, green, blue, and how opaque it is. A `float32` has four bytes too. So one number is one pixel, and nothing has to be converted. For example 1.5 is the bytes 0, 0, 192, 63, and as a colour that is a strong blue, mostly transparent.
+A pixel has four bytes: red, green, blue, and how opaque it is. A `float32` has four bytes too. So one number is one pixel, and nothing has to be converted. For example 1.5 is the bytes 0, 0, 192, 63, and as a color that is a strong blue, mostly transparent.
 
-Transparent is the difficulty. A browser multiplies a colour by how opaque it is, and the first three bytes would come back changed. So the picture is painted twice: once on a canvas that ignores the fourth byte, and gives the first three, and once on one that
-does not, and gives the fourth. The multiplication touches only the three colours, so the fourth byte is always right there.
+Transparent is the difficulty. A browser multiplies a color by how opaque it is, and the first three bytes would come back changed. So the picture is painted twice: once on a canvas that ignores the fourth byte, and gives the first three, and once on one that
+does not, and gives the fourth. The multiplication touches only the three colors, so the fourth byte is always right there.
 
 In narry this is some forty lines of JavaScript, because it is nothing but calls to the browser.
 """

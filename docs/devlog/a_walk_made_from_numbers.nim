@@ -25,13 +25,13 @@ proc between(i: int): float =
   let l = loudness(i)
   (l[7] + l[8] + l[9]) / 3.0
 proc far(i: int): float = study["ways"][i]["far"].getFloat
-proc colour(i: int): seq[float] =
+proc color(i: int): seq[float] =
   # from the first band a phone can play, each from its own loudest
-  let c = asarray(recipe.colours[i])[3 .. _]
+  let c = asarray(recipe.colors[i])[3 .. _]
   toFloats(c - max(c))
 proc falls(i: int): string =
-  # how many decibels a colour loses from about 300 hertz to about 10,000, two of the 24 bands
-  whole(recipe.colours[i][8] - recipe.colours[i][23])
+  # how many decibels a color loses from about 300 hertz to about 10,000, two of the 24 bands
+  whole(recipe.colors[i][8] - recipe.colors[i][23])
 
 let
   steps = study["steps"].getInt
@@ -83,7 +83,7 @@ nbText: """
 """
 
 nbInteractive("two", twoPanel(real, made(recipe, randomState(4))) & "<div hidden data-real=\"" & packed(wav) & "\"></div>", """
-**The real walk above, a made one below.** Time goes to the right, pitch upwards, and there is more ink where the sound is stronger. The wide grey clouds are the snow giving way under a boot. The thin lines are cracks. The steps do not come at the same moments, and should not: the second is another walk. Your browser needs a second or two to compute a new one.
+**The real walk above, a made one below.** Time goes to the right, pitch upwards, and there is more ink where the sound is stronger. The wide gray clouds are the snow giving way under a boot. The thin lines are cracks. The steps do not come at the same moments, and should not: the second is another walk. Your browser needs a second or two to compute a new one.
 """)
 
 nbHowMade """
@@ -114,7 +114,7 @@ There are other ways to have a walk in the snow:
 - **Compute the thing itself**, every grain of snow and every contact. We know of nobody who does it for a whole step.
 - **Describe the sound, and make another that fits the description.** That is what we do here. We do not ask what the snow does, only what reaches the ear.
 
-The third works because of what noise is. Nobody can tell two pieces of steady rain from each other, though not one drop falls at the same time. What we recognise is *how* it rains: how loud, how dense, which pitches. J. McDermott and E. Simoncelli tested this in 2011. They measured statistics of real sounds, started from plain noise, and changed it until it had the same ones. People often recognised the result. But sounds with a rhythm, such as tapping, came out badly, because their numbers were averages over time. A walk is just that kind of sound, so we have to describe the rhythm ourselves.
+The third works because of what noise is. Nobody can tell two pieces of steady rain from each other, though not one drop falls at the same time. What we recognize is *how* it rains: how loud, how dense, which pitches. J. McDermott and E. Simoncelli tested this in 2011. They measured statistics of real sounds, started from plain noise, and changed it until it had the same ones. People often recognized the result. But sounds with a rhythm, such as tapping, came out badly, because their numbers were averages over time. A walk is just that kind of sound, so we have to describe the rhythm ourselves.
 
 To take apart and put together is an old idea for walks too. Perry Cook, at Princeton, wrote *Modeling Bill's Gait* in 2002, on measuring somebody's steps in a recording and making new ones from the measures. We could read only a summary of it.
 
@@ -145,11 +145,11 @@ nbHowMade """
 """
 
 nbText: """
-Then the **colour** of each layer: how strong each pitch is. We measure the wind in the quietest pieces of the recording, the crush in the loudest ones without a crack, with the wind taken away, and the cracks in the pieces around the louder cracks:
+Then the **color** of each layer: how strong each pitch is. We measure the wind in the quietest pieces of the recording, the crush in the loudest ones without a crack, with the wind taken away, and the cracks in the pieces around the louder cracks:
 """
 
-nbSvg(colours(["the wind", "the crush", "a crack"], toFloats(centres()[3 .. _]), [colour(0), colour(1), colour(2)]), &"""
-**Three colours.** All three are strongest at low pitches. At 10,000 hertz the crush is {falls(1)} decibels weaker than at 300, a crack {falls(2)} and the wind {falls(0)}, so the crush loses the least. That is why the crush sounds like a hiss and a crack like a small knock. Each line starts from its own loudest pitch.
+nbSvg(colors(["the wind", "the crush", "a crack"], toFloats(centers()[3 .. _]), [color(0), color(1), color(2)]), &"""
+**Three colors.** All three are strongest at low pitches. At 10,000 hertz the crush is {falls(1)} decibels weaker than at 300, a crack {falls(2)} and the wind {falls(0)}, so the crush loses the least. That is why the crush sounds like a hiss and a crack like a small knock. Each line starts from its own loudest pitch.
 """)
 
 nbText: &"""
@@ -163,14 +163,14 @@ Here is all that is kept, the *recipe* of a walk. Loudness is in **decibels**, w
 | how grainy the crush is | 1 | {whole(recipe.grain)} random clicks a second, of which we make the crush |
 | the wind | 1 | {whole(recipe.loud - recipe.air)} decibels under a step |
 | the cracks | {recipe.cracks.len + recipe.crackLoud.len + 5} | when they come, how loud, how they grow and fade |
-| the three colours | {3 * bands} | {bands} bands each, a third of an octave wide |
+| the three colors | {3 * bands} | {bands} bands each, a third of an octave wide |
 | **together** | **{kept}** | |
 
 ## Putting it together
 
 Now make a new walk. Everything starts as noise, that is, as random numbers. Two small tools do the rest.
 
-**To colour** a noise, take it apart into pitches with `rfft`, multiply each by the strength that figure 4 gives it, and put it together with `irfft`. **To place** something in time, write a row of zeros with a spike where each thing happens, and replace every spike with a copy of a shape. This is a convolution, and a Fourier transform does it in one line:
+**To color** a noise, take it apart into pitches with `rfft`, multiply each by the strength that figure 4 gives it, and put it together with `irfft`. **To place** something in time, write a row of zeros with a spike where each thing happens, and replace every spike with a copy of a shape. This is a convolution, and a Fourier transform does it in one line:
 """
 
 nbText: codeOf("walk.nim", "replaced")
@@ -180,7 +180,7 @@ nbCode:
   echo abs(round(replaced(spikes, asarray([1.0, 0.5, 0.25])) * 100.0) / 100.0)
 
 nbText: """
-The spike of 2 became 2, 1, 0.5 and the spike of 1 became 1, 0.5, 0.25. With a spike for each step and the swell as the shape, you have the loudness of a whole walk. A crack is made on its own, and laid where chance puts it. Here is the code, first for a walk and then for one crack. In it the wind is called `air`, `coloured` is the first of the two tools, `onLine` reads a table between its points, and `hiss` keeps only the pitches from 2000 to 11,000 hertz. `hertz` gives the pitch of each number of a transform, `moments` the power of each moment of 2 thousandths of a second, and `loudness` turns decibels into the number to multiply a sound by. `r` is the recipe, `rng` the generator of random numbers, and `rate` the 24,000 samples of a second:
+The spike of 2 became 2, 1, 0.5 and the spike of 1 became 1, 0.5, 0.25. With a spike for each step and the swell as the shape, you have the loudness of a whole walk. A crack is made on its own, and laid where chance puts it. Here is the code, first for a walk and then for one crack. In it the wind is called `air`, `colored` is the first of the two tools, `onLine` reads a table between its points, and `hiss` keeps only the pitches from 2000 to 11,000 hertz. `hertz` gives the pitch of each number of a transform, `moments` the power of each moment of 2 thousandths of a second, and `loudness` turns decibels into the number to multiply a sound by. `r` is the recipe, `rng` the generator of random numbers, and `rate` the 24,000 samples of a second:
 """
 
 nbText: codeOf("walk.nim", "walk", "crackSound")
@@ -215,7 +215,7 @@ So {whole(recipe.grain)} it is, the nearest of those we tried. That is the densi
 
 ### Listen, and correct
 
-The first walk made this way was {one(rounds[0].getFloat)} decibels away from the real one, by the yardstick of the next section: the wind and the knock of the cracks were not right at low pitches, because the layers cover each other when they are measured: what we measure as a crack also holds the wind and the crush of that moment. So the program listens to its own walk, compares it with the real one, and moves the three colours a part of the way. The difference in the quiet moments corrects the wind, the one in the loud moments the crush, and the one in the loudest the cracks. After twelve rounds it was at {one(rounds[rounds.len - 1].getFloat)}. In the code, `real` and `made` are the 28 numbers of the yardstick for the two walks: a row for each octave, and a column each for the quiet, the middle, the loud and the loudest moments.
+The first walk made this way was {one(rounds[0].getFloat)} decibels away from the real one, by the yardstick of the next section: the wind and the knock of the cracks were not right at low pitches, because the layers cover each other when they are measured: what we measure as a crack also holds the wind and the crush of that moment. So the program listens to its own walk, compares it with the real one, and moves the three colors a part of the way. The difference in the quiet moments corrects the wind, the one in the loud moments the crush, and the one in the loudest the cracks. After twelve rounds it was at {one(rounds[rounds.len - 1].getFloat)}. In the code, `real` and `made` are the 28 numbers of the yardstick for the two walks: a row for each octave, and a column each for the quiet, the middle, the loud and the loudest moments.
 """
 
 nbText: codeOf("walk.nim", "corrected")
@@ -302,12 +302,12 @@ What may still give the made one away: a real walker changes, and ours does not.
 
 | | |
 |---|---|
-| **Measured** | the pace, the swell, the cracks, the colours, the grain, the distances |
+| **Measured** | the pace, the swell, the cracks, the colors, the grain, the distances |
 | **Chosen by us** | three layers, clicks as grains, a crack as clicks under a swell, the 28 numbers of the yardstick |
 | **Heard by one person** | the first version: the same snow, and 8 right of 10 |
 | **Not checked** | how often somebody is right now, with the new cracks |
 
-The recording is the copy that Freesound plays, which is compressed, and both its channels are made one. `check.nim` makes a walk from a recipe that we know, takes it apart, and asks for the same recipe back: the number of steps, the pace, the loudness, the cracks, the colour. It runs when this page is built, and was run on the three targets of narry, which are Nim compiled to C, Nim compiled to JavaScript, and Nimony, a new compiler for Nim:
+The recording is the copy that Freesound plays, which is compressed, and both its channels are made one. `check.nim` makes a walk from a recipe that we know, takes it apart, and asks for the same recipe back: the number of steps, the pace, the loudness, the cracks, the color. It runs when this page is built, and was run on the three targets of narry, which are Nim compiled to C, Nim compiled to JavaScript, and Nimony, a new compiler for Nim:
 """
 
 nbCode:
@@ -325,7 +325,7 @@ Nothing changes in `src/`, narry's own code.
 - **A row of spikes and a shape** describe a whole walk. It is one line with the Fourier transforms.
 - **A yardstick finds only what it is asked about.** By ours the first version was as good as it could be. An ear found the cracks in ten guesses, and only then did we ask the numbers the right question.
 - **`tile`, `roll` and sorting along an axis** came straight from the standard. The running middle value is a sort of a table with 31 columns, short to write and slow only on long sounds. SciPy has `median_filter` for it.
-- **A function that reads a table between its points, on a straight line from each to the next, is missing again.** [What is the sound of snow?](../what-is-the-sound-of-snow/) had to write it too, twice, and this one uses it seven times, for colours and for shapes. NumPy calls it `interp`, and the Array API standard, which narry follows, does not have it.
+- **A function that reads a table between its points, on a straight line from each to the next, is missing again.** [What is the sound of snow?](../what-is-the-sound-of-snow/) had to write it too, twice, and this one uses it seven times, for colors and for shapes. NumPy calls it `interp`, and the Array API standard, which narry follows, does not have it.
 
 ## Sources
 

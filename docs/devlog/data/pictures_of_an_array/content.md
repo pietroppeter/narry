@@ -15,7 +15,7 @@ How people have drawn an array's memory, strides and broadcasting, and the same 
 - Five ways of drawing keep coming back:
   - memory with a header (NumPy's reference; the 2020 NumPy paper adds a stride as an arrow, for one axis)
   - the table beside its row in memory (Rougier, *From Python to NumPy*, 2017)
-  - colour that follows the item (Alammar, 2019)
+  - color that follows the item (Alammar, 2019)
   - ghost cells for broadcasting (NumPy's guide; VanderPlas, 2016)
   - the array shown as an image (the einops tutorial, 2018; Tensor Puzzles, 2022)
 - The toy is a buffer, a shape, strides and an offset. An item is at the offset plus the sum of each index times its stride.

@@ -27,7 +27,7 @@ Before writing narry, we read 23 repositories of Nim's array world, their git hi
 
 ## Terms
 
-- SciNim: the organisation where many of these packages live (11 of the 23).
+- SciNim: the organization where many of these packages live (11 of the 23).
 - Backend: an array behind narry's interface, its own or another library's.
 - Nimony: the new Nim compiler. The pin: the version we test with.
 - Concept: in Nim, a list of what a type must be able to do.

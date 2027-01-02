@@ -1,4 +1,4 @@
-On the left there is code, typed a letter at a time: the line at work is bright, and the ones before it are dimmed. On the right, small tiles do what it says. A line of small grey text is under them. Far behind are dark mountains, higher on the left. It snows behind the code from the first second, and the snow settles at the bottom, a little at a time.
+On the left there is code, typed a letter at a time: the line at work is bright, and the ones before it are dimmed. On the right, small tiles do what it says. A line of small gray text is under them. Far behind are dark mountains, higher on the left. It snows behind the code from the first second, and the snow settles at the bottom, a little at a time.
 Over the code, in purple and always in the same place, a title in capitals says what the scene is about: small tiles fly in and become its letters, and scatter when the scene ends. The last two scenes have none.
 
 #### Scene 1, 0:00 to 0:30: one array of 24 numbers
@@ -54,7 +54,7 @@ let b = a[0 .. 1, 0 .. 0]
 let c = a[0 .. 1, 4 .. 5]
 ```
 
-On the right: the tiles go back to 4 rows of 6. The first two tiles of the first column become gold, and the square in the top right corner purple. The same numbers get the same colours in the memory. Small text: `two views of a, shapes [2, 1] and [2, 2]`
+On the right: the tiles go back to 4 rows of 6. The first two tiles of the first column become gold, and the square in the top right corner purple. The same numbers get the same colors in the memory. Small text: `two views of a, shapes [2, 1] and [2, 2]`
 
 **0:21**
 
@@ -86,7 +86,7 @@ matmul(circle, m)
 let (w, v) = eigh(m)
 ```
 
-On the right: 72 small blue tiles make a circle. With `matmul` they move into a tilted ellipse, and the circle stays behind it in grey. With `eigh` two lines come in, a long gold one and a short purple one: the directions that the matrix only stretches. Small text: `eigenvectors v: two directions that only stretch`, and in gold `eigenvalues w: by how much, 0.53 and 1.87`
+On the right: 72 small blue tiles make a circle. With `matmul` they move into a tilted ellipse, and the circle stays behind it in gray. With `eigh` two lines come in, a long gold one and a short purple one: the directions that the matrix only stretches. Small text: `eigenvectors v: two directions that only stretch`, and in gold `eigenvalues w: by how much, 0.53 and 1.87`
 
 #### Scene 3, 0:40 to 0:52: Fourier
 
@@ -128,7 +128,7 @@ let (w, v) = eigh(4.0*(dist == 0) -
                   1.0*(dist == 1))
 ```
 
-On the right: two drums beside each other, of different shapes, each made of small grey tiles. First each drum is hit once, the left one and then the right one, and they sound the same. Then both move in three ways, purple up and blue down. Under them there are two rows of gold marks, one row for each drum: a mark is a tone, and the two rows have them at the same places. Small text over the drums: `eigenvectors v: the shapes in which a drum moves`. Small text under the marks, in gold: `eigenvalues w: its tones, the same for both`
+On the right: two drums beside each other, of different shapes, each made of small gray tiles. First each drum is hit once, the left one and then the right one, and they sound the same. Then both move in three ways, purple up and blue down. Under them there are two rows of gold marks, one row for each drum: a mark is a tone, and the two rows have them at the same places. Small text over the drums: `eigenvectors v: the shapes in which a drum moves`. Small text under the marks, in gold: `eigenvalues w: its tones, the same for both`
 
 #### Scene 6, 1:14 to 1:22: the Mandelbrot set
 
@@ -167,13 +167,13 @@ for step in 1 .. 109:
 On the right, step by step:
 
 - **1:23**, the first two lines: 25 square tiles, seen from close, each with the number 0.70. The one in the middle becomes white, 1.00. Small text: `water: how much is in each cell`
-- **1:26**: the rows lean and the squares become hexagons, with the same numbers. Small text: `the same array, leaned: six neighbours`
+- **1:26**: the rows lean and the squares become hexagons, with the same numbers. Small text: `the same array, leaned: six neighbors`
 - **1:28**: the other six lines are typed.
-- **1:31**, the first step: white drops go from every cell of air to its six neighbours, and the numbers change. Small text: `air gives 0.058 to each neighbour`, and in gold, for a cell with a gold edge, `next to ice it stays: 0.70 + 3*0.058 = 0.875`
+- **1:31**, the first step: white drops go from every cell of air to its six neighbors, and the numbers change. Small text: `air gives 0.058 to each neighbor`, and in gold, for a cell with a gold edge, `next to ice it stays: 0.70 + 3*0.058 = 0.875`
 - **1:34**, three more steps. In the first of them the six cells around the middle pass 1.00 and turn white. Small text: `at 1.00 water is ice`
 - **1:38**: the other steps go by faster and faster, and we go away from it. The numbers fade, and at 1:43 the whole snowflake is there.
 
-The film does not show `around`, the sum of the six neighbours of every cell. It is six `roll`s.
+The film does not show `around`, the sum of the six neighbors of every cell. It is six `roll`s.
 
 #### Scene 8, 1:45 to 1:49: where narry runs
 

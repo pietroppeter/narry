@@ -103,11 +103,11 @@ Two details are there because of what we found before:
 - The textbook writes the surprise with `log(p)`, and `p` can be 0. That gave NaN in [an ordinary fit](../watch-a-line-learn/) of an earlier post, where the minus infinity was multiplied by 0. For two classes `logaddexp(0.0, z) - Y * z` is the same quantity: `logaddexp(0.0, z)` is `log(1 + exp(z))`, computed so that a large `z` does no harm, and a logarithm of 1 or more is never minus infinity. The code above gets it together with the probabilities, from [one exponential](../where-a-fit-spends-its-time/): that is what `logaddexpAndExpit` does, and `logsumexpAndSoftmax` for more classes. Both are in `special.nim`.
 - The slope is `off`, how wrong each probability is, carried back to the coefficients by a matrix product. One line serves two classes and ten.
 
-**Fitting** checks what it was given, counts the classes and leaves the search to [the optimiser](../an-optimiser-beside-scipys/), `lbfgs`, an example written with narry too, which takes the steps of SciPy's L-BFGS. It starts from zeros and goes step by step to where the loss is lower, in directions that it works out from the slopes of its last steps. At each turn of the loop
+**Fitting** checks what it was given, counts the classes and leaves the search to [the optimizer](../an-optimiser-beside-scipys/), `lbfgs`, an example written with narry too, which takes the steps of SciPy's L-BFGS. It starts from zeros and goes step by step to where the loss is lower, in directions that it works out from the slopes of its last steps. At each turn of the loop
 below, `w.x` has the coefficients it wants to try, and `w.tell` gives it the loss and the slope there:
 {codeOf("regression_that_day.nim", "fit")}
 `uniqueInverse` turns classes such as 10, 20, 30 into 0, 1, 2. Comparing that column with `arange` gives `Y`, a column for each class.
-For two classes, one column is enough. `like = rows` makes a new array with the dtype and the backend of `rows`, the backend being what holds the numbers and computes with them. The settings of the optimiser are the ones scikit-learn passes to SciPy, since other ones would stop somewhere else: `ftol` stops it when a step hardly lowers the loss, and `maxls` lets it try at most
+For two classes, one column is enough. `like = rows` makes a new array with the dtype and the backend of `rows`, the backend being what holds the numbers and computes with them. The settings of the optimizer are the ones scikit-learn passes to SciPy, since other ones would stop somewhere else: `ftol` stops it when a step hardly lowers the loss, and `maxls` lets it try at most
 50 places along one direction.
 
 ## Beside scikit-learn
@@ -132,7 +132,7 @@ because the default tolerance says so, or, for the last fit, the limit of three 
 Does stopping early matter? We fitted the digits again with a tolerance ten thousand times smaller. It took {closer.nIter} steps instead of {model.nIter}, and scikit-learn {told["closeSteps"].getInt}: on so long a walk
 the last bits of each sum add up, and the two part ways a little, by {sci(closerApart)} at the end. Of the 597 answers, **{changed}** changed, and {toInt(sum(astype(closer.predict(new) != truth, dtInt64)))} are wrong where {wrong} were.
 
-## What it learnt
+## What it learned
 
 A coefficient for each pixel can be drawn as a picture. Purple is where ink makes a digit more likely, blue where it makes it less likely:
 """
@@ -145,7 +145,7 @@ nbSvg(coefficientsPicture(rowsOf(model.coef)),
 
 nbHowMade """
 1. `model.coef` has ten rows of 64 numbers. Each row is folded into 8 rows of 8 squares, in the order of the pixels.
-2. The colour is the sign and its strength the size, on one scale for all ten: the strongest square is the largest coefficient of the model.
+2. The color is the sign and its strength the size, on one scale for all ten: the strongest square is the largest coefficient of the model.
 
 """ & codeOf("pictures.nim", "squares", "coefficientsPicture") & """
 
@@ -159,7 +159,7 @@ for i in 0 ..< truths.len:
   if truths[i] == 1 and said[i] == 9: onesAsNines.add i
 let known = toInts(y[0 ..< 1200])
 proc firstOf(digit: int): seq[seq[float]] =
-  ## The first five of the pictures it learnt from.
+  ## The first five of the pictures it learned from.
   for i, c in known:
     if c == digit and result.len < 5: result.add toFloats(X[i, _])
 var mistaken: seq[seq[float]]
@@ -176,9 +176,9 @@ nbText: &"""
 {wrong} of 597. The most common mistake, {onesAsNines.len} times, is to take a 1 for a 9:
 """
 
-nbSvg(rowsPicture(@[("Five 1s it learnt from", firstOf(1)), ("Five 1s it took for a 9", mistaken), ("Five 9s it learnt from", firstOf(9))],
-  "Three rows of five handwritten digits: ones it learnt from, ones it took for nines, and nines it learnt from"),
-  &"**The stem of these 1s is where a 9 has its right side.** The pixel that speaks most for a 9 is in row {strongest div 8 + 1}, column {strongest mod 8 + 1}. On average its darkness is {ink(seenX, seenY == 1)} in the 1s it learnt from, {ink(seenX, seenY == 9)} in the 9s, and {ink(new, (truth == 1) and (answered == 9))} in the {onesAsNines.len} it got wrong.")
+nbSvg(rowsPicture(@[("Five 1s it learned from", firstOf(1)), ("Five 1s it took for a 9", mistaken), ("Five 9s it learned from", firstOf(9))],
+  "Three rows of five handwritten digits: ones it learned from, ones it took for nines, and nines it learned from"),
+  &"**The stem of these 1s is where a 9 has its right side.** The pixel that speaks most for a 9 is in row {strongest div 8 + 1}, column {strongest mod 8 + 1}. On average its darkness is {ink(seenX, seenY == 1)} in the 1s it learned from, {ink(seenX, seenY == 9)} in the 9s, and {ink(new, (truth == 1) and (answered == 9))} in the {onesAsNines.len} it got wrong.")
 
 nbHowMade """
 1. The top and bottom rows are the first five pictures of a 1 and of a 9 among the 1200. The middle row is five of the mistakes, the second to the sixth, in the order of the file.
@@ -216,7 +216,7 @@ so near 1 that a float cannot tell them apart, the other is 0, and its logarithm
 Ours never subtracts from 1. The score of the first class is the second's with the sign changed, so each probability, and each logarithm, is computed from its own score:
 {codeOf("regression_that_day.nim", "predictProba", "predictLogProba")}
 
-## Settings, and what was learnt
+## Settings, and what was learned
 
 In scikit-learn a model is one object: `fit` writes into it, and `predict` before `fit` is an error when the program runs. Here `fit` gives back another object, and only that one can be asked. So the mistake does not compile:
 """
@@ -238,7 +238,7 @@ nbText: &"""
 - **Classes with names.** `"cat"` and `"dog"` cannot be in an array, so `y` is numbers or bools, and the names stay in a list beside it. scikit-learn takes them as they are.
 - **Every new array must be told where it lives**, that is, its *backend*: `zeros(@[k], backend = backend(X))`. Leave it out, and the program works when `X` is on the default backend. When `X` is on another, the program stops, and the error says that the two arrays are on different backends: *move one of them first*.
 - **`asarray(x, bkTape)` does not compile**, because the second place is the dtype. It is `backend = bkTape` (the backend that records operations and runs them later), and the compiler's message lists every other way to call `asarray`.
-- **A program needs `include narry/compat/canfail`** when it should compile on Nimony both when failures raise and when they stop the program. Nimony wants a mark on each procedure that can fail, and that file defines one that is right in both cases. A user should not need a file from the folder `compat`. The optimiser had found it too.
+- **A program needs `include narry/compat/canfail`** when it should compile on Nimony both when failures raise and when they stop the program. Nimony wants a mark on each procedure that can fail, and that file defines one that is right in both cases. A user should not need a file from the folder `compat`. The optimizer had found it too.
 - **`expit`, `logsumexp`, `softmax`** were written here for the third time. They are SciPy's and not in the Array API standard, the list of functions that narry follows, so they are an example now, not a part of the library.
 
 All five points go on a list. The work on narry is planned in phases, and the [step that closes this phase](../../roadmap/) gives each point a place or a reason to leave it.
@@ -264,10 +264,10 @@ All five points go on a list. The work on narry is planned in phases, and the [s
 - scikit-learn 1.10.0: [`_logistic.py`](https://github.com/scikit-learn/scikit-learn/blob/1.10.0/sklearn/linear_model/_logistic.py) for what a fit does, and
   [`_base.py`](https://github.com/scikit-learn/scikit-learn/blob/1.10.0/sklearn/linear_model/_base.py) for how it answers.
 - SciPy 1.18.1, [`scipy.special`](https://docs.scipy.org/doc/scipy-1.18.1/reference/special.html), for the four functions.
-- E. Alpaydin and C. Kaynak, [*Optical Recognition of Handwritten Digits*](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits), UCI Machine Learning Repository, 1998, under the licence
+- E. Alpaydin and C. Kaynak, [*Optical Recognition of Handwritten Digits*](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits), UCI Machine Learning Repository, 1998, under the license
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Here each picture is written as a line of letters. The 1797 pictures are the copy that
   [comes with scikit-learn](https://github.com/scikit-learn/scikit-learn/blob/1.10.0/sklearn/datasets/descr/digits.rst), whose description says that 43 people wrote the digits, and that these are by 13 of them.
-- The earlier posts [Two answers for every fit](../two-answers-for-every-fit/), [How an optimiser stops](../how-an-optimiser-stops/) and [An optimiser beside SciPy's](../an-optimiser-beside-scipys/).
+- The earlier posts [Two answers for every fit](../two-answers-for-every-fit/), [How an optimizer stops](../how-an-optimiser-stops/) and [An optimizer beside SciPy's](../an-optimiser-beside-scipys/).
 """
 
 nbSave

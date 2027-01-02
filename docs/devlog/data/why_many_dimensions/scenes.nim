@@ -1,5 +1,5 @@
 ## The arrays of the post *Why so many dimensions?*, all made here, by hand and by rule: a
-## ladybird on a leaf as a grey picture, a colour picture, a sprite with alpha, a clip and a
+## ladybird on a leaf as a gray picture, a color picture, a sprite with alpha, a clip and a
 ## batch of clips; and the air of a room with a heater and a window, as it warms.
 ## Every item is the thing itself: a brightness from 0 to 255, or degrees Celsius.
 import nd
@@ -28,7 +28,7 @@ proc leafAt(row, col: int): array[3, int] =
   result = [50 + 3 * uneven, 136 + 2 * uneven, 56 + uneven]
 
 proc leaf*(): Toy =
-  ## The leaf alone: shape (10, 12, 3), rows by columns by colours (red, green, blue).
+  ## The leaf alone: shape (10, 12, 3), rows by columns by colors (red, green, blue).
   var items: seq[int] = @[]
   for row in 0 ..< pictureRows:
     for col in 0 ..< pictureCols:
@@ -37,7 +37,7 @@ proc leaf*(): Toy =
 
 proc ladybird*(): Toy =
   ## The ladybird alone, a sprite of shape (5, 5, 4): red, green, blue and alpha. Alpha is
-  ## 255 where there is ladybird and 0 where there is none, so the colour there does not matter.
+  ## 255 where there is ladybird and 0 where there is none, so the color there does not matter.
   var items: seq[int] = @[]
   for line in sprite:
     for c in line:
@@ -48,7 +48,7 @@ proc ladybird*(): Toy =
   result = fromItems(@[sprite.len, sprite[0].len, 4], items)
 
 proc over*(top, back: Toy; row, col: int): Toy =
-  ## `top`, a picture with alpha, laid over `back` with its corner at (row, col). Each colour
+  ## `top`, a picture with alpha, laid over `back` with its corner at (row, col). Each color
   ## of each pixel is mixed by the alpha of `top`: all of `top` at 255, all of `back` at 0.
   ## A new picture: `back` is not changed.
   result = back.copy
@@ -61,17 +61,17 @@ proc over*(top, back: Toy; row, col: int): Toy =
         result.put(@[row + r, col + c, k], mixed)
 
 proc picture*(): Toy =
-  ## The colour picture: the ladybird on the leaf. Shape (10, 12, 3).
+  ## The color picture: the ladybird on the leaf. Shape (10, 12, 3).
   ladybird().over(leaf(), 3, 3)
 
-proc grey*(colour: Toy): Toy =
-  ## A grey picture from a colour one: the mean of the three colours of each pixel, which
+proc gray*(color: Toy): Toy =
+  ## A gray picture from a color one: the mean of the three colors of each pixel, which
   ## folds the last axis away. Shape (rows, columns).
-  colour.meanAxis(colour.shape.len - 1)
+  color.meanAxis(color.shape.len - 1)
 
 proc clip*(row = 3): Toy =
   ## Eight pictures, one after the other: the ladybird walks one column to the right in each.
-  ## Shape (8, 10, 12, 3): frames by rows by columns by colours.
+  ## Shape (8, 10, 12, 3): frames by rows by columns by colors.
   var parts: seq[Toy] = @[]
   for frame in 0 ..< frames:
     parts.add ladybird().over(leaf(), row, frame)
@@ -117,7 +117,7 @@ proc step(air: Air): Air =
   ## One step of the rule, a toy and not physics. Warm air is lighter than cold air, so the
   ## air goes round: up the heater's wall, along the ceiling, down the window's wall and back
   ## along the floor. A point on that loop takes three quarters of the air that arrives from
-  ## behind it. Then every point mixes a little with its six neighbours.
+  ## behind it. Then every point mixes a little with its six neighbors.
   let floor = heights.len - 1
   let wall = across - 1
   result = Air(hundredths: newSeq[int](air.hundredths.len))

@@ -27,6 +27,6 @@ Others: MLX, for Apple's GPUs, makes `float32` and `int32` everywhere, and an ar
 ## Consequences
 
 - A program that names no dtype, or takes it from its data, runs on a GPU unchanged, with about 7 digits in place of 16.
-- The examples must do that: today the logistic regression and the optimiser turn everything into `float64`.
+- The examples must do that: today the logistic regression and the optimizer turn everything into `float64`.
 - The same program can print different numbers on two backends. The user guide says so where backends are introduced.
 - Whole numbers over two billion do not fit the default of such a backend: they fail when the array is made, as any number a dtype cannot hold.

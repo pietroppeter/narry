@@ -1,5 +1,5 @@
 ## A drum made of triangles, on a grid. A triangle is folded over its own sides to give a shape, the grid's points inside
-## the shape are found with masks, and `table` says how each point is pulled by its neighbours. Its eigenvalues are the
+## the shape are found with masks, and `table` says how each point is pulled by its neighbors. Its eigenvalues are the
 ## drum's tones, and its eigenvectors the ways it moves (its modes).
 ##
 ## Every coordinate is a whole number, so nothing is rounded before `eigh` starts.
@@ -10,7 +10,7 @@ type
     ## A place on the grid: column and row.
     i*, j*: int
   Grid* = enum
-    squares       ## each point has four neighbours
+    squares       ## each point has four neighbors
     leaning       ## rows shifted by half a step: each point has six
   Folds* = array[3, seq[array[2, int]]]
     ## For each side of the triangle, the pairs of copies that are each other's mirror image in that side. A copy that is in
@@ -112,21 +112,21 @@ proc points*(d: Drum): int {.raises: ArrayError.} = shape(d.i)[0]
 
 # ---- How the points pull each other
 
-proc neighbours*(grid: Grid): seq[Spot] =
+proc neighbors*(grid: Grid): seq[Spot] =
   result = @[spot(1, 0), spot(-1, 0), spot(0, 1), spot(0, -1)]
   if grid == leaning:
     result.add spot(1, -1)
     result.add spot(-1, 1)
 
 proc table*(d: Drum): Array {.raises: ArrayError.} =
-  ## The drum as a table of whole numbers, a row and a column for each point: how many neighbours a point has on the
-  ## diagonal, and -1 for each pair of neighbours. Where the edge passes half way between two points, the point is held twice
+  ## The drum as a table of whole numbers, a row and a column for each point: how many neighbors a point has on the
+  ## diagonal, and -1 for each pair of neighbors. Where the edge passes half way between two points, the point is held twice
   ## as firmly in that direction: 1 more on the diagonal, and no pair.
   let n = d.points
   let one = eye(n, dtype = dtInt64, backend = backend(d.i))
   let (across, up) = (d.i[newaxis, _] - d.i[_, newaxis], d.j[newaxis, _] - d.j[_, newaxis])
   result = zeros([n, n], dtype = dtInt64, backend = backend(d.i))
-  for step in neighbours(d.grid):
+  for step in neighbors(d.grid):
     let cut = astype(d.onWalls(2 * d.i + step.i, 2 * d.j + step.j, times = 2), dtInt64)[_, newaxis]
     let pair = astype(across == step.i and up == step.j, dtInt64)
     result = result + (1 + cut) * one - (1 - cut) * pair

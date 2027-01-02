@@ -18,7 +18,7 @@ type
   Pixel = array[4, float]
 
 proc getContext(canvas: Element): Context {.importjs: "#.getContext('2d', {willReadFrequently: true})".}
-proc fill(c: Context; colour: cstring) {.importjs: "#.fillStyle = #".}
+proc fill(c: Context; color: cstring) {.importjs: "#.fillStyle = #".}
 proc fillRect(c: Context; x, y, w, h: int) {.importjs: "#.fillRect(#, #, #, #)".}
 proc byteOf(c: Context; i: int): float {.importjs: "#.getImageData(0, 0, 1, 1).data[#]".}
 proc token(name: cstring): cstring {.importjs: "getComputedStyle(document.documentElement).getPropertyValue(#).trim()".}
@@ -40,8 +40,8 @@ proc escaped(s: string): string = s.multiReplace(("&", "&amp;"), ("<", "&lt;"))
 proc ms(x: float): string = (if x < 0.095: &"{x:.3f}" elif x < 9.95: &"{x:.2f}" else: insertSep($int(x + 0.5), ','))
 
 let asker = document.createElement("canvas").getContext()
-proc colour(name: string): Pixel =
-  ## A colour of the look, asked of a canvas, which knows every way to write one.
+proc color(name: string): Pixel =
+  ## A color of the look, asked of a canvas, which knows every way to write one.
   asker.fill(token(name.cstring))
   asker.fillRect(0, 0, 1, 1)
   for b in 0 .. 2: result[b] = asker.byteOf(b) / 255.0
@@ -206,7 +206,7 @@ proc boardFigure(root: Element; g: Gpu) {.async.} =
       root.querySelector("[data-facts]").innerHTML = cstring(&"<span>generation <b>{insertSep($generations, ',')}</b></span> <span><b>{insertSep($(columns * rows), ',')}</b> cells</span> " &
         (if playing: &"<span><b>{int(rate + 0.5)}</b> generations a second</span>" else: "<span>standing still</span>"))
     if not (playing or fresh or paints < quiet + 60): return
-    if paints mod 60 == 0: (paper, past, alive) = (colour("--paper"), colour("--secondary"), colour("--primary"))   # the reader may turn the light off
+    if paints mod 60 == 0: (paper, past, alive) = (color("--paper"), color("--secondary"), color("--primary"))   # the reader may turn the light off
     inc paints
     if playing or fresh: quiet = paints           # a second more, for the trail to fade
     fresh = false

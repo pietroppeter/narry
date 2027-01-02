@@ -13,7 +13,7 @@
   phase: 3
   about: roadmap
   context: "The usage phase had a goal and no steps."
-  decision: "Nine steps: two researches and the reference first, then an optimiser and a piece of SciPy side by side, then the regression and its profile. The phases keep their numbers."
+  decision: "Nine steps: two researches and the reference first, then an optimizer and a piece of SciPy side by side, then the regression and its profile. The phases keep their numbers."
   kind: steer
   weight: handed
   toward: research

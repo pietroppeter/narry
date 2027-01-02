@@ -18,11 +18,11 @@ proc clientX(ev: Event): float {.importjs: "#.clientX".}
 proc key(ev: Event): cstring {.importjs: "#.key".}
 proc paintSky(c: Context; scale: float; high, low: cstring) {.importjs: "(function(c, s, a, b) { c.setTransform(s, 0, 0, s, 0, 0); const g = c.createLinearGradient(0, 0, 0, 560); g.addColorStop(0, a); g.addColorStop(1, b); c.fillStyle = g; c.fillRect(0, 0, 720, 560); })(@)".}
 proc paintStars(c: Context; at: seq[float]; much: float) {.importjs: "(function(c, at, much) { c.fillStyle = '#fff'; for (let i = 0; i < at.length; i += 3) { c.globalAlpha = much * at[i + 2]; c.fillRect(at[i] * 720, at[i + 1] * 330, 1.6, 1.6); } c.globalAlpha = 1; })(@)".}
-proc paintFaces(c: Context; order: seq[int]; xy: seq[float]; colours: seq[cstring]) {.importjs: """(function(c, order, xy, colours) {
+proc paintFaces(c: Context; order: seq[int]; xy: seq[float]; colors: seq[cstring]) {.importjs: """(function(c, order, xy, colors) {
   c.lineWidth = 0.7; c.lineJoin = 'round';
   for (let i = 0; i < order.length; i++) {
     const f = order[i], k = 8 * f;
-    c.fillStyle = c.strokeStyle = colours[f];
+    c.fillStyle = c.strokeStyle = colors[f];
     c.beginPath(); c.moveTo(xy[k], xy[k + 1]); c.lineTo(xy[k + 2], xy[k + 3]); c.lineTo(xy[k + 4], xy[k + 5]); c.lineTo(xy[k + 6], xy[k + 7]); c.closePath();
     c.fill(); c.stroke();
   } })(@)""".}
@@ -39,7 +39,7 @@ type Figure = ref object
   root, canvas: Element
   whole, town: Town
   scene: Scene
-  colours, sky: seq[cstring]
+  colors, sky: seq[cstring]
   hour, snowing, turned: float
   stage: int                 ## -1 for the finished town
   asked: bool                ## a frame is on its way
@@ -54,15 +54,15 @@ proc paint(f: Figure) =
   c.paintSky(scale, f.sky[0], f.sky[1])
   let dark = lantern(f.hour)
   if dark > 0.0: c.paintStars(stars, dark)
-  c.paintFaces(toInts(pic.order), toFloats(pic.points), f.colours)
+  c.paintFaces(toInts(pic.order), toFloats(pic.points), f.colors)
 
 proc again(f: Figure) =
   if f.asked: return
   f.asked = true
   soon(proc () = f.paint())
 
-proc colour(f: Figure) =
-  f.colours = css(if f.stage < 0: lit(f.town, f.scene, palette, f.hour, f.snowing) else: shown(f.town, f.scene, palette, f.stage))
+proc color(f: Figure) =
+  f.colors = css(if f.stage < 0: lit(f.town, f.scene, palette, f.hour, f.snowing) else: shown(f.town, f.scene, palette, f.stage))
   f.sky = css(stack([palette.between(palette.high, f.hour), palette.between(palette.low, f.hour)]))
   f.again()
 
@@ -113,23 +113,23 @@ proc mountTown(root: Element) =
     root.querySelector("[data-facts]").innerHTML = cstring("Town number <b>" & $seed & "</b>: " & $f.town.homes.size & " houses, " &
       $f.town.trees.size.size & " firs, " & $shape(f.scene.mesh.faces)[0] & " polygons.")
   f.move(seed)
-  f.colour()
+  f.color()
   say()
   root.addEventListener("input", proc (ev: Event) =
     f.hour = root.querySelector("[data-do=hour]").valueOf
     f.snowing = root.querySelector("[data-do=snow]").valueOf
-    f.colour()
+    f.color()
     say())
   root.addEventListener("click", proc (ev: Event) =
     if Element(ev.target).closest("[data-do=another]") == nil: return
     inc seed
     f.move(seed)
-    f.colour()
+    f.color()
     say())
 
 proc mountStages(root: Element) =
   let f = Figure(root: root, turned: 0.3, stage: 0)
-  var words: seq[cstring]                          # what the page says of each step, its code already in colours
+  var words: seq[cstring]                          # what the page says of each step, its code already in colors
   for item in root.querySelectorAll("li"): words.add item.innerHTML
   root.innerHTML = cstring("<p class=\"app-note\" data-title></p><div class=\"app-town\">" & canvasHtml & "</div><div data-who></div>" &
     "<div class=\"app-buttons\"><button type=\"button\" data-by=\"-1\">← back</button><button type=\"button\" data-by=\"1\">next step →</button></div>")
@@ -140,7 +140,7 @@ proc mountStages(root: Element) =
     f.scene = sceneOf(f.town)
     f.hour = s.hour
     f.snowing = s.snowing
-    f.colour()
+    f.color()
     root.querySelector("[data-title]").innerHTML = cstring("step " & $(f.stage + 1) & " of " & $trades.len)
     root.querySelector("[data-who]").innerHTML = words[f.stage]
   f.move(7)

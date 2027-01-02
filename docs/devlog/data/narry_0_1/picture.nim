@@ -32,7 +32,7 @@ proc ice*(f: Flake): string {.raises: ArrayError.} =
     if path.len > 0: result.add "<path class=\"ice" & $s & "\" d=\"" & path & "\"/>"
 
 proc cutout*(f: Flake): string {.raises: ArrayError.} =
-  ## The crystal in one colour and few letters, a dot for each cell of ice: the mask of a falling one.
+  ## The crystal in one color and few letters, a dot for each cell of ice: the mask of a falling one.
   let cells = nonzero(f.water >= 1.0)
   let (row, col) = (cells[0] - f.edge, cells[1] - f.edge)
   let step = 100.0 / float(2 * f.edge + 1)

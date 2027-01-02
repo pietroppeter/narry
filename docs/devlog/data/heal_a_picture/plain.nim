@@ -2,7 +2,7 @@
 ## narry against, and times it against. A picture is a seq, row by row.
 
 proc plainClose*(p: seq[float]; rows, columns: int): seq[float] =
-  ## Every missing pixel with a neighbour that is there becomes the mean of those.
+  ## Every missing pixel with a neighbor that is there becomes the mean of those.
   result = p
   for r in 0 ..< rows:
     for c in 0 ..< columns:

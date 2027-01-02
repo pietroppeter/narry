@@ -18,7 +18,7 @@ passes = 1 if "--check" in sys.argv else int(sys.argv[sys.argv.index("--passes")
 versions = [("9bbabaec", "before"), ("1bd9e4bd", "No temporaries"), ("7466b1f8", "Every loop over plain rows"), ("v0.1.0", "0.1.0"),
             ("29b75264", "Where a fit spends its time"), ("v0.1.2", "0.1.2"), ("e9e7a6cd", "One copy less in a browser"), ("def43df3", "A table times a vector"), ("5ae00e7f", "The wide matrix product"),
             ("v0.2.0", "0.2.0"), ("v0.2.1", "0.2.1"), ("HEAD", "now")]
-programs = ["planets", "bell", "standardise", "chances", "clusters", "over", "orders", "life", "learn", "product", "solve", "spectrogram", "fit", "pca"]
+programs = ["planets", "bell", "standardize", "chances", "clusters", "over", "orders", "life", "learn", "product", "solve", "spectrogram", "fit", "pca"]
 
 
 def git(*command): return subprocess.run(["git", *command], cwd=root, check=True, capture_output=True).stdout

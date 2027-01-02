@@ -18,7 +18,7 @@ The plan of 26 December 2026 for phase 6, the last before narry is announced: on
 - Those corners change with the system mostly because NumPy asks each system's C library, and partly by the draw of the examples; narry's answers do not change.
 - Windows could not load the library until the C compiler's files were put inside it with Nim's option `--passL:-static`.
 - Not tried: speed, installation, several threads at once. On Python without the global lock, four threads still crash the package.
-- Five stretches: the last names; the files of a release (Python package, ready-made libraries, browser tests); pages for a new reader; what was learnt (an article on the effort, the stage); the release and the milestone.
+- Five stretches: the last names; the files of a release (Python package, ready-made libraries, browser tests); pages for a new reader; what was learned (an article on the effort, the stage); the release and the milestone.
 - Eighteen steps had gathered in the phase. Twelve could wait: only two, about speed on a Mac, would perhaps be missed on the first day.
 - Three sizes were proposed. A: 11 steps, recommended. B: 13, with two steps on speed on a Mac. C: all 23.
 - Pietro's answers, 27 December: B, plus a user's own function over a whole array, so 14 steps, with nine moved to phase 7; the release is 0.3.0; he has an account on PyPI.

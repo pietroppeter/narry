@@ -1,6 +1,6 @@
 ## Draws a week of temperatures three times, with a sentinel, with NaN and with a mask, and
 ## under each the answer narry gives to a question. Tapping a day in the page loses it or
-## finds it again. SVG text, in the page's own colours. Used by the page and by app.nim.
+## finds it again. SVG text, in the page's own colors. Used by the page and by app.nim.
 import std/strutils
 import narry
 import masked
@@ -43,7 +43,7 @@ func text(x, y: float; s: string; anchor = "start"; size = 11.5; fill = "var(--n
     "\" font-weight=\"" & $weight & "\" fill=\"" & fill & "\">" & s & "</text>"
 
 func box(k: int; y, h: float; lost: bool; words: string; size = 13.0): string =
-  ## One day: a tile, in the page's main colour where the number is not there.
+  ## One day: a tile, in the page's main color where the number is not there.
   let x = float(k) * (tile + gap)
   let fill = if lost: "fill=\"var(--primary)\"" else: "fill=\"currentColor\" fill-opacity=\"0.07\""
   "<g data-i=\"" & $k & "\"><rect " & fill & " x=\"" & n(x) & "\" y=\"" & n(y) & "\" width=\"" & n(tile) & "\" height=\"" & n(h) & "\"/>" &
@@ -70,9 +70,9 @@ proc drawWeek*(lost: seq[bool]; q = quMean): string =
     for k in 0 ..< week.len: parts.add box(k, y, h, lost[k], words(k), size)
     y += h
   proc answer(value, note: string; fine: bool) =
-    let colour = if fine: "var(--success-text)" else: "var(--primary-text)"
+    let color = if fine: "var(--success-text)" else: "var(--primary-text)"
     parts.add text(0, y + 18, $q & ": <tspan font-weight=\"700\">" & value & "</tspan>", size = 13.5, fill = "currentColor")
-    parts.add text(332, y + 18, note, anchor = "end", size = 12, fill = colour, weight = 600)
+    parts.add text(332, y + 18, note, anchor = "end", size = 12, fill = color, weight = 600)
     y += 42
 
   for k in 0 ..< week.len: parts.add text(float(k) * (tile + gap) + tile / 2, 10, days[k], anchor = "middle")

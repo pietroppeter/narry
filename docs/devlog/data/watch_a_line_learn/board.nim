@@ -57,11 +57,11 @@ proc belief*(w: Array; shape: Shape): string {.raises: ArrayError.} =
   result.add "<path d=\"" & level(v, 0.0) & "\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"3\" stroke-linecap=\"round\"/>"
 
 proc line*(w: Array; shape: Shape; token = "--success"): string {.raises: ArrayError.} =
-  ## Only the line where the weights cannot say, in the colour of a token of the page.
+  ## Only the line where the weights cannot say, in the color of a token of the page.
   "<path d=\"" & level(toFloats(corners(shape) ∙ w), 0.0) & "\" fill=\"none\" stroke=\"var(" & token & ")\" stroke-width=\"6\"/>"
 
 func dots*(xy, kind: seq[float]): string =
-  ## The points: a purple square is a 0, a blue disc a 1.
+  ## The points: a purple square is a 0, a blue disk a 1.
   for i in 0 ..< kind.len:
     let (x, y) = ((xy[2 * i] + 1.0) / 2.0 * size, (1.0 - xy[2 * i + 1]) / 2.0 * size)
     if kind[i] > 0.5:

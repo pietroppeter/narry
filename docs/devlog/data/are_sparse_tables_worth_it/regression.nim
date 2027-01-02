@@ -2,7 +2,7 @@
 ## two products (table.nim, positions.nim): `X: Table` in place of `X: Array`. What follows is the example's own first comment.
 ##
 ## `sklearn.linear_model.LogisticRegression`, written with narry: learns from rows of numbers and their classes
-## to tell the class of a new row. The same loss, the same penalty and the same optimiser with the same settings, so
+## to tell the class of a new row. The same loss, the same penalty and the same optimizer with the same settings, so
 ## it takes scikit-learn's steps and stops where scikit-learn stops (decisions 0067 and 0069).
 ##
 ## ```nim
@@ -11,7 +11,7 @@
 ## ```
 ##
 ## `fit` gives back the fitted model, and does not change the settings it was called on (decision 0078). Names are
-## scikit-learn's in camelCase, without the underscore at the end of what was learnt: `coef_` is `coef`.
+## scikit-learn's in camelCase, without the underscore at the end of what was learned: `coef_` is `coef`.
 import narry
 import ../../../../examples/scipy/optimize
 import ../../../../examples/scipy/special
@@ -26,7 +26,7 @@ type
     maxIter*: int             ## or after so many steps
 
   FittedLogisticRegression* = object
-    ## What a regression has learnt. Made by `fit`.
+    ## What a regression has learned. Made by `fit`.
     settings*: LogisticRegression
     classes*: Array           ## the different classes, sorted
     coef*: Array              ## a row for each class, a number for each column; for two classes, only the second's row
@@ -35,7 +35,7 @@ type
     why*: Why                 ## why it stopped
 
 proc logisticRegression*(alpha = 1.0; fitIntercept = true; tol = 1e-4; maxIter = 100): LogisticRegression =
-  ## A regression that has not learnt yet, with scikit-learn's options and defaults.
+  ## A regression that has not learned yet, with scikit-learn's options and defaults.
   LogisticRegression(alpha: alpha, fitIntercept: fitIntercept, tol: tol, maxIter: maxIter)
 
 proc converged*(m: FittedLogisticRegression): bool = m.why == slope or m.why == loss
@@ -92,12 +92,12 @@ proc fit*[Table: Products](s: LogisticRegression; X: Table; y: Array): FittedLog
     let (value, slopes) = lossAndSlope(rows, Y, reshape(w.x, [k, p]), s)
     w.tell(value, reshape(slopes, [k * p]))
 
-  let learnt = reshape(w.x, [k, p])
+  let learned = reshape(w.x, [k, p])
   var intercept = zeros(k)
   if s.fitIntercept:
-    intercept = learnt[wholeAxis, d]
+    intercept = learned[wholeAxis, d]
     if k > 1: intercept = intercept - mean(intercept)      # the same number added to every class changes nothing
-  result = FittedLogisticRegression(settings: s, classes: labels.values, coef: learnt[wholeAxis, 0 ..< d], intercept: intercept,
+  result = FittedLogisticRegression(settings: s, classes: labels.values, coef: learned[wholeAxis, 0 ..< d], intercept: intercept,
                                     nIter: w.nit, why: w.why)
 
 # ---- answering
@@ -107,7 +107,7 @@ proc scores[Table: Products](m: FittedLogisticRegression; X: Table): Array {.rai
   mixin checkRows, shape, astype, `∙`
   checkRows(X)
   if shape(X)[1] != shape(m.coef)[1]:
-    fail("X has " & $shape(X)[1] & " columns, and the regression learnt from " & $shape(m.coef)[1])
+    fail("X has " & $shape(X)[1] & " columns, and the regression learned from " & $shape(m.coef)[1])
   result = X ∙ m.coef.T + m.intercept
 
 proc isTwo(m: FittedLogisticRegression): bool {.raises: ArrayError.} = shape(m.classes)[0] == 2

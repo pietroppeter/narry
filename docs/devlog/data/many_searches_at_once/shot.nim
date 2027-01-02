@@ -1,5 +1,5 @@
 ## How far a ball flies, as a function that narry applies item by item: the example of the post.
-## Without air. `g` is 9.81 metres per second squared.
+## Without air. `g` is 9.81 meters per second squared.
 import std/math
 import narry
 
@@ -8,8 +8,8 @@ include narry/compat/canfail
 const g* = 9.81
 
 proc reach*(angle, speed, height: Array): Array {.canFail.} =
-  ## Metres along the ground, for a ball that leaves a hand `height` metres up, at `speed`
-  ## metres a second and `angle` degrees above the horizon.
+  ## Meters along the ground, for a ball that leaves a hand `height` meters up, at `speed`
+  ## meters a second and `angle` degrees above the horizon.
   let a = angle * (PI / 180)
   let forward = speed * cos(a)
   let up = speed * sin(a)

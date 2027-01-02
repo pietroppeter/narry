@@ -23,7 +23,7 @@ let shown = text.find("\nSystems of equations whose table")
 doAssert shown > cut, "python/README.md has no paragraph on systems of equations: the picture goes before it"
 nbText "## Start\n" & text[cut ..< shown]
 let x = reshape(arange(6), [2, 3])
-nbSvg(draw(x, siteDrawing(drawOptions(memory = true, mark = itemsReadBy(x, slice(x, 1, 1, 2))))), "The picture of `x.svg`, in the colours of this site: the marked column is every third number in memory.")
+nbSvg(draw(x, siteDrawing(drawOptions(memory = true, mark = itemsReadBy(x, slice(x, 1, 1, 2))))), "The picture of `x.svg`, in the colors of this site: the marked column is every third number in memory.")
 nbText text[shown .. ^1]
 nbSave
 writeFile(docsDir / "in-python" / "index.md",

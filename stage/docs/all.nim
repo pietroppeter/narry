@@ -1,6 +1,6 @@
 ## Builds every page in one program: `nim r docs/all.nim`.
 ## A page is a nimib notebook in docs/ or docs/devlog/; each renders when its module is
-## initialised, in import order. A new page adds its name to the first import. A post adds
+## initialized, in import order. A new page adds its name to the first import. A post adds
 ## nothing: every notebook in docs/devlog/ is found and imported, so two branches that each add
 ## a post do not meet in this file.
 import std/[macros, os, algorithm, strutils]

@@ -1,5 +1,5 @@
 ## What the tests of the examples share: the arrays of a case of scikit-learn's or SciPy's
-## (reference/scikit_learn/, reference/scipy/), the functions the optimiser
+## (reference/scikit_learn/, reference/scipy/), the functions the optimizer
 ## walks down, and a logistic regression with its fit. Not a test.
 import std/assertions
 import narry
@@ -43,7 +43,7 @@ proc columnsOfOnes*(y, classes: Array): Array {.raises: ArrayError.} =
   result = if shape(classes)[0] == 2: all[_, 1 .. 1] else: all
 
 proc lossAndSlope*(X, Y, w: Array; alpha: float; intercept: bool): (Array, Array) {.raises: ArrayError.} =
-  ## The loss scikit-learn minimises and its slope, at `w`: a row for each column of `Y`, the intercept last.
+  ## The loss scikit-learn minimizes and its slope, at `w`: a row for each column of `Y`, the intercept last.
   let n = float(shape(X)[0])
   let d = shape(X)[1]
   let two = shape(Y)[1] == 1
@@ -87,7 +87,7 @@ proc functionAt*(name: string; x: Array): (float, Array) {.raises: ArrayError.} 
               concat(@[-400.0 * a * off - 2.0 * (1.0 - a), end1(x)]) + concat(@[end1(x), 200.0 * off]))
 
 proc fitOf*(c: RefCase; tol: float; maxiter: int; backend: Backend): (Descent, Array) {.raises: ArrayError.} =
-  ## The regression of a case fitted with the optimiser of examples/scipy/, at scikit-learn's own settings: the descent, and
+  ## The regression of a case fitted with the optimizer of examples/scipy/, at scikit-learn's own settings: the descent, and
   ## the coefficients as `lossAndSlope` has them.
   let X = given(c, "X", backend)
   let Y = columnsOfOnes(given(c, "y", backend), wanted(c, "classes", backend))

@@ -39,13 +39,13 @@ proc planets(start, speed: Tensor[T]): float =
 
 proc bell(x: Tensor[T]): float = mean(exp(-0.5 * square((x -. 0.1) / 0.7)) / 1.7546)
 
-proc standardise(t: Tensor[T]): float =
+proc standardize(t: Tensor[T]): float =
   let n = float(t.shape[0])
   # Arraymancer divides by n - 1, and NumPy by n
   sum(abs((t -. mean(t, axis = 0)) /. (std(t, axis = 0) * sqrt((n - 1) / n))))
 
-proc clusters(points, centres: Tensor[T]): float =
-  let far = sum(points *. points, axis = 1) -. 2.0 * (points * centres.transpose) +. sum(centres *. centres, axis = 1).transpose
+proc clusters(points, centers: Tensor[T]): float =
+  let far = sum(points *. points, axis = 1) -. 2.0 * (points * centers.transpose) +. sum(centers *. centers, axis = 1).transpose
   float(sum(argmin(far, axis = 1)))
 
 proc life(board: Tensor[int32]): float =
@@ -102,16 +102,16 @@ proc planetsFused(start, speed: Tensor[T]): float =
 proc bellFused(t: Tensor[T]): float =
   mean(t.map_inline(exp(-0.5 * square((x - 0.1) / 0.7)) / 1.7546))
 
-proc standardiseFused(t: Tensor[T]): float =
+proc standardizeFused(t: Tensor[T]): float =
   let n = float(t.shape[0])
   let m = mean(t, axis = 0).broadcast(t.shape)
   let s = (std(t, axis = 0) * sqrt((n - 1) / n)).broadcast(t.shape)
   sum(map3_inline(t, m, s, abs((x - y) / z)))
 
-proc clustersFused(points, centres: Tensor[T]): float =
-  let across = points * centres.transpose
+proc clustersFused(points, centers: Tensor[T]): float =
+  let across = points * centers.transpose
   let p = sum(points.map_inline(x * x), axis = 1).broadcast(across.shape)
-  let c = sum(centres.map_inline(x * x), axis = 1).transpose.broadcast(across.shape)
+  let c = sum(centers.map_inline(x * x), axis = 1).transpose.broadcast(across.shape)
   float(sum(argmin(map3_inline(across, p, c, y - 2.0 * x + z), axis = 1)))
 
 proc lifeFused(board: Tensor[int32]): float =
@@ -169,13 +169,13 @@ proc main() =
   of "bell":
     let x = table(1_000_000, 1, 3).toTensor
     both(bell(x), bellFused(x))
-  of "standardise":
+  of "standardize":
     let t = tensor(100_000, 20, 4)
-    both(standardise(t), standardiseFused(t))
+    both(standardize(t), standardizeFused(t))
   of "clusters":
     let points = tensor(100_000, 10, 5)
-    let centres = tensor(16, 10, 6)
-    both(clusters(points, centres), clustersFused(points, centres))
+    let centers = tensor(16, 10, 6)
+    both(clusters(points, centers), clustersFused(points, centers))
   of "life":
     let a = whole(2, 512 * 512, 7).toTensor.map_inline(int32(x)).reshape(512, 512)
     both(life(a), lifeFused(a))

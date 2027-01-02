@@ -45,7 +45,7 @@ each with its link; the times in *The same machine, another array* and *Why narr
 
 - **A GPU is what makes the swap pay.** Published gains for scikit-learn's own code on another library's arrays go from about 10 to about 45 times, for work on large tables made of linear algebra.
 - **On the same processor a swap brings little, and can cost.** We gave the same six functions PyTorch's arrays in place of NumPy's: on one thread, two were about twice as fast, and the others even or slower.
-- **We found no organisation that says in public that it runs scikit-learn or SciPy on another array.** In March 2026 scikit-learn still listed "get real world user feedback" among what it wants before the support stops being experimental.
+- **We found no organization that says in public that it runs scikit-learn or SciPy on another array.** In March 2026 scikit-learn still listed "get real world user feedback" among what it wants before the support stops being experimental.
 - **Those who did switch replaced the library**, with one built on a GPU array: biologists, a synchrotron, two banks.
 - **narry's fit is slow mostly because of one product**, a tall table turned on its side (transposed) times a vector, {ratio(thin[1].f("narry_ms") / thin[1].f("numpy_ms"))} NumPy's time. The fit is the training of a logistic regression. narry can also hand its work to Arraymancer, another array library for Nim, but that does not help here: narry keeps this product for its own loop.
 
@@ -64,7 +64,7 @@ flowchart TD
 nbText: &"""
 **1. Under the array.** NumPy hands its matrix products to a library called a BLAS, and there are several. It is the oldest backend swap, and most people make it without knowing. A group of biologists and statisticians
 [measured it](https://pmc.ncbi.nlm.nih.gov/articles/PMC12636554/) in 2025: an exact singular value decomposition was 20 times faster in scikit-learn than in R as installed, though both call the same routine. R came with the plain
-BLAS. With an optimised one, the same R code became 15 times faster.
+BLAS. With an optimized one, the same R code became 15 times faster.
 
 **2. Another array.** The program hands scikit-learn a PyTorch tensor, and scikit-learn asks that array for its own functions, by the names of the [Array API standard](../the-array-api-standard/). It is
 experimental and off until one asks.
@@ -138,7 +138,7 @@ NumPy's arrays down the second path too, and they took {ms(path.f("numpy_same_pa
 | `X.T @ g` | {ms(thin[1].f("numpy_ms"))} ms | {ms(thin[1].f("narry_ms"))} ms | {ms(thinMancer[1].f("narry_ms"))} ms |
 | The whole fit | {ms(path.f("numpy_compiled_ms"))} ms | {ms(path.f("narry_ms"))} ms | {ms(pathMancer.f("narry_ms"))} ms |
 
-The numbers of `X.T` lie in memory in the order of `X`, so our loop, which goes along a row of `X.T`, jumps twenty numbers at each step (`rowsMultiplied` in `kernels.nim`). A processor fetches neighbouring numbers from memory together, so a loop that jumps wastes most of what is fetched. NumPy hands the product to its BLAS, which most likely goes through
+The numbers of `X.T` lie in memory in the order of `X`, so our loop, which goes along a row of `X.T`, jumps twenty numbers at each step (`rowsMultiplied` in `kernels.nim`). A processor fetches neighboring numbers from memory together, so a loop that jumps wastes most of what is fetched. NumPy hands the product to its BLAS, which most likely goes through
 them in the order they lie. Rewriting our loop, the step named below, will tell how much of the difference that is.
 
 Arraymancer is fast at multiplying two large tables. It first copies both, a piece at a time, into the order in which its loop reads them. That pays when each copied number is then used for many columns. A vector is a single column, so the copy costs more than it saves, and the backend that connects narry to Arraymancer gives such a product to narry's own loop. That is why it does not speed up the fit.

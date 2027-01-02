@@ -4,7 +4,7 @@ import std/[strutils, strformat, json, os, tables, sequtils, algorithm]
 import nimib
 import ../blocks
 import narry/dtypes
-import data/labels_and_chunks/[named, labelled, zarrtoy]
+import data/labels_and_chunks/[named, labeled, zarrtoy]
 
 nbInit
 nb.usePost()
@@ -204,9 +204,9 @@ another order, lacks Trento and has Milano:
 """
 
 nbCode:
-  let week = Labelled(values: named(["city"], [3], [3.0, 9, 15]),
+  let week = Labeled(values: named(["city"], [3], [3.0, 9, 15]),
                       labels: {"city": @["Trento", "Roma", "Palermo"]}.toTable)
-  let usual = Labelled(values: named(["city"], [3], [13.0, 8, 5]),
+  let usual = Labeled(values: named(["city"], [3], [13.0, 8, 5]),
                        labels: {"city": @["Palermo", "Roma", "Milano"]}.toTable)
   let difference = week - usual
   echo difference.labels["city"], " ", difference.values.data
@@ -214,7 +214,7 @@ nbCode:
 
 nbText: &"""
 Roma is compared with Roma and Palermo with Palermo, and the two cities that only one side
-has are dropped. The toy does it in {codeLines("labelled.nim")} lines, because its labels are
+has are dropped. The toy does it in {codeLines("labeled.nim")} lines, because its labels are
 strings and it looks each one up by walking the list. This is where the real thing grows:
 
 - **Labels that are numbers and dates.** `sel(time="2026-12")` takes a month, and a
@@ -389,7 +389,7 @@ find where PyTorch says why.
 
 **Julia has a package for names alone, and one for names with labels.** NamedDims.jl is the names and nothing else: "a
 zero-cost abstraction to add names to the dimensions of an array". DimensionalData.jl is
-names and labels: it describes itself as "a pluggable, generalised version of AxisArrays.jl
+names and labels: it describes itself as "a pluggable, generalized version of AxisArrays.jl
 with a cleaner syntax, and additional functionality found in NamedDims.jl", with "similar
 goals to pythons xarray". Its `DimStack` is its answer to xarray's `Dataset`. Both wrap any Julia array, as
 Julia's arrays share one interface
@@ -475,7 +475,7 @@ flowchart TD
 nbText: &"""
 ## The pieces, one by one
 
-The sizes are measured, in other people's code. The last two columns are my judgement. A
+The sizes are measured, in other people's code. The last two columns are my judgment. A
 codec is a dependency, and `src/` has none today (decision 0006): one more reason for Zarr
 to be a package of its own.
 

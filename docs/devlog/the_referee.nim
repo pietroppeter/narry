@@ -212,8 +212,8 @@ nbCode:
   echo ulpDistance(0.1 + 0.2, 0.3, single = false)
 
 nbText: """
-The two differ in the last digit: they are neighbours. The distance between two floats,
-counted in floats, is measured in *ulp*, units in the last place. Neighbours are 1 ulp apart.
+The two differ in the last digit: they are neighbors. The distance between two floats,
+counted in floats, is measured in *ulp*, units in the last place. Neighbors are 1 ulp apart.
 
 A referee that compared with a small tolerance, as tests of numeric code often do, would call
 these two equal. Ours does not: unless a case says otherwise, the answer must be the very
@@ -379,11 +379,11 @@ the agent that is writing narry's article about the standard, which will say mor
 """, nkReference, "What the standard asks")
 
 nbText: """
-## Three targets, three maths libraries
+## Three targets, three math libraries
 
 The other side has the same problem. Where does `exp` come from in narry?
 
-- On **Nim**, from the maths library of C.
+- On **Nim**, from the math library of C.
 - On **Nimony**, from its own standard library, where these functions are written in Nim.
 - On **JavaScript**, from the engine's `Math`.
 
@@ -474,7 +474,7 @@ Everything is `planned` today. The steps that build functions change that, one r
 - **Integer kernels wrap around and divide as NumPy does.** The ones in
   `tools/candidates.nim` pass every case and can move into the backend as they are.
 - **`sum` must add in pairs**, as NumPy does. That is a port of a piece of NumPy, with its
-  licence notice, when the step comes.
+  license notice, when the step comes.
 - **Five new rows** on [Nim 2 and Nimony](../../two-compilers/), the page of the differences between the two compilers, one of them a bug of Nim's
   JavaScript backend.
 - **Decision 0009**, proposed with this post, is accepted: Pietro answered the question above.

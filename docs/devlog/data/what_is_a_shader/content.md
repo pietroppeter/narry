@@ -8,7 +8,7 @@ did:
 
 ## Point
 
-A shader is a small function that is told where one pixel is and answers its colour. The GPU calls it for many pixels at once. The same formula, `sin(9.0 * x)`, draws the same picture in narry and in a shader. What differs is the order of the work.
+A shader is a small function that is told where one pixel is and answers its color. The GPU calls it for many pixels at once. The same formula, `sin(9.0 * x)`, draws the same picture in narry and in a shader. What differs is the order of the work.
 
 ## Facts
 
@@ -28,7 +28,7 @@ A shader is a small function that is told where one pixel is and answers its col
 
 - WGSL: the language in which a web page talks to a GPU.
 - Vertex shader: called for each corner of a triangle, answers where it is on the screen.
-- Fragment shader: called for each pixel inside the triangle, answers its colour.
+- Fragment shader: called for each pixel inside the triangle, answers its color.
 - Kernel, or compute shader: a program that a GPU runs for arrays.
 
 ## Not known

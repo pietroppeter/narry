@@ -13,7 +13,7 @@ proc main() {.raises: ArrayError.} =
   for side in [100, 1000]:
     let shape = @[side, side]
     let slope = (expandDims(arange(side), 1) + arange(side)) / float(2 * side)
-    let hole = disc(float(side) / 2.0, float(side) / 2.0, float(side) / 10.0, shape)
+    let hole = disk(float(side) / 2.0, float(side) / 2.0, float(side) / 10.0, shape)
     let n = float(toInt(sum(hole)))
     let damaged = lose(slope, hole)
     let at = places(hole)

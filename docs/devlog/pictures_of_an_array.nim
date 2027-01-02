@@ -35,7 +35,7 @@ proc code(file: string, starts: varargs[string]): string =
 
 nbNote(&"""
 - People draw an array in **five ways** that keep coming back: a block of memory with a header,
-  the table beside its row in memory, colour that follows the item, ghost cells for the items that broadcasting only repeats, and the
+  the table beside its row in memory, color that follows the item, ghost cells for the items that broadcasting only repeats, and the
   array shown as a picture. Each is below, with who drew it, and redrawn here by Nim.
 - The picture this post is after is **a stride as a jump** between two tiles of memory. A stride is how far
   one step along an axis goes in memory. The
@@ -107,7 +107,7 @@ The drawing is in the first figure of [Array programming with NumPy](https://www
 (Harris and others, Nature, 2020). Its panel a puts an array of shape (4, 3) beside a small
 table (data, data type, shape, strides) and a row of twelve cells. A bracket under one cell
 says how many bytes an element takes, and an arrow that leaps three cells says how many bytes
-it is to the next row: a stride, drawn as a jump. The same figure greys the cells that a slice
+it is to the next row: a stride, drawn as a jump. The same figure grays the cells that a slice
 skips and draws the stretched cells of a broadcast in dashes, the two ideas that come next.
 
 The array of that figure, drawn by the toy array of this post. The paper's strides are
@@ -147,10 +147,10 @@ nbSvg drawArray(z), "`Z = np.arange(9).reshape(3, 3)`: every tile of memory is r
 nbSvg drawArray(v), "`V = Z[::2, ::2]`, after Rougier: the tiles in dashes are still in memory, and `V` steps over them."
 
 nbText: """
-### Colour that follows the item
+### Color that follows the item
 
 Jay Alammar's [A Visual Intro to NumPy and Data Representation](https://jalammar.github.io/visual-numpy/)
-(June 2019) draws arrays as coloured cells, and NumPy took his drawings into its own
+(June 2019) draws arrays as colored cells, and NumPy took his drawings into its own
 [guide for absolute beginners](https://numpy.org/doc/stable/user/absolute_beginners.html), with
 credit. In his picture of `reshape`, six cells go from light to dark blue, and the two reshaped
 tables keep each cell's shade. You can follow an item with your eye, and see that reading order
@@ -170,7 +170,7 @@ shapes match. NumPy's guide on
 [broadcasting](https://numpy.org/doc/stable/user/basics.broadcasting.html) draws it as blocks
 with the word *stretch* on an arrow. Jake VanderPlas's
 [Python Data Science Handbook](https://github.com/jakevdp/PythonDataScienceHandbook/blob/master/notebooks/02.05-Computation-on-arrays-broadcasting.ipynb)
-(2016) draws three cases as cubes, the repeated ones in grey, with code he says is adapted from
+(2016) draws three cases as cubes, the repeated ones in gray, with code he says is adapted from
 astroML's documentation. NumPy's text is careful to add that "the stretching analogy is only
 conceptual": nothing is copied.
 
@@ -207,7 +207,7 @@ Alex Rogozhnikov's [einops tutorial](https://github.com/arogozhnikov/einops/blob
 (2018) does not draw arrays at all. It loads six small photographs as one array and shows every
 result as an image, so that swapping two axes, or merging two of them, is something you see.
 Sasha Rush's [Tensor Puzzles](https://github.com/srush/Tensor-Puzzles) (2022) draws every
-example as a grid of coloured squares, more opaque where the value is larger.
+example as a grid of colored squares, more opaque where the value is larger.
 
 A photograph is a lot for a toy. A mosaic is not, and this site is made of tiles already.
 [Further down](#a-mosaic-reshaped) a fish of 192 tiles is reshaped.
@@ -291,7 +291,7 @@ nbSvg drawArray(flat), "`m.T.reshape(12)`: new memory. The shades are shuffled b
 nbText: """
 The rule that decides is NumPy's, and it is not the simple one (a view only when the array is
 contiguous, that is, when its items lie one after the other in memory, in reading order). NumPy pairs runs of old axes with runs of new axes that hold the same number of
-items (neighbouring axes are taken together until the two numbers agree), and asks only that each run of old axes be one even walk: the same jump in memory from each item to the next. In `m.T.reshape(12)` the two
+items (neighboring axes are taken together until the two numbers agree), and asks only that each run of old axes be one even walk: the same jump in memory from each item to the next. In `m.T.reshape(12)` the two
 old axes, of 4 and 3 items, form one run, because the only new axis holds all twelve. A step along the last axis jumps four tiles, and the step to
 the next row goes elsewhere: not an even walk, so NumPy copies. In the slice below, the only old axis holds six items, two tiles apart. That is an
 even walk, so this slice with a step can still be reshaped without a copy:
@@ -314,7 +314,7 @@ nbText: """
 
 Broadcasting is the stride of 0 seen above. The second reads a one-dimensional array as a table, in which both axes have the
 stride of that array. Then each row of the table starts one item after the row before. With three columns, the rows are all the windows of three
-neighbours, and no item is copied.
+neighbors, and no item is copied.
 NumPy calls it `sliding_window_view`.
 """
 
@@ -342,7 +342,7 @@ nbText: """
 ## A mosaic, reshaped
 
 The einops idea, with tiles. The fish is an array of shape (12, 16): each item is the number
-of a colour. The buttons change how the same 192 items are read. A reshape to rows of another
+of a color. The buttons change how the same 192 items are read. A reshape to rows of another
 length tears the picture, because the rows no longer end where the fish's rows end. A
 transpose or a reversed axis moves nothing in memory and still turns the fish around.
 """
@@ -356,10 +356,10 @@ nbSvg drawMosaic(fish().transpose), "`fish.T`"
 nbSvg drawMosaic(fish().slice(1, step = -1).slice(0, step = 2)), "`fish[::2, ::-1]`: every other row, read from the right."
 
 nbHowMade """
-The fish is twelve lines of text. Each letter is a colour, and `fish` turns the letters into 192 numbers in a row, read as 12 rows of 16:
+The fish is twelve lines of text. Each letter is a color, and `fish` turns the letters into 192 numbers in a row, read as 12 rows of 16:
 """ & codeOf("mosaic.nim", "rows", "fish") & """
 
-`drawMosaic` walks through the array in its own reading order and gives each item a tile, coloured by its number. It knows nothing about fish, which is why a reshape tears it:
+`drawMosaic` walks through the array in its own reading order and gives each item a tile, colored by its number. It knows nothing about fish, which is why a reshape tears it:
 """ & codeOf("draw.nim", "drawMosaic") & """
 
 **References**
@@ -425,7 +425,7 @@ block:
   nbSvg drawCut(dog(), quarters, 2), "`dog[1::2, 0::2]`: every other column of every other row, from the second row."
 
   nbHowMade """
-The dog is drawn coarse, 16 by 16, and every tile is doubled both ways. Then eleven single tiles are changed, so that neighbours are alike and not always equal:
+The dog is drawn coarse, 16 by 16, and every tile is doubled both ways. Then eleven single tiles are changed, so that neighbors are alike and not always equal:
 """ & codeOf("dog.nim", "coarse", "details", "dog") & """
 
 `cut` is above. The drawing puts the whole dog on top and the piles under it. When a pile is chosen, `positions` says which places in memory it reads, and the other tiles of the dog are dimmed:
@@ -437,7 +437,7 @@ The dog is drawn coarse, 16 by 16, and every tile is doubled both ways. Then ele
 """
 
 nbText: """
-Why are the four still dogs? Because in a picture a tile mostly looks like its neighbour, so
+Why are the four still dogs? Because in a picture a tile mostly looks like its neighbor, so
 taking every other one loses detail and keeps the dog. Our dog was drawn that way: coarse, 16 by 16,
 each tile then doubled in both directions, and then a few single tiles changed, such as the light in each eye. Those
 single tiles are where the four differ, since each of them lands in one pile only:
@@ -499,7 +499,7 @@ nbText: &"""
    one meaning.
 2. **When a reshape copies is NumPy's rule, not the standard's.** The Array API standard, which says what narry's functions are, only says that
    `reshape` may reuse memory. Following NumPy here (decision 0004) means porting the rule.
-   The port exists now: {lineCount("reshape_rule.nim")} lines with a header that names NumPy's file, a `NOTICE` for NumPy's licence, and
+   The port exists now: {lineCount("reshape_rule.nim")} lines with a header that names NumPy's file, a `NOTICE` for NumPy's license, and
    {numpy.chains} cases to check it. The roadmap step `cpu-backend` points at them.
 3. **Nimony wants proof that a variable was given a value.** `var xs: seq[int]` followed by
    `xs.add` compiles on Nim 2 and is an error on Nimony ("cannot prove that xs has been

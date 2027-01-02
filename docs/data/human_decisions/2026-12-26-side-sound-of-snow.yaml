@@ -12,7 +12,7 @@
   phase: 5
   about: side quests
   context: "The quest had found studies of the squeak, of flakes on water and of the hush."
-  decision: "Analyse recordings, and best of all reproduce studies that exist."
+  decision: "Analyze recordings, and best of all reproduce studies that exist."
   kind: steer
   weight: own
   toward: play

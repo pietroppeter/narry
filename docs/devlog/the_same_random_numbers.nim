@@ -96,7 +96,7 @@ nbNote(&"""
   floats of `rand` and `uniform` are made with arithmetic that every machine does the same
   way: they are NumPy's bits everywhere.
 - **Within a few last bits for the bell curve.** `randn` and `normal` go through a
-  logarithm, and two maths libraries may differ in a logarithm's last bit. Compiled to C with Nim 2 on
+  logarithm, and two math libraries may differ in a logarithm's last bit. Compiled to C with Nim 2 on
   Linux, {thousands(perDraw)} normal draws out of {thousands(perDraw)} are NumPy's bits. In
   JavaScript {thousands(jsOff)} of them are not, the farthest {farthest} units in the last
   place away (a unit is the step from a float to the next). The roadmap promised "bit for bit": that is true of the random 32-bit numbers that
@@ -269,7 +269,7 @@ an addition, each rounded the way every machine rounds: the same bits again.
 ## Whole numbers: a mask, and throwing away
 
 How do you get a number from 0 to 9 out of 32 random bits? Dividing and keeping the rest
-would favour the small numbers a little, because 2 to the 32 is not a multiple of 10. NumPy's old way is slower and fair: keep only as
+would favor the small numbers a little, because 2 to the 32 is not a multiple of 10. NumPy's old way is slower and fair: keep only as
 many bits as the range needs (0 to 9 needs four bits, which can say 0 to 15), and if the
 number is above 9, throw it away and take the next word.
 
@@ -323,7 +323,7 @@ cases for every one of these paths, for every integer dtype and bool.
 A normal number (a point on the bell curve) is made from two floats. NumPy's old way is
 the polar method: draw a point in a square; if it falls outside the circle inside the
 square, draw another; from a point inside the circle, a formula gives **two** normal
-numbers at once. The direction of the point stays as it was drawn. The formula changes only its distance from the centre, with a logarithm, so that
+numbers at once. The direction of the point stays as it was drawn. The formula changes only its distance from the center, with a logarithm, so that
 the distances are spread as those of points whose two coordinates are both normal.
 
 {piece("nextGauss")}
@@ -348,12 +348,12 @@ again.
 
 The formula has a logarithm in it, `ln(r2)`. Addition, multiplication, division and the
 square root have one right answer in a float64, and every machine gives it. The logarithm
-does not: its true value has endless digits, and a maths library returns a float close to
+does not: its true value has endless digits, and a math library returns a float close to
 it, not always the closest. Two libraries can differ in the last bit. A difference of one
-step between neighbouring floats is called one **unit in the last place**: for a number
+step between neighboring floats is called one **unit in the last place**: for a number
 near 1, about 0.0000000000000002.
 
-narry uses the maths library of each target: C's on Nim, Nimony's own on Nimony, the engine's (a browser, or Node, which ran the test here) in
+narry uses the math library of each target: C's on Nim, Nimony's own on Nimony, the engine's (a browser, or Node, which ran the test here) in
 JavaScript. NumPy uses C's. So what happens to the bell curve? The program `bits.nim` draws
 {thousands(perDraw)} numbers of each kind from seed 0 on each target, and `measure.py`
 compares them with NumPy's.

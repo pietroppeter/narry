@@ -549,7 +549,7 @@ example "functions/sets"
 say """
 `roll` moves the items round, to the right when the number is positive (Fortran's `CSHIFT` goes to
 the left), and those that fall off one end come back at the other. `tile`
-repeats the whole array. `diff` takes the steps between neighbours, and with a number put in
+repeats the whole array. `diff` takes the steps between neighbors, and with a number put in
 front there are as many steps as items.
 """
 
@@ -990,7 +990,7 @@ the options.
 
 `draw` is for reading an array number by number. To see many numbers at once, the module `narry/picture` saves an array as a PNG, a pixel for
 each number: `savePicture("waves.png", a)`. `picture(a)` gives the same bytes without a file, for a web page. A table takes a list of
-colours, `savePicture("waves.png", a, ["#101030", "#ff8800"])`, and an array with a third axis of length 3 is red, green and blue. The
+colors, `savePicture("waves.png", a, ["#101030", "#ff8800"])`, and an array with a third axis of length 3 is red, green and blue. The
 post [Four agents who had never seen narry](../devlog/four-agents-who-had-never-seen-narry/) shows each.
 
 ## The syntax, and why

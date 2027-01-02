@@ -1,4 +1,4 @@
-## devlog: 24 Dec 2026 G side.3 | Why so many dimensions? | A grey picture has two axes. Colour adds a third, a clip a fourth, a batch of clips a fifth. Each axis arrives because a real thing needs it, and figures with buttons let you step along most of them.
+## devlog: 24 Dec 2026 G side.3 | Why so many dimensions? | A gray picture has two axes. Color adds a third, a clip a fourth, a batch of clips a fifth. Each axis arrives because a real thing needs it, and figures with buttons let you step along most of them.
 ## kind: side
 import std/[strutils, strformat, os]
 import nimib
@@ -40,7 +40,7 @@ proc answer(file, question: string): string =
     if parts.len == 2 and parts[0] == question: return parts[1]
   doAssert false, file & " has no line for " & question
 
-let colour = picture()
+let color = picture()
 let film = clipScene()
 let air = roomScene()
 let sound = tune()
@@ -53,32 +53,32 @@ for line in readFile(here / "targets.txt").strip.splitLines:
   targetRows.add "| " & line & " |\n"
 targetRows = targetRows.strip
 let clipsAxis = Axis(name: "clips", one: "clip", labels: @[])
-let withAlpha = Axis(name: "colours", one: "colour", labels: @["red", "green", "blue", "alpha"])
+let withAlpha = Axis(name: "colors", one: "color", labels: @["red", "green", "blue", "alpha"])
 
 nbText: """
-A grey picture is a table of numbers. Give it colour, and each point needs three numbers. Let it move, and there is a picture for each moment. Each time the array gets one more axis, because the thing can vary in one more way. This post follows a ladybird from two axes to five,
+A gray picture is a table of numbers. Give it color, and each point needs three numbers. Let it move, and there is a picture for each moment. Each time the array gets one more axis, because the thing can vary in one more way. This post follows a ladybird from two axes to five,
 and then a sound and the air of a room. narry, the array library for Nim that this site is about, could not hold such arrays yet on the day of this post, so they are made with a small toy, and what it needed is a list of what narry had to learn.
 """
 
 nbNote(&"""
-- **An axis is a way in which the thing can vary.** A grey picture varies down and across:
-  two axes. A colour picture also varies in which colour is measured: three. A clip also
+- **An axis is a way in which the thing can vary.** A gray picture varies down and across:
+  two axes. A color picture also varies in which color is measured: three. A clip also
   varies in time: four. A batch of clips also varies in which clip: five. Nobody chose five
   to be clever. The ladybird below needed them.
 - **More of the same kind makes an axis longer, a new kind of step makes a new axis.**
-  Transparency is a fourth number beside red, green and blue: the axis of the colours goes
+  Transparency is a fourth number beside red, green and blue: the axis of the colors goes
   from 3 to 4, and the picture still has three axes.
 - **Sound is two axes**, samples by channels, and **the air of a room is four here**:
   moments by slices by heights by places. The weather of the Earth is the same array, larger.
 - **A page has two directions, so a drawing has to spend the other axes on something else**:
-  grids side by side, lines of grids, colour, time, a loudspeaker. One rule of
+  grids side by side, lines of grids, color, time, a loudspeaker. One rule of
   {part("draw_grid_that_day.nim", "proc drawGrid").splitLines.len} lines draws every array of this post except the sound and a single pixel.
   It was written for this post, and is now part of narry
   ([A standard way to draw an array](../a-standard-way-to-draw-an-array/)).
 - **Choosing one step along an axis removes that axis**, and copies nothing. One frame of
   the clip is a picture. One row of the clip, kept through time, is a picture too, and a
   surprising one.
-- The numbers grow fast: the picture here is {thousands(colour.size)} numbers, the clip
+- The numbers grow fast: the picture here is {thousands(color.size)} numbers, the clip
   {thousands(film.a.size)}, the batch {thousands(batch().size)}. A photograph from a phone
   is about {thousands(photo)}, and one second of film on a television {thousands(second)}.
 """, nkDone, "What was found")
@@ -104,45 +104,45 @@ One word first. The same guide warns that *dimension* is used for two things: an
 that holds three points of a four-dimensional space "has only two axes". So this post says
 **axis** for a direction in which an array can be stepped through, and counts axes.
 
-## A grey picture: two axes
+## A gray picture: two axes
 
-A camera that sees no colour measures one thing at each point: how much light arrived. It
+A camera that sees no color measures one thing at each point: how much light arrived. It
 writes a number from 0, black, to 255, white. The points are in rows and columns, so the
 picture is a table: ten rows of twelve numbers here. Each tile below is one number, and it
 is painted as bright as the number says.
 """
 
-nbSvg drawNd(sheetPicture(shGrey, tap = false)), "A grey picture, shape (10, 12): 120 numbers, each the brightness of one point. Something sits in the middle. What is it? It is hard to tell, on purpose: the next section answers."
+nbSvg drawNd(sheetPicture(shGray, tap = false)), "A gray picture, shape (10, 12): 120 numbers, each the brightness of one point. Something sits in the middle. What is it? It is hard to tell, on purpose: the next section answers."
 
 nbText: """
 There is a bright dot near the top, a dark line near the bottom, and in the middle a patch
 with a few dark dots. The patch is hard to make out: its numbers, 96, are close to the 80 to
-86 around it. Two axes are all a grey picture needs, and they are not enough to see what
+86 around it. Two axes are all a gray picture needs, and they are not enough to see what
 this is.
 
-## Colour: the third axis
+## Color: the third axis
 
-A colour camera measures three things at each point: how much red light arrived, how much
+A color camera measures three things at each point: how much red light arrived, how much
 green, how much blue. A screen does the opposite: each of its points has three small lamps,
 and the three numbers say how bright each lamp is. So every pixel is three numbers, and the
 picture has a third axis, three steps long.
 """
 
-nbSvg drawShape(colour.shape, pictureAxes()), "The shape of the colour picture, read aloud."
+nbSvg drawShape(color.shape, pictureAxes()), "The shape of the color picture, read aloud."
 
-nbInteractive("picture", picturePanel(shColour, -1), """
-The same leaf, in colour: a ladybird. Press **red**, **green** and **blue** to see each of
-the three numbers alone, and **grey** to go back to the picture above. Tap a tile to read
+nbInteractive("picture", picturePanel(shColor, -1), """
+The same leaf, in color: a ladybird. Press **red**, **green** and **blue** to see each of
+the three numbers alone, and **gray** to go back to the picture above. Tap a tile to read
 its numbers.""")
 
 nbHowMade """
 **1. The ladybird** is five lines of text, a letter for each pixel. The leaf is a rule: green, a little uneven, with a darker vein and one drop of dew. `over`, further down, lays one on the other.
 """ & codeOf("scenes.nim", "sprite", "leafAt", "ladybird", "picture") & """
 
-**2. A button** chooses one step along the axis of the colours, or their mean for the grey:
+**2. A button** chooses one step along the axis of the colors, or their mean for the gray:
 """ & codeOf("panels.nim", "sheetPicture") & """
 
-**3. One rule draws every array of this post except the sound and a single pixel.** The last two axes are a grid; an axis before them repeats the grid; one before that repeats the line of grids. When the last axis is the colours, it is not laid out: its three numbers are the colour of the tile. That is `draw` of the library, told the names of the axes:
+**3. One rule draws every array of this post except the sound and a single pixel.** The last two axes are a grid; an axis before them repeats the grid; one before that repeats the line of grids. When the last axis is the colors, it is not laid out: its three numbers are the color of the tile. That is `draw` of the library, told the names of the axes:
 """ & codeOf("draw.nim", "drawNd") & """
 
 **References**
@@ -155,50 +155,50 @@ nbHowMade """
 nbText: &"""
 Three things to see:
 
-1. In **colour** the ladybird is plain. Tap its back: `[215, 40, 35]`, much red, little
+1. In **color** the ladybird is plain. Tap its back: `[215, 40, 35]`, much red, little
    green and blue. Tap the leaf beside it: about `[56, 140, 58]`, mostly green.
 2. In **red** the back is bright and the leaf dark. In **green** it is the other way
-   round. Each of these is a table of 120 numbers, a grey picture of its own.
-3. In **grey** the two nearly meet. The grey of a pixel is the mean of its three colours: the mean of 215, 40 and 35 is {grey(colour).at(@[5, 4])}, the mean of the
+   round. Each of these is a table of 120 numbers, a gray picture of its own.
+3. In **gray** the two nearly meet. The gray of a pixel is the mean of its three colors: the mean of 215, 40 and 35 is {gray(color).at(@[5, 4])}, the mean of the
    leaf's three numbers is about 84. The difference between a ladybird and a leaf was in
    the third axis.
 
-Seeing one colour alone is the first operation here that gives a whole table out of a larger array: one
+Seeing one color alone is the first operation here that gives a whole table out of a larger array: one
 step along the last axis, all of the other two. In Python it is `picture[:, :, 0]`. In
 the toy it is `pick`:
 
 {code("nd.nim", "proc pick")}
 
-Nothing is copied: the answer is a *view*, an array that reads the numbers of another one where they are. The picture is {colour.size} numbers in memory, one row of them:
+Nothing is copied: the answer is a *view*, an array that reads the numbers of another one where they are. The picture is {color.size} numbers in memory, one row of them:
 red, green, blue of the first pixel, then of the next. The table of the reds, which we call
 the red sheet, reads every third. For each axis, an array keeps a *stride*: how many numbers further on in
 memory the next step along that axis is.
 """
 
 nbCode:
-  let redSheet = colour.pick(2, 0)        # picture[:, :, 0]
-  echo "picture: shape ", colour.shape, ", strides ", colour.strides
+  let redSheet = color.pick(2, 0)        # picture[:, :, 0]
+  echo "picture: shape ", color.shape, ", strides ", color.strides
   echo "its red: shape ", redSheet.shape, ", strides ", redSheet.strides
-  echo "shares memory: ", redSheet.sharesMemory(colour)
-  echo "picture[5, 4] = ", colour.pick(0, 5).pick(0, 4).values
+  echo "shares memory: ", redSheet.sharesMemory(color)
+  echo "picture[5, 4] = ", color.pick(0, 5).pick(0, 4).values
 
 nbText: """
-Here are the three sheets side by side. To draw them so, the axis of the colours was moved
+Here are the three sheets side by side. To draw them so, the axis of the colors was moved
 to the front: the array is read as 3 sheets of 10 rows of 12, instead of 10 rows of 12
 pixels of 3. Again nothing moves in memory.
 """
 
-nbSvg drawNd(Picture(a: colour.moveAxis(2, 0), axes: @[pictureAxes()[2], pictureAxes()[0], pictureAxes()[1]],
-                     look: lkGrey, tintByGrid: true, sel: -1)),
-  "`np.moveaxis(picture, 2, 0)`, shape (3, 10, 12): each sheet says how much of one colour there is at each point."
+nbSvg drawNd(Picture(a: color.moveAxis(2, 0), axes: @[pictureAxes()[2], pictureAxes()[0], pictureAxes()[1]],
+                     look: lkGray, tintByGrid: true, sel: -1)),
+  "`np.moveaxis(picture, 2, 0)`, shape (3, 10, 12): each sheet says how much of one color there is at each point."
 
 nbText: &"""
 {code("nd.nim", "proc moveAxis")}
 
 Both orders are in use. [scikit-image](https://scikit-image.org/docs/stable/user_guide/numpy_images.html)
-keeps a colour picture as `(row, col, ch)`, with the colours last, and says that "other
+keeps a color picture as `(row, col, ch)`, with the colors last, and says that "other
 software may follow different conventions". [PyTorch](https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html)
-is one: its layers for pictures expect the colours before the rows. A library that can
+is one: its layers for pictures expect the colors before the rows. A library that can
 move an axis without copying lets both live with the same numbers.
 
 ### Transparency: a longer axis, not a new one
@@ -209,23 +209,23 @@ fourth number, called *alpha*: 255 where there is ladybird, 0 where there is non
 """
 
 nbSvg drawNd(Picture(a: ladybird().moveAxis(2, 0), axes: @[withAlpha, pictureAxes()[0], pictureAxes()[1]],
-                     look: lkGrey, tintByGrid: true, sel: -1)),
+                     look: lkGray, tintByGrid: true, sel: -1)),
   "The ladybird alone, shape (5, 5, 4), as four sheets. The last one is alpha: white where the ladybird is, black where the leaf will show."
 
 nbText: &"""
-Laying it over the leaf mixes, for each pixel and each colour, the two pictures in the
+Laying it over the leaf mixes, for each pixel and each color, the two pictures in the
 proportion alpha says:
 
 {code("scenes.nim", "proc over")}
 """
 
-nbSvg drawNd(Picture(a: leaf(), axes: pictureAxes(), look: lkColour, sel: -1)), "`leaf()`, shape (10, 12, 3)."
-nbSvg drawNd(Picture(a: ladybird().over(leaf(), 3, 3), axes: pictureAxes(), look: lkColour, sel: -1)), "`ladybird().over(leaf(), 3, 3)`: the corners of the ladybird's square let the leaf through."
+nbSvg drawNd(Picture(a: leaf(), axes: pictureAxes(), look: lkColor, sel: -1)), "`leaf()`, shape (10, 12, 3)."
+nbSvg drawNd(Picture(a: ladybird().over(leaf(), 3, 3), axes: pictureAxes(), look: lkColor, sel: -1)), "`ladybird().over(leaf(), 3, 3)`: the corners of the ladybird's square let the leaf through."
 
 nbText: """
 Alpha did not add an axis. It is one more number of the same kind as red, green and blue,
-a property of a pixel, so the axis of the colours grew from three steps to four. A new axis
-appears when there is a new way to step: down, across, through the colours. The next one
+a property of a pixel, so the axis of the colors grew from three steps to four. A new axis
+appears when there is a new way to step: down, across, through the colors. The next one
 is time.
 
 ## A clip: the fourth axis
@@ -251,7 +251,7 @@ nbHowMade """
 **1. The clip** is eight pictures stacked, the ladybird one column further in each:
 """ & codeOf("scenes.nim", "clip") & """
 
-**2. A choice** for each axis, all of it or one step. `part`, shown below, takes the steps that were chosen, and `picture` keeps the names of the axes that are left, which the drawing needs. If one colour was chosen, the tiles are shades of it:
+**2. A choice** for each axis, all of it or one step. `part`, shown below, takes the steps that were chosen, and `picture` keeps the names of the axes that are left, which the drawing needs. If one color was chosen, the tiles are shades of it:
 """ & codeOf("slicer.nim", "picture") & """
 
 **3. Playing** is pressing **+** on *frames* with a clock. The figure of the room, further down, is the same program with another array.
@@ -265,13 +265,13 @@ Four things to try, each from *all* on every axis:
 1. **One frame.** Press + on *frames*: `clip[3, :, :, :]` is a picture, three axes. This is
    what a film player does thirty times a second.
 2. **One row, through time.** Put *frames* back to all and press + on *rows* until row 5.
-   What is left has frames, columns and colours: it is a picture again, but its rows are
+   What is left has frames, columns and colors: it is a picture again, but its rows are
    moments. The ladybird's walk is a slanted band: one photograph of a whole movement.
-3. **One pixel, through time.** Choose also column 6: eight pixels, the colour of one point
+3. **One pixel, through time.** Choose also column 6: eight pixels, the color of one point
    of the leaf as the ladybird passes over it. Green twice, then its head and a spot, black,
    then its back, red, and green again.
-4. **One colour, through time.** All frames, rows and columns, and *red* on the colours:
-   eight grey pictures, the red sheet of every frame.
+4. **One color, through time.** All frames, rows and columns, and *red* on the colors:
+   eight gray pictures, the red sheet of every frame.
 
 For a page without JavaScript, the second and the third:
 """
@@ -298,7 +298,7 @@ nbCode:
 
 nbText: """
 The strides of the clip read like a clock: the next frame is 360 numbers on, the next row
-36, the next pixel 3, the next colour 1.
+36, the next pixel 3, the next color 1.
 
 ## A batch: the fifth axis
 
@@ -310,7 +310,7 @@ played backwards.
 """
 
 nbSvg drawShape(batch().shape, @[clipsAxis] & film.axes), "The shape of the batch: five axes."
-nbSvg drawNd(Picture(a: batch(), axes: @[clipsAxis] & film.axes, look: lkColour, sel: -1)),
+nbSvg drawNd(Picture(a: batch(), axes: @[clipsAxis] & film.axes, look: lkColor, sel: -1)),
   "`batch()`, shape (4, 8, 10, 12, 3): a line for each clip, and in it a small picture for each frame, 0 to 7."
 
 nbText: &"""
@@ -323,19 +323,19 @@ new array.
 This is how the people who work with pictures name their axes.
 [scikit-image's guide](https://scikit-image.org/docs/stable/user_guide/numpy_images.html)
 has the list, and it adds an axis this post has no example of: depth. A scan of a body is a
-stack of grey pictures, one for each slice, which the guide calls planes.
+stack of gray pictures, one for each slice, which the guide calls planes.
 
 | what it is | its axes, in scikit-image's words | axes |
 |---|---|---|
-| a grey picture | `(row, col)` | 2 |
-| a colour picture | `(row, col, ch)` | 3 |
-| a scan: a grey picture with depth | `(pln, row, col)` | 3 |
-| a colour picture with depth | `(pln, row, col, ch)` | 4 |
-| a colour film | `(t, row, col, ch)` | 4 |
-| a colour film with depth | `(t, pln, row, col, ch)` | 5 |
+| a gray picture | `(row, col)` | 2 |
+| a color picture | `(row, col, ch)` | 3 |
+| a scan: a gray picture with depth | `(pln, row, col)` | 3 |
+| a color picture with depth | `(pln, row, col, ch)` | 4 |
+| a color film | `(t, row, col, ch)` | 4 |
+| a color film with depth | `(t, pln, row, col, ch)` | 5 |
 
 A batch puts one more in front of any of these. PyTorch writes the input of its layers for
-pictures as `(N, C, H, W)`: N pictures, C colours, a height and a width.
+pictures as `(N, C, H, W)`: N pictures, C colors, a height and a width.
 
 ## A sound: samples by channels
 
@@ -448,7 +448,7 @@ nbSvg drawNd(air.picture(@[all, 0, 4, all])), "`room[:, 0, 4, :]`, shape (4, 8):
 nbText: &"""
 An axis can also be folded away instead of stepped along. The mean of the three slices is
 the room seen from the side with its depth folded away, one table for each moment: at each height and place, the mean of the temperatures there in the
-three slices. It is the same operation that made the grey picture out of the colour one, along another axis:
+three slices. It is the same operation that made the gray picture out of the color one, along another axis:
 
 {code("nd.nim", "proc sumAxis")}
 """
@@ -507,7 +507,7 @@ turning an axis into something other than a position on the page:
 
 | the axis | where it went |
 |---|---|
-| colours | the **colour** of a tile: three numbers, one tile |
+| colors | the **color** of a tile: three numbers, one tile |
 | frames | **time**: *play the frames* shows them one after the other |
 | samples | **time** again, and a **loudspeaker** |
 | channels | the two **ears** |
@@ -567,7 +567,7 @@ not on a phone, and the drawings were looked at in one browser.
    array* on the [roadmap](../../roadmap/), the list of narry's planned work, was going to bring the drawing code of *Pictures of an
    array* into the library, and that code stops at three axes. When this post was written, we added the rule of this post to the step: last
    two axes a grid, repeats before them, the sentence under the drawing, and a way to say
-   that an axis is the colour of a tile.
+   that an axis is the color of a tile.
 2. **Three operations carried the whole post**: one step along an axis, which drops it;
    moving an axis; folding an axis with a sum or a mean. In the Array API standard, which says
    which functions narry has to have, they are indexing with a whole number, `moveaxis` and `permute_dims`, and `sum` and `mean` with `axis`.
@@ -577,7 +577,7 @@ not on a phone, and the drawings were looked at in one browser.
    one byte, 0 to 255. For the red of the ladybird's back, `pixel = [215, 40, 35]`, NumPy answers
    `pixel[0] + pixel[1] + pixel[2]` with {answer("uint8_wrap.txt", "pixel[0] + pixel[1] + pixel[2]")}, not 290: 290
    does not fit a byte, and the count starts again from 0 after 255. But `pixel.sum()` answers {answer("uint8_wrap.txt", "pixel.sum()")}, because `sum` moves to a
-   wider type first (`uint8_wrap.py` asked). The grey picture of this post would be wrong
+   wider type first (`uint8_wrap.py` asked). The gray picture of this post would be wrong
    with the first. narry gives both answers as NumPy does ([decision 0012](../../decisions/#0012-where-the-standard-is-silent-numpy-decides-except-uint64-with-a-signed-integer)), so the page that explains
    dtypes, the types that an array's numbers can have, should use this pixel as its example. Filed in the step `explainer` of the roadmap.
 4. **Names for the axes are what people ask for next.** With four axes, `pick(1, 5)` is
@@ -598,7 +598,7 @@ Three side quests this one proposes, added to the list as planned:
 - **A sound as a picture**: the tune of this post as a spectrogram, time by pitch, which
   needs the first piece of SciPy this project would port, a Fourier transform.
 - **A real photograph**: once the CPU backend is there, read a photograph into a narry
-  array of bytes, and blur it, turn it grey and find its edges with what the library has.
+  array of bytes, and blur it, turn it gray and find its edges with what the library has.
 
 ## Sources
 

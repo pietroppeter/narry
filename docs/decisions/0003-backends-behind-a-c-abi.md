@@ -16,7 +16,7 @@ from Nim to Nim.
 
 Reviewing the home page on the same day, Pietro made it more precise: a static library is the
 default, not the only way. It is useful while iterating; a finished app should probably
-compile the backend from source, which lets the compiler optimise across the backend and the
+compile the backend from source, which lets the compiler optimize across the backend and the
 program, and can make the app smaller.
 
 ## Decision

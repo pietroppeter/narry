@@ -1,4 +1,4 @@
-## The picture of the post: the day's temperature, guessed from eight looks at a thermometer. SVG text, in the page's own colours.
+## The picture of the post: the day's temperature, guessed from eight looks at a thermometer. SVG text, in the page's own colors.
 import std/strutils
 
 const

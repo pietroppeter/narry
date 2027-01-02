@@ -1,4 +1,4 @@
-## The picture of the post, as SVG text: a circle, and what a symmetric table makes of it. No colour is
+## The picture of the post, as SVG text: a circle, and what a symmetric table makes of it. No color is
 ## named: it uses the classes of the drawings of an array (docs/theme.nim).
 import std/strutils
 

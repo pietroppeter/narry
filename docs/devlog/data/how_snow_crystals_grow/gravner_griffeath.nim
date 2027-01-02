@@ -1,52 +1,52 @@
 ## Janko Gravner and David Griffeath's model in the plane (2008, "Modeling snow crystal growth II"). Every tile has a flag
-## (is it part of the crystal?) and three kinds of mass: vapour, which spreads; boundary mass, a film that is neither
-## vapour nor ice yet; and crystal mass, ice. Only the tiles next to the crystal, its boundary, exchange one for another.
+## (is it part of the crystal?) and three kinds of mass: vapor, which spreads; boundary mass, a film that is neither
+## vapor nor ice yet; and crystal mass, ice. Only the tiles next to the crystal, its boundary, exchange one for another.
 ## The steps are the paper's, in its order, and so are the names of the numbers.
 import narry
 import hexgrid
 
 type Numbers* = object
-  rho*: float      ## vapour in every tile at the start
+  rho*: float      ## vapor in every tile at the start
   beta*: float     ## boundary mass a tile at a tip or a flat side needs to join the crystal
-  alpha*: float    ## boundary mass a tile in a hollow needs when the vapour around it is below theta
+  alpha*: float    ## boundary mass a tile in a hollow needs when the vapor around it is below theta
   theta*: float
-  kappa*: float    ## share of the vapour reaching the boundary that turns to ice at once
-  mu*: float       ## share of the boundary mass that goes back to vapour at every step
-  gamma*: float    ## share of the crystal mass of a boundary tile that goes back to vapour
+  kappa*: float    ## share of the vapor reaching the boundary that turns to ice at once
+  mu*: float       ## share of the boundary mass that goes back to vapor at every step
+  gamma*: float    ## share of the crystal mass of a boundary tile that goes back to vapor
 
 type Snowfake* = object  ## the authors' word for a crystal of the model
   n*: Numbers
   attached*: Array ## bools: the crystal
   film*: Array     ## boundary mass
   ice*: Array      ## crystal mass
-  vapour*: Array   ## diffusive mass
+  vapor*: Array   ## diffusive mass
   far*: Array
   edge*, steps*: int
 
 proc snowfake*(n: Numbers; edge = 60; backend = defaultBackend): Snowfake {.raises: ArrayError.} =
-  ## One tile of crystal in the middle of vapour of density rho.
+  ## One tile of crystal in the middle of vapor of density rho.
   let far = tilesFromMiddle(edge, backend)
   let middle = far == 0
   let nothing = zeros(shape(far), backend = backend)
   result = Snowfake(n: n, attached: middle, film: nothing, ice: where(middle, 1.0, 0.0),
-                    vapour: where(middle, 0.0, n.rho), far: far, edge: edge, steps: 0)
+                    vapor: where(middle, 0.0, n.rho), far: far, edge: edge, steps: 0)
 
 proc mass*(s: Snowfake): float {.raises: ArrayError.} =
   ## All the mass there is. No step changes it.
-  toFloat(sum(s.film) + sum(s.ice) + sum(s.vapour))
+  toFloat(sum(s.film) + sum(s.ice) + sum(s.vapor))
 
 proc grow*(s: var Snowfake) {.raises: ArrayError.} =
   ## One step: diffusion, freezing, attachment, melting.
-  let count = neighbours(s.attached)
+  let count = neighbors(s.attached)
   let boundary = not s.attached and count > 0
-  # i. vapour spreads among the tiles outside the crystal; a neighbour that is crystal gives the tile's own vapour back
-  var vapour = where(s.attached, 0.0, (s.vapour * (count + 1) + around(s.vapour)) / 7.0)
-  # ii. at the boundary a little vapour freezes at once, and the rest becomes film
-  var film = s.film + where(boundary, vapour * (1.0 - s.n.kappa), 0.0)
-  var ice = s.ice + where(boundary, vapour * s.n.kappa, 0.0)
-  vapour = where(boundary, 0.0, vapour)
+  # i. vapor spreads among the tiles outside the crystal; a neighbor that is crystal gives the tile's own vapor back
+  var vapor = where(s.attached, 0.0, (s.vapor * (count + 1) + around(s.vapor)) / 7.0)
+  # ii. at the boundary a little vapor freezes at once, and the rest becomes film
+  var film = s.film + where(boundary, vapor * (1.0 - s.n.kappa), 0.0)
+  var ice = s.ice + where(boundary, vapor * s.n.kappa, 0.0)
+  vapor = where(boundary, 0.0, vapor)
   # iii. a boundary tile joins the crystal when it has film enough for the shape around it
-  let near = vapour + around(vapour)
+  let near = vapor + around(vapor)
   let joins = boundary and (
     (count <= 2 and film >= s.n.beta) or
     (count >= 3 and (film >= 1.0 or (near < s.n.theta and film >= s.n.alpha))) or
@@ -54,12 +54,12 @@ proc grow*(s: var Snowfake) {.raises: ArrayError.} =
   ice = ice + where(joins, film, 0.0)
   film = where(joins, 0.0, film)
   s.attached = s.attached or joins
-  # iv. at the boundary a little film and a little ice go back to vapour
+  # iv. at the boundary a little film and a little ice go back to vapor
   let left = boundary and not joins
-  vapour = vapour + where(left, film * s.n.mu + ice * s.n.gamma, 0.0)
+  vapor = vapor + where(left, film * s.n.mu + ice * s.n.gamma, 0.0)
   s.film = where(left, film * (1.0 - s.n.mu), film)
   s.ice = where(left, ice * (1.0 - s.n.gamma), ice)
-  s.vapour = vapour
+  s.vapor = vapor
   inc s.steps
 
 proc done*(s: Snowfake): bool {.raises: ArrayError.} =

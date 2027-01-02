@@ -71,7 +71,7 @@ runs = {"kmeans2": [spread(kmeans2(X, 3, rng=s)[0]) for s in range(100)],
 best = min(min(v) for v in runs.values())
 out["kmeans"] = {k: sum(q < best * 1.0001 for q in v) for k, v in runs.items()}
 
-# two points a few centimetres apart, on a map whose coordinates are metres
+# two points a few centimeters apart, on a map whose coordinates are meters
 p, q = [500000.12, 5030000.34], [500000.15, 5030000.38]
 exact = float(sum((Fraction(a) - Fraction(b)) ** 2 for a, b in zip(p, q))) ** 0.5
 out["distance"] = {"p": p, "q": q, "exact": exact, "scipy": float(cdist([p], [q])[0, 0]), "scikit-learn": float(euclidean_distances([p], [q])[0, 0])}

@@ -73,7 +73,7 @@ differences below mean nothing. For single operations, such as one `exp`, and fo
 
 ## Arraymancer by itself
 
-A benchmark of Arraymancer has to run Arraymancer. So we wrote twelve of the programs again without narry, in two ways. (It has no Fourier transform for the spectrogram, and we did not write the optimiser that the other missing program, a logistic regression, needs.)
+A benchmark of Arraymancer has to run Arraymancer. So we wrote twelve of the programs again without narry, in two ways. (It has no Fourier transform for the spectrogram, and we did not write the optimizer that the other missing program, a logistic regression, needs.)
 
 The first way is the one of NumPy, one operation after another. This is one long formula in Nim, with Arraymancer:
 
@@ -144,7 +144,7 @@ CPU backend, and the answer back into a tensor. Now the CPU backend reads the nu
 A tensor can take over the memory of an answer only if that memory starts where Arraymancer wants it. Its loops assume that numbers start at an address that is a multiple of 64, because a processor reads those faster. So in a program with this backend, narry's own arrays start there too.
 
 **One of the loops is slow, and we used it.** To take the mean of each column away from a table, the same row of means is subtracted from every row of the table. It is stored once and read again for each row, so what the loop reads does not lie in memory one number after the other. Arraymancer's loop for such arrays finds the place of each number by itself, and takes four times as long as narry's. The backend
-now uses narry's loop there. On one core, the program that standardises a table went from {ms("bridge", "standardise")} ms to {ms("bridge mended", "standardise")}, and the k-means step from {ms("bridge", "clusters")} to {ms("bridge mended", "clusters")}. On four cores standardising became slower, from {ms("bridge four", "standardise")} ms to {ms("bridge mended four", "standardise")}, because narry's loop uses one core and Arraymancer's used all four.
+now uses narry's loop there. On one core, the program that standardizes a table went from {ms("bridge", "standardize")} ms to {ms("bridge mended", "standardize")}, and the k-means step from {ms("bridge", "clusters")} to {ms("bridge mended", "clusters")}. On four cores standardizing became slower, from {ms("bridge four", "standardize")} ms to {ms("bridge mended four", "standardize")}, because narry's loop uses one core and Arraymancer's used all four.
 
 **Threads were started for nothing.** Starting work on four threads takes longer than adding ten numbers. So Arraymancer has a threshold: with few numbers, one thread does all. But the threshold does not work when Arraymancer copies a tensor or makes one filled with zeros, nor in its loop for numbers that do not lie one after the other. These use the template below, where the fault is. The loop for numbers that do lie one after the other states its condition in another way, which works.
 

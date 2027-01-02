@@ -18,15 +18,15 @@ assert a.meanAxis(2).values == @[1, 5, 9, 13, 17, 21]
 assert fromItems(@[2, 2], @[-3, 2, -1, -2]).meanAxis(1).values == @[-1, -2]   # rounded down, as //
 assert stack(@[sheet, sheet]).shape == @[2, 3, 4]
 
-let colour = picture()
-assert colour.shape == @[10, 12, 3] and colour.strides == @[36, 3, 1]
-assert colour.pick(0, 5).pick(0, 4).values == @[215, 40, 35]      # the red back
-assert leaf().pick(0, 5).pick(0, 4).values != colour.pick(0, 5).pick(0, 4).values   # `over` made a new picture
-assert grey(colour).shape == @[10, 12] and grey(colour).at(@[5, 4]) == 96
+let color = picture()
+assert color.shape == @[10, 12, 3] and color.strides == @[36, 3, 1]
+assert color.pick(0, 5).pick(0, 4).values == @[215, 40, 35]      # the red back
+assert leaf().pick(0, 5).pick(0, 4).values != color.pick(0, 5).pick(0, 4).values   # `over` made a new picture
+assert gray(color).shape == @[10, 12] and gray(color).at(@[5, 4]) == 96
 let film = clip()
 assert film.shape == @[8, 10, 12, 3] and film.strides == @[360, 36, 3, 1]
-assert film.pick(0, 0).values == colour.values == false          # frame 0 has the ladybird at column 0
-assert film.pick(0, 3).values == colour.values                   # frame 3 is the picture
+assert film.pick(0, 0).values == color.values == false          # frame 0 has the ladybird at column 0
+assert film.pick(0, 3).values == color.values                   # frame 3 is the picture
 let strip = film.pick(1, 5)                                      # clip[:, 5]: one row through time
 assert strip.shape == @[8, 12, 3] and strip.sharesMemory(film)
 assert batch().shape == @[4, 8, 10, 12, 3] and batch().size == 11520

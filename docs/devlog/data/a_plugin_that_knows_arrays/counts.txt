@@ -28,7 +28,7 @@ clip-probabilities 2 2 2 2 0 0 - -
 accuracy 2 2 2 2 0 0 - -
 one-hot 3 3 3 3 0 0 - -
 predict-class 8 1 1 1 0 0 - -
-nearest-centre 11 4 4 4 0 1 - shape
+nearest-center 11 4 4 4 0 1 - shape
 power-iteration 2 2 1 2 1 0 2 -
 conjugate-gradient-step 3 2 2 2 1 0 2 -
 reverse-and-last 1 1 1 1 0 0 - -

@@ -14,7 +14,7 @@ type
     edge*, reach*, stuck*, steps*: int
 
 const
-  rowMove = [0, 0, 1, -1, 1, -1]     ## the six ways to a neighbour
+  rowMove = [0, 0, 1, -1, 1, -1]     ## the six ways to a neighbor
   colMove = [1, -1, 0, 0, -1, 1]
 
 proc release(rng: RandomState; reach, count: int): tuple[row, col: Array] {.raises: ArrayError.} =
@@ -32,13 +32,13 @@ proc aggregate*(particles: int; edge = 60; seed = 1611): Aggregate {.raises: Arr
                      edge: edge, reach: 0, stuck: 0, steps: 0)
 
 proc wander*(a: var Aggregate) {.raises: ArrayError.} =
-  ## One step of every particle to a neighbour drawn at random; the ones that now touch the ice stick.
+  ## One step of every particle to a neighbor drawn at random; the ones that now touch the ice stick.
   let way = a.rng.randint(0, 6, [size(a.row)])
   a.row = a.row + take(asarray(rowMove), way)
   a.col = a.col + take(asarray(colMove), way)
   let distance = (abs(a.row) + abs(a.col) + abs(a.row + a.col)) // 2
   let lost = distance > a.reach + 12                         # too far out: start again from the circle
-  let beside = neighbours(a.ice) > 0
+  let beside = neighbors(a.ice) > 0
   let touches = beside.pointsAt(a.row + a.edge, a.col + a.edge) and not lost
   let stuck = toInt(countNonzero(touches))
   if stuck > 0:

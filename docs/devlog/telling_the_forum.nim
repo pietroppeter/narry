@@ -27,7 +27,7 @@ under most of them the lines that show them in a post on the forum, ready to pas
 """
 
 nbNote &"""
-- [**Tiles**]({media}videos/tiles-mountains.mp4), 2 minutes: lines of narry are typed, and small tiles do what the code says: they move to their places in a transposed array, or take the colours of a picture. [How it was made](../arrays-as-small-tiles/).
+- [**Tiles**]({media}videos/tiles-mountains.mp4), 2 minutes: lines of narry are typed, and small tiles do what the code says: they move to their places in a transposed array, or take the colors of a picture. [How it was made](../arrays-as-small-tiles/).
 - [**Side quests**]({media}videos/clay-mountains.mp4), 31 seconds, drawn to look like clay: a tile of narry's logo leaves the others and visits three side quests, small projects made with narry. [How it was made](../side-quests-in-clay/).
 
 Each name is a link to the film alone, to send to somebody. Both have sound.
@@ -86,7 +86,7 @@ The page puts the squares in another order at every visit. For this film we chos
 """
 nbFilm "telling_the_forum/home.mp4", "The top of narry's home page on a phone: under the title, two rows of pictures move slowly to the left", "The top of the page.", 390, true
 nbText """
-The film above is an MP4. For the forum there is also a GIF of it. The GIF has fewer pixels and fewer colours, and it is still more than four times as heavy: 4.4 MB, against 1.0 MB for the MP4. This is why most of the films in this post are MP4s.
+The film above is an MP4. For the forum there is also a GIF of it. The GIF has fewer pixels and fewer colors, and it is still more than four times as heavy: 4.4 MB, against 1.0 MB for the MP4. This is why most of the films in this post are MP4s.
 
 These lines show the GIF in a post on the forum. They give its address, a description for who cannot see it, and its width:
 """
@@ -125,8 +125,8 @@ nbFilm "telling_the_forum/flake.gif", "The words nim forum are typed, and a snow
 nbText film("flake.gif", "A snow crystal grows from the words nim forum", 300)
 
 nbText: """
-**The snowman.** The film shows a snowman in a valley with mountains and a hut. Their shapes are not kept in a file. A function takes a point in space and says how far the nearest surface is. To find the colour of a pixel, the program starts at the place from which we look and walks in the direction of that pixel,
-each time as far as the function says is free, until it touches something, whose colour the pixel takes. The film starts at noon. The sun goes down until the lights are on in the hut, and then a morning comes. The side quest is [Drawing with distances](../drawing-with-distances/), where you can walk around.
+**The snowman.** The film shows a snowman in a valley with mountains and a hut. Their shapes are not kept in a file. A function takes a point in space and says how far the nearest surface is. To find the color of a pixel, the program starts at the place from which we look and walks in the direction of that pixel,
+each time as far as the function says is free, until it touches something, whose color the pixel takes. The film starts at noon. The sun goes down until the lights are on in the hut, and then a morning comes. The side quest is [Drawing with distances](../drawing-with-distances/), where you can walk around.
 """
 nbFilm "telling_the_forum/snowman.mp4", "A snowman in a snowy valley with mountains and a hut, from noon to the night, and from the morning to noon", "The snowman's day.", 480, true
 nbText film("snowman.mp4", "A snowman in a snowy valley, while a day goes by")
@@ -146,13 +146,13 @@ This is the part *How it was built* of the home page, played from the first comm
 appears at the moment the step was done. The two phases that come after 0.3.0, *A bit of polish* and *The first months*, are not in the film. At the end one phase
 is pressed, and its squares fly to the posts of its steps, as they do on the site.
 """
-nbFilm "telling_the_forum/built.gif", "Seven phases light up one after the other and fill with coloured squares, while the date goes from 23 to 28 December; then one phase opens and shows its posts", "Four days and some hours.", 420
+nbFilm "telling_the_forum/built.gif", "Seven phases light up one after the other and fill with colored squares, while the date goes from 23 to 28 December; then one phase opens and shows its posts", "Four days and some hours.", 420
 nbText film("built.gif", "The phases of the work light up one after the other, and fill with squares", 400)
 
 nbText: """
 ## Two films
 
-Both are programs in Nim. In the first one narry computes what the code on the screen says, and in the second one it computes only the Game of Life, one of the three side quests that the film visits. Near the end of both, the tiles make narry's logo: an array of 2 by 2 with one tile of another colour.
+Both are programs in Nim. In the first one narry computes what the code on the screen says, and in the second one it computes only the Game of Life, one of the three side quests that the film visits. Near the end of both, the tiles make narry's logo: an array of 2 by 2 with one tile of another color.
 
 ### Tiles
 

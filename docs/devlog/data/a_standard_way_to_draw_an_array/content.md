@@ -16,12 +16,12 @@ did:
 - The rest is asked for: `memory = true` (the memory in one row, an arc for each stride, strides and start in words), `notes = true`, `mark` (with `itemsReadBy(a, view)`). The first version always drew the memory, until Pietro's review.
 - Any number of axes: the last two are a grid, the one before repeats it side by side, the one before that repeats the line of grids. Of earlier axes only the first step is drawn.
 - Large arrays are drawn as their head and tail. `edge` sets how many steps at each end, `keep` names steps in between (`headAndTail` writes the list). By default at most 4,096 tiles, and 48 items of memory.
-- Axes can have names; `look = lkColour` paints one tile from red, green and blue.
+- Axes can have names; `look = lkColor` paints one tile from red, green and blue.
 - The same module runs on Nim 2, Nimony and JavaScript: one SVG has 6,658 characters on all three. It writes its own digits for floats, because the three print floats differently.
 - A small program grows by about 60 KB on C and 108 KB of JavaScript when it draws. Nearly all of that is the drawing code. Without the import it carries nothing.
 - A drawing works on a `Strided`: memory as one row, shape, strides, offset. A toy array can fill one by hand; a backend without views is drawn without its memory.
 - One new function in the core: `memory(a)`, a copy of all the numbers an array reads from, also those a view steps over. A backend with views must have it.
-- Colours: by default the SVG carries its own, for light and dark. A site uses `style = false` and `drawCss()`, and sets CSS variables.
+- Colors: by default the SVG carries its own, for light and dark. A site uses `style = false` and `drawCss()`, and sets CSS variables.
 - Decision 0028, accepted by Pietro: a module of narry that `import narry` leaves out.
 
 ## Terms

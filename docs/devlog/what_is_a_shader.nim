@@ -1,4 +1,4 @@
-## devlog: 26 Dec 2026 18:20 side.25 | What is a shader? | A function that is told where one pixel is and answers with its colour. Type one, watch your GPU call it, and see narry draw the same picture.
+## devlog: 26 Dec 2026 18:20 side.25 | What is a shader? | A function that is told where one pixel is and answers with its color. Type one, watch your GPU call it, and see narry draw the same picture.
 ## kind: side
 import std/[strutils, strformat, os, math]
 import nimib
@@ -64,25 +64,25 @@ proc threeMoments(): string =
 nbText: """
 ## The short version
 
-- **A shader is a small function that is told where one pixel is, and answers with its colour.** You write it for one
+- **A shader is a small function that is told where one pixel is, and answers with its color.** You write it for one
   pixel. The GPU calls it for all of them, many at the same time, every time the picture is drawn.
 - You have written that function already, for arrays: `sin(9.0 * x)` draws stripes in narry, the array library of this site,
   and in a shader, letter for letter. In narry `x` is a whole row of places. In a shader it is one place.
 - What changes is **the order of the work**. An array finishes one operation for every pixel, then starts the next. A shader
   finishes one pixel.
 - A **kernel**, the program that a GPU runs for arrays, is the same function again. It writes a number into an array
-  where the shader hands a colour to the screen.
+  where the shader hands a color to the screen.
 
 There are three figures to press. The first and the last run on the GPU of the device you are reading on.
 
 ## A picture is a function
 
-Take a picture and forget how it was made. For every place in it there is a colour. That is all a picture is, and "for
-every place, a colour" is what we call a function.
+Take a picture and forget how it was made. For every place in it there is a color. That is all a picture is, and "for
+every place, a color" is what we call a function.
 
 So a picture can be written instead of painted. Say how far right a place is, and call it `x`: 0 in the middle, larger
 to the right, smaller to the left. Say how far up it is, and call it `y`. Then any formula with `x` and `y` in it is a
-picture, once we agree how a number becomes a colour. In this post −1 is blue, 0 is white and 1 is purple.
+picture, once we agree how a number becomes a color. In this post −1 is blue, 0 is white and 1 is purple.
 
 With narry `x` is a row and `y` is a column, and broadcasting makes the table. Two small functions of this post, `across` and `up`, give
 the row and the column. Here is a picture of 3 by 6 pixels, in Nim:
@@ -103,7 +103,7 @@ nbSvg offeredSheet(), "Six pictures, each from one line of code, drawn by narry.
 
 nbHowMade """
 Each formula is written once, in `formulas.nim`, and narry computes it on a row of 90 numbers and a column of 60. The numbers become 13
-shades, and neighbours of one shade in a row become one piece of an SVG path.
+shades, and neighbors of one shade in a row become one piece of an SVG path.
 """ & codeOf("formulas.nim", "offered") & codeOf("picture.nim", "window")
 
 nbText: """
@@ -136,7 +136,7 @@ nbText: &"""
   last round, and meanwhile the half-made picture has to be kept somewhere.
 - **The shader** adds all five waves to one pixel and is done with it. It keeps one number in its hand.
 
-The second order is what makes a GPU useful. A pixel that is worked out alone needs nothing from its neighbours, so it does not matter who
+The second order is what makes a GPU useful. A pixel that is worked out alone needs nothing from its neighbors, so it does not matter who
 does it, or when. The figure has one worker. A GPU has thousands, and gives each one a pixel.
 
 On one core of a processor neither order is better by nature. This is one picture of five waves, 360 by 240 pixels, on one core of a shared machine in a cloud, by narry and
@@ -165,7 +165,7 @@ nbHowMade """
 """ & codeOf("", "addedWaves")
 
 nbText: """
-Three waves give a floor of triangles and hexagons. With five the picture has a fivefold symmetry around its centre, and no floor
+Three waves give a floor of triangles and hexagons. With five the picture has a fivefold symmetry around its center, and no floor
 that repeats can have that (a known theorem, which we do not prove here). Patterns like it, ordered and never repeating, are called *quasicrystals*. The idea to
 draw them by adding waves is from [Keegan McAllister](https://mainisusuallyafunction.blogspot.com/2011/10/quasicrystals-as-sums-of-waves-in-plane.html), who did it with arrays in Haskell.
 
@@ -189,13 +189,13 @@ The line of a shader needs a frame around it, and this is all of it. `FORMULA` i
 """ & wgsl("shader.wgsl") & """
 
 `frame` is the sixteen numbers that the page sends, and `@group(0) @binding(0)` is the address by which the page hands them over. `at` turns the place of a pixel, a `vec2f` of two floats, into `x` and `y`. `select` takes the
-colour of −1 or that of 1, by the sign of the number, and `mix` makes the colour between two others. There are two shaders in it, and the names say
+color of −1 or that of 1, by the sign of the number, and `mix` makes the color between two others. There are two shaders in it, and the names say
 which is which:
 
 | Mark | Called once for each | Answers |
 |---|---|---|
 | `@vertex` | corner of a triangle | where the corner is on the screen |
-| `@fragment` | pixel inside the triangle | its colour |
+| `@fragment` | pixel inside the triangle | its color |
 
 A GPU was made to draw triangles, so it wants to know where one is, even when we only want to fill a rectangle. The trick is one triangle
 so large that the whole picture is inside it. The screen goes from −1 to 1 both ways, and the arithmetic
@@ -226,7 +226,7 @@ The two pictures are nearly the same, but not to the last digit. On an iPhone th
 
 Another GPU has another cosine. We also tried a browser on a machine that has none, where a program called SwiftShader stands in for one. There the largest
 difference was {said("Largest difference between two pixels: ")}, and the painted pixels were {said("the painted pixels | ")}. The rules of WGSL let a cosine be wrong by almost
-0.0005, and promise that only between −π and π. The waves here go far beyond π, so the larger difference breaks no rule. For a colour that is plenty. For an array it is not, because a program goes on
+0.0005, and promise that only between −π and π. The waves here go far beyond π, so the larger difference breaks no rule. For a color that is plenty. For an array it is not, because a program goes on
 computing with its numbers. So for the GPU narry has [functions of its own](../a-right-answer-in-float32/), which are nearer to the exact answer.
 
 ## When the picture moves
@@ -234,10 +234,10 @@ computing with its numbers. So for the GPU narry has [functions of its own](../a
 Nothing in a shader moves. To make a film, the page draws the picture again with another `time`, and the shader is called again for every
 pixel. That has three consequences:
 
-- **A shader remembers nothing.** It does not know what colour the pixel had a moment ago, or what its neighbour is doing now. It gets its place and the
+- **A shader remembers nothing.** It does not know what color the pixel had a moment ago, or what its neighbor is doing now. It gets its place and the
   few numbers that are the same for everyone, and starts from zero. The picture at 100 seconds costs what the picture at 0 costs, and needs none of
   the ones between.
-- **Very little travels.** For each picture the page sends sixteen numbers: the size, the time, the number of waves and three colours. The pixels are made where they are
+- **Very little travels.** For each picture the page sends sixteen numbers: the size, the time, the number of waves and three colors. The pixels are made where they are
   shown. When narry draws, all {insertSep($(360 * 240), ',')} numbers are made on the processor, and then sent.
 - **A number that changes goes in as a number.** The time could be written into the text of the shader, `cos(x + 3.1)`. That would be another program each time, and it
   would have to be compiled again. On the iPhone, compiling took {onPhone("Compiling the shader: ")} and one picture {onPhone("(apple): ")}. *Compare* shows both for your
@@ -259,12 +259,12 @@ the GPU start the calls in groups of 64, and `answer` is the array to write into
 |---|---|---|
 | is called for each | pixel | item of the answer |
 | is told | the pixel's place | the item's index |
-| gives | a colour, to the screen | a number, into an array |
+| gives | a color, to the screen | a number, into an array |
 | can read | the numbers sent along, and pictures | the numbers sent along, and arrays |
 | can write | its own pixel, in the shaders of this post | any place of the arrays it is given |
 
 In WebGPU the kernel even has the family name: it is a *compute shader*. The last row is the real difference. Because a kernel may write anywhere, one call can fill many places,
-or move a number to another place, as a sort does. A function that only answers with the colour of one pixel cannot.
+or move a number to another place, as a sort does. A function that only answers with the color of one pixel cannot.
 
 *Compare* in the figure above runs this kernel, and what comes back is an array like any other. We wrote this kernel by hand. narry has written its own since today, with its [first backend on a GPU](../an-array-in-a-gpu/), for programs on a computer and not yet in a web page.
 

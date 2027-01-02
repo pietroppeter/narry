@@ -13,7 +13,7 @@ The next phase of narry puts an array on a GPU, through WebGPU (26 December 2026
 ## Facts
 
 - A GPU wins when it gets much work and is asked for few answers, because waiting for an answer is slow: 0.4 to 1.2 ms on GitHub's shared Mac.
-- The tape writes operations down and runs them when a number is read. Today it forgets what it computed on the way, so in a walk of 40 steps, a step of our optimiser takes 12.6 ms on average. If it keeps the numbers of arrays that the program still holds, it takes 0.12 ms (0.06 with no tape). So no *compute this now* is needed.
+- The tape writes operations down and runs them when a number is read. Today it forgets what it computed on the way, so in a walk of 40 steps, a step of our optimizer takes 12.6 ms on average. If it keeps the numbers of arrays that the program still holds, it takes 0.12 ms (0.06 with no tape). So no *compute this now* is needed.
 - On Apple's GPU the worst answer near 1 of `log` is 666,408 units in the last place away; `tanh(100)` is NaN; `NaN == NaN` is true. Our own `log` and `tanh` are at most 2.0 and 3.2 units away. Our `log` takes a third longer.
 - The GPU that Linux plays on the processor, in our CI, has other errors.
 - Nine logistic regressions in `float32` on the processor give the classes of `float64`, for the five new points each was asked about. Seven are as close to the best answer. Two stop early because the loss stands still; one of these, with very uneven columns, ends a tenth away from the best coefficients.

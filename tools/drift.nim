@@ -4,11 +4,11 @@
 ##
 ## PATH is a .nim file or a folder (searched recursively). For each file it counts calls of
 ## nbRawHtml, nbText blocks whose triple-quoted text holds an HTML tag, <style and <script,
-## inline style=" and distinct #RRGGBB colours. A style=" that starts with a custom property (`style="--at:.5"`) hands a number to a rule of the
+## inline style=" and distinct #RRGGBB colors. A style=" that starts with a custom property (`style="--at:.5"`) hands a number to a rule of the
 ## style module, so it is not counted. Files given with --allow (the style module, the
 ## blocks module) are where CSS and HTML belong: they are listed but never counted as drift.
 ## With --fail it exits with 1 when any other file has drift. Code shown in prose is not drift:
-## Markdown code (`spans` and fences) inside nbText and Nim comments are left out of the count. So are the colours a line gives to
+## Markdown code (`spans` and fences) inside nbText and Nim comments are left out of the count. So are the colors a line gives to
 ## `picture` or `savePicture` (`narry/picture`): they are what the array is painted with, and not the look of the page.
 import std/[os, strutils, sequtils, parseopt, strformat]
 
@@ -100,7 +100,7 @@ for p in paths:
   elif fileExists(p): files.add p
   else: quit &"not found: {p}"
 
-echo "file\tnbRawHtml\tnbText html\t<style\t<script\tstyle=\thex colours\tallowed"
+echo "file\tnbRawHtml\tnbText html\t<style\t<script\tstyle=\thex colors\tallowed"
 var drift = 0
 for f in files:
   let c = count(readFile(f))

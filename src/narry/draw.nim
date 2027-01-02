@@ -18,12 +18,12 @@
 ## head and its tail, with dots where steps are skipped and the number of the steps beside
 ## the gap; `keep` chooses other steps to draw between them, and `edge` how many at each end.
 ##
-## A drawing names no colour for its tiles: it has classes, and `drawCss` has their rules,
+## A drawing names no color for its tiles: it has classes, and `drawCss` has their rules,
 ## written on a few CSS variables (`--arr-ink`, `--arr-shade`, ...). With `style = true`
 ## (the default) the SVG carries the rules, a palette for light and dark (it follows the
 ## reader's system) and its own paper, so the file stands alone; a site that has its own
-## colours asks for `style = false`, puts `drawCss()` in its stylesheet once and sets the
-## variables. The colours are read by a browser: a program that does not know CSS variables
+## colors asks for `style = false`, puts `drawCss()` in its stylesheet once and sets the
+## variables. The colors are read by a browser: a program that does not know CSS variables
 ## draws the tiles black.
 import dtypes, complexnumbers, values, shapes, backend
 import compat/failing
@@ -59,10 +59,10 @@ type
     labels*: seq[string]  ## a name for each step ("noon"); empty when a number will do
 
   Look* = enum
-    ## What the colour of a tile says.
+    ## What the color of a tile says.
     lkShade      ## an item is a quantity: a shade from the lowest to the highest
-    lkGrey       ## an item is a brightness from 0 to 255
-    lkColour     ## the last axis holds the red, green and blue of a pixel: three items, one tile
+    lkGray       ## an item is a brightness from 0 to 255
+    lkColor      ## the last axis holds the red, green and blue of a pixel: three items, one tile
 
   DrawOptions* = object
     ## How to draw. Made by `drawOptions`, which has the defaults.
@@ -70,7 +70,7 @@ type
     memory*: bool         ## the memory, its jumps, and a line with the strides and the start, over the array
     jumps*: bool          ## an arc for each stride, when the memory fits one row
     ghosts*: bool         ## a tile read again through a stride of 0 is drawn in dashes
-    arrows*: bool         ## an arrow for each of the last two axes, in the colour of its jump
+    arrows*: bool         ## an arrow for each of the last two axes, in the color of its jump
     numbers*: bool        ## a number in each tile that is wide enough for one
     notes*: bool          ## words under the drawing: which axis went where, what a tile in dashes is
     style*: bool          ## the SVG carries its own CSS and palette
@@ -79,8 +79,8 @@ type
     tap*: bool            ## tiles carry `data-i`, for a page that answers a press
     axes*: seq[Axis]      ## a name for each axis; empty: "axis 0", "axis 1"
     look*: Look
-    tint*: int            ## with lkGrey: -1 grey, 0 red, 1 green, 2 blue
-    tintByGrid*: bool     ## with lkGrey and three axes: the grids are red, green, blue in order
+    tint*: int            ## with lkGray: -1 gray, 0 red, 1 green, 2 blue
+    tintByGrid*: bool     ## with lkGray and three axes: the grids are red, green, blue in order
     lo*, hi*: float       ## with lkShade: the lightest and the strongest; equal: from the memory
     legend*: string       ## what a shade or a number means, a line or more, under the drawing
     minTile*: int         ## grids fold onto more lines until a tile is at least this wide
@@ -98,13 +98,19 @@ type
 
   Plan = object
     # how the axes of an array are laid out, after the cuts
-    g: int                          # axes that are laid out (all, or all but the colour)
+    g: int                          # axes that are laid out (all, or all but the color)
     first: int                      # the first axis that is laid out: n > 4 leaves some out
     cols, rows, grids, lines: int   # what the array has
     cs, rs, gs, ls: seq[int]        # the steps of each that are drawn
     perLine: int                    # grids on a line
     t, inner: int                   # a tile: its pitch and its side
     numbers: bool
+
+const
+  lkGrey* {.deprecated: "it is called lkGray since 0.3.3".} = lkGray
+    ## The name of `lkGray` until 0.3.2.
+  lkColour* {.deprecated: "it is called lkColor since 0.3.3".} = lkColor
+    ## The name of `lkColor` until 0.3.2.
 
 proc drawOptions*(memory = false; numbers = true; style = true; sel = -1; jumps = true; ghosts = true;
                   arrows = true; notes = false; tap = false; look = lkShade;
@@ -302,7 +308,7 @@ proc byte(x: float): int =
     elif x > 0.0: result = int(x)
 
 proc tinted(v, tint: int): string =
-  ## A brightness as a colour: grey, or the red, green or blue it stands for.
+  ## A brightness as a color: gray, or the red, green or blue it stands for.
   case tint
   of 0: result = rgb(v, 0, 0)
   of 1: result = rgb(0, v, 0)
@@ -336,7 +342,7 @@ proc goes(o: DrawOptions; k: int; where: string): string =
 proc headAndTail*(n, edge: int; between: seq[int] = @[]): seq[int] =
   ## Which steps of an axis of `n` to draw: the first `edge`, the last `edge`, and the ones
   ## named `between` them, in order. For the `keep` of the options: a drawing leaves a gap
-  ## with dots wherever two steps it draws are not neighbours.
+  ## with dots wherever two steps it draws are not neighbors.
   ##
   ## ```nim
   ## import narry/draw
@@ -399,7 +405,7 @@ proc runsText(steps: seq[int]): string =
     result.add parts[k]
 
 proc edgeOfRun(steps: seq[int]; j: int): bool =
-  ## Whether the drawn step `j` is the first or the last of a run of neighbours.
+  ## Whether the drawn step `j` is the first or the last of a run of neighbors.
   result = j == 0 or j == steps.len - 1 or steps[j] != steps[j - 1] + 1 or steps[j + 1] != steps[j] + 1
 
 # ---- The memory
@@ -477,7 +483,7 @@ proc drawMemory(d: var Drawing; s: Strided; o: DrawOptions; lo, hi: float; notes
 
 proc plan(s: Strided; o: DrawOptions; avail: int): Plan =
   let n = s.shape.len
-  let pixel = o.look == lkColour and n >= 1 and s.shape[n - 1] >= 3
+  let pixel = o.look == lkColor and n >= 1 and s.shape[n - 1] >= 3
   var g = if pixel: n - 1 else: n
   let last = g                       # one past the last axis laid out
   if g > 4: g = 4
@@ -516,7 +522,7 @@ proc plan(s: Strided; o: DrawOptions; avail: int): Plan =
   result.inner = if t >= 20: t - 2 elif t >= 8: t - 1 else: t   # small tiles touch: a picture stays whole
   result.numbers = t >= 20 and not pixel and o.numbers
 
-proc drawGrid(d: var Drawing; s: Strided; o: DrawOptions; lo, hi: float; x0, avail: int; centre: bool;
+proc drawGrid(d: var Drawing; s: Strided; o: DrawOptions; lo, hi: float; x0, avail: int; center: bool;
               notes: var seq[string]): int =
   ## The array as its shape says, from `x0`, in at most `avail` units. Returns the width it took.
   let n = s.shape.len
@@ -528,7 +534,7 @@ proc drawGrid(d: var Drawing; s: Strided; o: DrawOptions; lo, hi: float; x0, ava
   let axRows = p.first + g - 2
   let axGrids = p.first + g - 3
   let axLines = p.first + g - 4
-  let pixel = o.look == lkColour and n >= 1 and s.shape[n - 1] >= 3
+  let pixel = o.look == lkColor and n >= 1 and s.shape[n - 1] >= 3
   let xs = places(p.cs, p.t)
   let ys = places(p.rs, p.t)
   let colsCut = p.cs.len < p.cols
@@ -537,14 +543,14 @@ proc drawGrid(d: var Drawing; s: Strided; o: DrawOptions; lo, hi: float; x0, ava
   let gridH = p.rs.len * p.t + gaps(p.rs) * gapWidth + (if colsCut: 10 else: 0)
   let across = p.perLine * gridW + (p.perLine - 1) * gap
   var left = x0 + padLeft
-  if centre and avail - padLeft > across: left = left + (avail - padLeft - across) div 2
+  if center and avail - padLeft > across: left = left + (avail - padLeft - across) div 2
   let padTop = if arrows and g >= 1: 16 elif d.height == 0: 1 else: 0    # 1: the edge of a tile is not cut
   let caption = if g >= 3: 13 else: 0
   let heading = if g >= 4: 15 else: 0
   let gridLines = if g == 3: (p.gs.len + p.perLine - 1) div p.perLine else: p.ls.len
   let lineH = heading + caption + gridH + 8
   let top = d.height + padTop
-  # the last two axes, as arrows in the colours of their jumps, on the first grid
+  # the last two axes, as arrows in the colors of their jumps, on the first grid
   if arrows and g >= 1 and p.cs.len > 0:
     let class = "ax" & $(axCols mod 3)
     let y = top - 7                    # over the names of the grids, when there are any
@@ -614,7 +620,7 @@ proc drawGrid(d: var Drawing; s: Strided; o: DrawOptions; lo, hi: float; x0, ava
             for k in 0 ..< n:
               if s.strides[k] == 0 and index[k] > 0: ghost = true
           case o.look
-          of lkColour:
+          of lkColor:
             if pixel:
               let step = s.strides[n - 1]
               if where + 2 * step >= 0 and where + 2 * step < m:
@@ -624,7 +630,7 @@ proc drawGrid(d: var Drawing; s: Strided; o: DrawOptions; lo, hi: float; x0, ava
             else:
               let v = byte(number(s.memory, where))
               d.parts.add "<rect class=\"px\" fill=\"" & rgb(v, v, v) & "\"" & box & tap & "/>"
-          of lkGrey:
+          of lkGray:
             let v = byte(number(s.memory, where))
             let tint = if o.tintByGrid: grid else: o.tint
             d.parts.add "<rect class=\"px\" fill=\"" & tinted(v, tint) & "\"" & box & tap & "/>"
@@ -642,7 +648,7 @@ proc drawGrid(d: var Drawing; s: Strided; o: DrawOptions; lo, hi: float; x0, ava
               $(p.inner + 2) & "\" height=\"" & $(p.inner + 2) & "\"/>"
   d.height = top + gridLines * lineH - 6
   if g < 2: d.height = max(d.height, top + pitch)
-  result = padLeft + (if centre: max(across, 0) + (left - x0 - padLeft) else: across)
+  result = padLeft + (if center: max(across, 0) + (left - x0 - padLeft) else: across)
   # in words: which axis went where, and what was left out
   if g >= 2: notes.add goes(o, axRows, "down") & ", " & goes(o, axCols, "across")
   elif g == 1: notes.add goes(o, axCols, "across")
@@ -655,7 +661,7 @@ proc drawGrid(d: var Drawing; s: Strided; o: DrawOptions; lo, hi: float; x0, ava
   if p.gs.len < p.grids: d.musts.add axisName(o, axGrids) & ": " & runsText(p.gs) & " of " & $p.grids & " are drawn"
   if rowsCut: d.musts.add axisName(o, axRows) & ": " & runsText(p.rs) & " of " & $p.rows & " are drawn"
   if colsCut: d.musts.add axisName(o, axCols) & ": " & runsText(p.cs) & " of " & $p.cols & " are drawn"
-  if ghostly: notes.add "a tile in dashes is a ghost: it is not in memory, a stride of 0 reads its neighbour again"
+  if ghostly: notes.add "a tile in dashes is a ghost: it is not in memory, a stride of 0 reads its neighbor again"
 
 proc addLines(notes: var seq[string]; s: string) =
   var line = ""
@@ -687,13 +693,13 @@ proc writeNotes(d: var Drawing; notes: seq[string]; w = drawingWidth) =
       d.text(margin, d.height + 11, line)
       d.height += 14
 
-# ---- The colours
+# ---- The colors
 
 proc drawCss*(): string =
   ## The CSS of a drawing: the rules of its classes, written on variables. A site puts it in
   ## its stylesheet once, draws with `style = false`, and sets the variables on `.arr`:
   ## `--arr-paper`, `--arr-ink`, `--arr-muted`, `--arr-line`, `--arr-faint`, `--arr-shade` (the
-  ## colour a tile takes as its number grows), `--arr-mark` (the marked tile), `--arr-ax0`,
+  ## color a tile takes as its number grows), `--arr-mark` (the marked tile), `--arr-ax0`,
   ## `--arr-ax1`, `--arr-ax2` (the axes; `--arr-ax0-text` for their words, when the page wants
   ## them darker), `--arr-mono` and `--arr-sans` (the typefaces).
   ##
@@ -742,7 +748,7 @@ proc drawCss*(): string =
     if strong: result.add ".arr .t" & $i & " text { fill: var(--arr-paper); }\n"
 
 proc palette(): string =
-  ## The colours of a drawing that stands alone, light and dark.
+  ## The colors of a drawing that stands alone, light and dark.
   result = ".arr.alone { --arr-paper: #ffffff; --arr-ink: #1d2126; --arr-muted: #5f6975; --arr-line: #98a1ad; " &
     "--arr-faint: #b9c0c9; --arr-shade: #2a6fb0; --arr-mark: #e0a100; --arr-ax0: #7a3cc4; --arr-ax1: #1f6fb5; " &
     "--arr-ax2: #1c7c46; }\n" &
@@ -796,7 +802,7 @@ proc draw*(s: Strided; options: DrawOptions): string =
   ## `notes = true` writes under it which axis went where; `mark` marks items (`itemsReadBy`
   ## lists the ones a view reads); `edge = 3` draws a long axis as three steps at each end;
   ## `header = false`, `arrows = false` and `numbers = false` leave a part out; `style = false`
-  ## is for a page that has the colours (`drawCss`). The rarer options are fields of
+  ## is for a page that has the colors (`drawCss`). The rarer options are fields of
   ## `drawOptions`, given whole: `draw(a, options)`.
   ##
   ## ```nim
@@ -885,7 +891,7 @@ proc findFrom(s, sub: string; start: int): int =
     i = i + 1
 
 proc withoutStyle*(svg: string): string =
-  ## A drawing without the colours it carries, for a page that has them (`drawCss`): what
+  ## A drawing without the colors it carries, for a page that has them (`drawCss`): what
   ## `style = false` would have drawn. A page that shows the code of its drawings uses it, so
   ## that the code can be the plain `draw(a)`.
   ##

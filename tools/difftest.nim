@@ -136,7 +136,7 @@ proc selfTest*(): int =
   check(parseReference(text & "surprise 1\n").problems.len == 1, "an unknown line is reported", result)
   check(parseReference(text & "case broken\nout float64 2 : 0000000000000000\n").problems.len == 1,
         "a wrong number of elements is reported", result)
-  # a case with several answers, and the distance between two answers of an optimiser
+  # a case with several answers, and the distance between two answers of an optimizer
   let fit = parseReference("narry-reference 1\nscikit-learn 0\nfunction fit\ncase tiny\narg seed int 1\n" &
     "answer coef float64 2 : 4000000000000000 3ff0000000000000\nanswer steps int64 - : 7\nanswer stop str slope\nend\n")
   check(fit.problems.len == 0 and fit.cases.len == 1 and fit.scikitLearn == "0", "a case with several answers is read", result)

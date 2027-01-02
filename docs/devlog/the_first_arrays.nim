@@ -225,14 +225,14 @@ to a(1) after the execution of this formula is equivalent to a reference to a(3)
 execution of this formula."
 """, nkReference, "Fortran, the preliminary report, 1954")
 
-let turned = (1 .. 7).toSeq.mapIt(relabelled(7, 3, it))
+let turned = (1 .. 7).toSeq.mapIt(relabeled(7, 3, it))
 
 nbText: &"""
 Nothing moves in memory: the same seven numbers answer to new subscripts. The toy's
-`relabelled` says which old element a new subscript means, and for the report's example it
+`relabeled` says which old element a new subscript means, and for the report's example it
 gives {turned}, as the report lists them.
 
-""" & part("fortran1956.nim", "proc relabelled") & """
+""" & part("fortran1956.nim", "proc relabeled") & """
 
 The purpose was practical: to work on a matrix too big for memory a few rows at a time, with
 the same formulas. Backus wrote in 1978 that Relabel was the one thing they dropped that might

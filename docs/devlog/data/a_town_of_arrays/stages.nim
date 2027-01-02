@@ -15,14 +15,14 @@ const trades* = [
         code: "let post = rng.choice(posts * posts,\n  p = (free / total).reshape([-1]))", hour: 13.0, snowing: 0.0),
   Stage(title: "Houses: one matrix product", who: "Five patterns of a house. One product makes each of them larger or smaller and turns it, for all its copies at once.",
         code: "let placed = (\n  corners[newaxis, _, _] *\n  t.size[_, newaxis, newaxis]) ∙\n  turn +\n  t.at[_, newaxis, _]", hour: 13.0, snowing: 0.0),
-  Stage(title: "Paths: the smallest of eight neighbours", who: "Every place asks its eight neighbours how long the walk to church is, and keeps the smallest answer, until nothing changes. From every place on one red line the walk takes equally long. Where many people pass, there is a path.",
+  Stage(title: "Paths: the smallest of eight neighbors", who: "Every place asks its eight neighbors how long the walk to church is, and keeps the smallest answer, until nothing changes. From every place on one red line the walk takes equally long. Where many people pass, there is a path.",
         code: "ways = stack(around) + step\n\nlet sooner =\n  minimum(time, min(ways, 0))", hour: 13.0, snowing: 0.0),
   Stage(title: "Firs: 190 draws at once", who: "A second table of waves says where firs are likely, so they stand in groups.",
         code: "let at = rng.choice(posts * posts,\n  [many], replace = false,\n  p = p / sum(p))", hour: 13.0, snowing: 0.0),
   Stage(title: "Lamps: broadcasting, and a sum", who: "Every face of the town is put beside every lamp. Each lamp gives light, less the farther it is, and the sum is how bright the face is.",
         code: "let apart = at[_, newaxis, _] -\n  sources[newaxis, _, _]\n\nsum(strength /\n  (sum(apart ^ 2, 2) + 0.0012), 1)", hour: 19.0, snowing: 0.0),
-  Stage(title: "Snow: a comparison, and a mix of two colours", who: "`up` says how much a face looks up. Snow stays on roofs and meadows, not on walls.",
-        code: "var cover = clip(amount -\n  1.55 * (1.0 - up), 0.0, 1.0)\n\npaint = paint * (1.0 - cover) +\n  p.colour(snow) * cover", hour: 19.0, snowing: 1.0)]
+  Stage(title: "Snow: a comparison, and a mix of two colors", who: "`up` says how much a face looks up. Snow stays on roofs and meadows, not on walls.",
+        code: "var cover = clip(amount -\n  1.55 * (1.0 - up), 0.0, 1.0)\n\npaint = paint * (1.0 - cover) +\n  p.color(snow) * cover", hour: 19.0, snowing: 1.0)]
 
 proc gone(t: Things): Things {.raises: ArrayError.} = Things(at: t.at, size: 0.0 * t.size, angle: t.angle)
 
@@ -41,14 +41,14 @@ proc bands*(time: Array): Array {.raises: ArrayError.} =
   clip(1.6 - abs(remainder(time, 0.4) - 0.2) * 12.0, 0.0, 1.0) * 0.8
 
 proc shown*(t: Town; s: Scene; p: Palette; stage: int): Array {.raises: ArrayError.} =
-  ## The colours of a stage, with the numbers that the step works with painted on the land.
+  ## The colors of a stage, with the numbers that the step works with painted on the land.
   result = lit(t, s, p, trades[stage].hour, trades[stage].snowing)
   if stage == 1: result = marked(result, sqrt(t.wish / max(t.wish)), p)
   if stage == 3: result = marked(result, where((t.walks.time < 1.5) and not t.land.water, bands(t.walks.time), 0.0) * (1.0 - t.trodden), p)
 
 proc inWords*(shown: proc (code: string): string): string =
   ## What the second figure says before its script runs, or without it. The script takes each step's words and code from here, so the code
-  ## keeps the colours it was given when the page was built.
+  ## keeps the colors it was given when the page was built.
   result = "<ol>"
   for s in trades: result.add "<li><p class=\"app-note\"><b>" & s.title & ".</b> " & s.who.replace("`up`", "<code>up</code>") & "</p>" & shown(s.code) & "</li>"
   result.add "</ol>"

@@ -79,7 +79,7 @@ proc foldPlan*(w: var Walk; a: CpuArray; reduced: seq[bool]; gather: bool; g: va
       os[axis] = step
       step = step * a.shape[axis]
     k = k + 1
-  # neighbours that continue each other, in the array and in the answer, become one run
+  # neighbors that continue each other, in the array and in the answer, become one run
   var lens: seq[int] = @[]
   var sis: seq[int] = @[]
   var sos: seq[int] = @[]

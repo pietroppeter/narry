@@ -170,7 +170,7 @@ type
     ## `arrayNamespaceInfo()` gives one. It holds nothing.
 
   NamespaceCapabilities* = object
-    ## What of the standard's optional behaviour the library has. (What a backend can do is
+    ## What of the standard's optional behavior the library has. (What a backend can do is
     ## another matter: `has(backend, capability)`.)
     booleanIndexing*: bool
       ## Whether an array of bools can be an index. It can on every backend, though one that records has to
@@ -201,7 +201,7 @@ proc arrayNamespaceInfo*(): NamespaceInfo =
   result = NamespaceInfo()
 
 proc capabilities*(info: NamespaceInfo): NamespaceCapabilities =
-  ## What of the standard's optional behaviour the library has: the standard's `capabilities`.
+  ## What of the standard's optional behavior the library has: the standard's `capabilities`.
   ##
   ## ```nim
   ## let can = arrayNamespaceInfo().capabilities

@@ -12,10 +12,10 @@ echo shape(prices), " ", dtype(prices), " ", backend(prices)
 echo ndim(prices), " ", size(prices)
 
 # ---- type
-proc centred(x: Array): Array {.raises: ArrayError.} =
+proc centered(x: Array): Array {.raises: ArrayError.} =
   x - mean(x)
 
 let halves: Array = asarray([0.5, 1.0, 1.5])
 let small: Array = asarray([1, 2, 6], dtFloat32)
 for x in [halves, small]:
-  echo centred(x), " ", dtype(x)
+  echo centered(x), " ", dtype(x)

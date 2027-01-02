@@ -23,7 +23,7 @@
 ##   rounds the same way, is the same to the bit: `randomSample`, `rand`, `uniform`,
 ##   `randint`, `permutation`, `shuffle`, `choice`;
 ## - `standardNormal`, `randn`, `normal` and `exponential` go through a logarithm, which
-##   the maths library of each target rounds in its own way: the same draws, and numbers
+##   the math library of each target rounds in its own way: the same draws, and numbers
 ##   within 4 units in the last place of NumPy's, 2 for `exponential` (decisions 0009 and
 ##   0041). Compiled to C on the machine the values were stored on, they are the same bits.
 ##
@@ -368,7 +368,7 @@ proc standardNormal*(rng: RandomState): float =
   ## NumPy's `standard_normal`. Without a size, one float. NumPy's legacy way: a point drawn
   ## in a circle gives two numbers, and the second is kept for the next call, whatever is
   ## drawn in between. The same draws as NumPy; the numbers go through a logarithm, so they
-  ## are NumPy's to the bit where the program uses the same maths library as NumPy (C on
+  ## are NumPy's to the bit where the program uses the same math library as NumPy (C on
   ## Linux), and within 4 units in the last place elsewhere.
   ##
   ## ```nim

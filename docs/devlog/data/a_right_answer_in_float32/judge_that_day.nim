@@ -1,6 +1,6 @@
 ## What a right answer in float32 is (decision 0117): the numbers to ask a function for, how far an answer is from the right
 ## one, and how far it may be. The numbers are taken from all 4,294,967,296 float32 there are, one in every so many, with all the
-## neighbours of the places where functions go wrong. The right answer is the CPU backend's in float64, which the referee compares with NumPy's.
+## neighbors of the places where functions go wrong. The right answer is the CPU backend's in float64, which the referee compares with NumPy's.
 ##
 ## It knows no GPU and opens no file, and compiles on the three targets, as the referee does.
 import narry
@@ -8,7 +8,7 @@ import narry
 include narry/compat/canfail
 
 type
-  Judgement* = object
+  Judgment* = object
     ## What was found over many answers.
     worst*: float         ## the distance of the worst one, in units in the last place
     at*, atToo*: float    ## where (and the second argument there)
@@ -70,7 +70,7 @@ const places = [0x00000000'u32, 0x00800000'u32, 0x34000000'u32, 0x3e800000'u32, 
   ## Where functions change their way or go wrong: 0, the smallest normal number, 1/4, 1/2, 1, 2, quarter turns, where e^x overflows.
 
 proc numbers*(every: uint32; around: int): seq[float] =
-  ## One in `every` of all the float32, from 0 up and then the negative ones, and `around` neighbours on each side of the places.
+  ## One in `every` of all the float32, from 0 up and then the negative ones, and `around` neighbors on each side of the places.
   result = @[]
   var b = 0'u32
   while b <= 0xffffffff'u32 - every:
@@ -133,8 +133,8 @@ proc right*(op: BinaryOp; x, y: seq[float]): seq[float] {.canFail.} =
     result = values(astype(binary(op, astype(column(x), dtFloat32), astype(column(y), dtFloat32)), dtFloat64)).f
   else: result = values(astype(binary(op, column(x), column(y)), dtFloat64)).f
 
-proc newJudgement*(): Judgement =
-  result = Judgement(everyday: 0.0, worst: 0.0, at: 0.0, atToo: 0.0, total: 0.0, judged: 0, odd: 0, oddWrong: 0, oddAt: 0.0, oddAtToo: 0.0, oddGot: 0.0,
+proc newJudgment*(): Judgment =
+  result = Judgment(everyday: 0.0, worst: 0.0, at: 0.0, atToo: 0.0, total: 0.0, judged: 0, odd: 0, oddWrong: 0, oddAt: 0.0, oddAtToo: 0.0, oddGot: 0.0,
                      tiny: 0, tinyLost: 0, zeros: 0, zerosWrong: 0)
 
 proc isNan(x: float): bool = x != x
@@ -143,7 +143,7 @@ proc isTiny(x: float): bool = x != 0.0 and x < powers[23] and x > -powers[23]
 
 proc isEveryday(x: float): bool = (x >= 0.001 and x <= 100.0) or (x <= -0.001 and x >= -100.0)
 
-proc judge*(j: var Judgement; got, want, x, y: float; loose = false) =
+proc judge*(j: var Judgment; got, want, x, y: float; loose = false) =
   ## One answer: `want` is the right one, in float64, and x and y what was asked (y is 1 for a function of one number). `loose` measures
   ## with the largest of the three numbers, for a sum whose parts may cancel (`isLoose`).
   let big = powers[powers.len - 1] - powers[powers.len - 1 - 25]       # from here on, the nearest float32 is infinite

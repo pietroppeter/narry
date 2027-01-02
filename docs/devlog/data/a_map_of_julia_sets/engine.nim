@@ -1,7 +1,7 @@
 ## Makes and paints the pictures of the explorer: on the GPU with deep.wgsl and paint.wgsl, or, in a browser that gives a page no GPU,
 ## with the same loops in Nim. A picture is made in strips, so the page can go on between them, and give up one nobody waits for any more.
 import std/[asyncjs, dom, jsffi]
-import digits, deep, colours
+import digits, deep, colors
 
 type
   Numbers {.importjs: "Float32Array".} = ref object
@@ -43,7 +43,7 @@ proc whenLost(d: JsObject; f: proc ()) {.importjs: "#.lost.then(#)".}
 
 const
   kernelText = staticRead("deep.wgsl")
-  painterText = withColours(staticRead("paint.wgsl"))
+  painterText = withColors(staticRead("paint.wgsl"))
 
 proc openEngine*(whenGone: proc ()): Future[Engine] {.async.} =
   let o = await open(cstring(kernelText), cstring(painterText))
@@ -139,14 +139,14 @@ proc see*(e: Engine; p: Paths; julia: bool; x, y: Long; wide, high: int; pixel: 
 
 # ---------------------------------------------------------------------------------------------------------------- painting
 
-proc paintOn(d, format, painter: JsObject; canvas: Element; room: JsObject; w, h, shiftX, shiftY, ratio, colours: float) {.importjs: """((d, format, painter, canvas, room, w, h, x, y, ratio, colours) => {
+proc paintOn(d, format, painter: JsObject; canvas: Element; room: JsObject; w, h, shiftX, shiftY, ratio, colors: float) {.importjs: """((d, format, painter, canvas, room, w, h, x, y, ratio, colors) => {
   if (canvas.device !== d) {
     canvas.device = d;
     canvas.gpu = canvas.getContext('webgpu');
     canvas.gpu.configure({device: d, format, alphaMode: 'opaque'});
     canvas.sheet = d.createBuffer({size: 32, usage: 0x48});
   }
-  d.queue.writeBuffer(canvas.sheet, 0, new Float32Array([canvas.width, canvas.height, w, h, x, y, ratio, colours]));
+  d.queue.writeBuffer(canvas.sheet, 0, new Float32Array([canvas.width, canvas.height, w, h, x, y, ratio, colors]));
   const e = d.createCommandEncoder(), s = e.beginRenderPass({colorAttachments: [{view: canvas.gpu.getCurrentTexture().createView(), loadOp: 'clear', storeOp: 'store'}]});
   s.setPipeline(painter);
   s.setBindGroup(0, d.createBindGroup({layout: painter.getBindGroupLayout(0), entries: [canvas.sheet, room].map((buffer, binding) => ({binding, resource: {buffer}}))}));
@@ -174,7 +174,7 @@ proc paint*(e: Engine; canvas: Element; p: Picture; x, y: Long; width: float; wh
   else:
     let bytes = newBytes(4 * p.wide * p.high)
     for i in 0 ..< p.wide * p.high:
-      let c = colour(Seen(turns: p.points[4 * i], distance: p.points[4 * i + 1], ux: p.points[4 * i + 2], uy: p.points[4 * i + 3]), which)
+      let c = color(Seen(turns: p.points[4 * i], distance: p.points[4 * i + 1], ux: p.points[4 * i + 2], uy: p.points[4 * i + 3]), which)
       for k in 0 .. 2: bytes.put(4 * i + k, c[k] * 255.0)
       bytes.put(4 * i + 3, 255.0)
     drawOn(canvas, bytes, float(p.wide), float(p.high), right, down, ratio, cstring(ground(which)))

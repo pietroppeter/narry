@@ -42,7 +42,7 @@ proc render(e: Explorer) =
     $here & "</b> of " & $(rows * columns) & " points</span></p>"
   html.add "<div class=\"app-drawing\">" & picture(e.stayed, e.done, "The Mandelbrot set after " & $e.done & " turns") & "</div>"
   html.add "<p class=\"app-note\">" & e.note & "</p>"
-  html.add "<p class=\"app-where\">Centre " & short(e.view.x) & " across, " & short(e.view.y) & " up; " &
+  html.add "<p class=\"app-where\">Center " & short(e.view.x) & " across, " & short(e.view.y) & " up; " &
     short(e.view.width) & " wide.</p>"
   html.add "<div class=\"app-buttons\">" & button("out", "zoom out") & button("more", $more & " more turns") &
     button("again", "again") & "</div>"
@@ -59,7 +59,7 @@ proc press(e: Explorer; ev: MouseEvent) =
   of "more": e.limit += more; return
   of "again": e.look(e.view.x, e.view.y, e.view.width, e.limit, e.note)
   of "whole": e.look(-0.6, 0.0, 3.2, more, "The whole set. Tap the picture to look closer at a place.")
-  of "seahorses": e.look(-0.7463, 0.1102, 0.009, 5 * more, "Seahorse valley, between the heart and the disc on its left.")
+  of "seahorses": e.look(-0.7463, 0.1102, 0.009, 5 * more, "Seahorse valley, between the heart and the disk on its left.")
   of "small": e.look(-1.7575, 0.0, 0.08, 2 * more, "On the thin line to the left of the set there are small copies of it. This is the largest of them.")
   else:
     if target.attr("data-i").len == 0: return

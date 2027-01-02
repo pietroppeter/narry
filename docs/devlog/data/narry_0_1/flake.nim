@@ -9,7 +9,7 @@ const
 
 type
   Weather* = object
-    vapour*: seq[float]        ## how much water the air holds, ring after ring
+    vapor*: seq[float]        ## how much water the air holds, ring after ring
     extra*: seq[float]         ## the water that ice gets from above and below
   Flake* = object
     water*: Array              ## the water in each cell: 1 or more is ice
@@ -24,11 +24,11 @@ proc weatherOf*(name: string): Weather {.raises: ArrayError.} =
   var seed = 0
   for letter in name: seed = (seed * 31 + ord(letter)) mod 1000003
   let rng = randomState(seed)
-  result = Weather(vapour: toFloats(rng.uniform(0.36, 0.6, @[rings])),
+  result = Weather(vapor: toFloats(rng.uniform(0.36, 0.6, @[rings])),
                    extra: toFloats(rng.uniform(0.0, 0.0025, @[rings])))
 
 proc around*(x: Array): Array {.raises: ArrayError.} =
-  ## The sum of the six neighbours of every cell.
+  ## The sum of the six neighbors of every cell.
   result = roll(x, 1, 0) + roll(x, -1, 0) + roll(x, 1, 1) + roll(x, -1, 1) +
            roll(roll(x, 1, 0), -1, 1) + roll(roll(x, -1, 0), 1, 1)
 
@@ -38,7 +38,7 @@ proc seedIn*(weather: Weather; backend = defaultBackend; edge = radius): Flake {
   let row = arange(side, backend = backend).reshape(@[side, 1]) - edge
   let col = arange(side, backend = backend).reshape(@[1, side]) - edge
   let far = (abs(row) + abs(col) + abs(row + col)) / 2
-  result = Flake(water: where(far == 0, 1.0, full(@[side, side], weather.vapour[0], backend = backend)),
+  result = Flake(water: where(far == 0, 1.0, full(@[side, side], weather.vapor[0], backend = backend)),
                  far: far, edge: edge, weather: weather, steps: 0, reach: 0, done: false)
 
 proc grow*(f: var Flake) {.raises: ArrayError.} =
@@ -46,9 +46,9 @@ proc grow*(f: var Flake) {.raises: ArrayError.} =
   let ring = min(rings - 1, f.reach * rings div (f.edge - 6))
   let ice = f.water >= 1.0
   let touched = ice or around(astype(ice, dtFloat64)) > 0.0
-  let vapour = where(touched, 0.0, f.water)
-  f.water = (vapour + around(vapour) / 6.0) / 2.0 + where(touched, f.water + f.weather.extra[ring], 0.0)
-  f.water = where(f.far >= float(f.edge - 1), f.weather.vapour[ring], f.water)
+  let vapor = where(touched, 0.0, f.water)
+  f.water = (vapor + around(vapor) / 6.0) / 2.0 + where(touched, f.water + f.weather.extra[ring], 0.0)
+  f.water = where(f.far >= float(f.edge - 1), f.weather.vapor[ring], f.water)
   f.steps = f.steps + 1
   if f.steps mod 5 == 0:
     f.reach = toInt(max(where(f.water >= 1.0, f.far, 0.0)))

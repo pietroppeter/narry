@@ -27,7 +27,7 @@ NumPy decides which values narry must return. The referee is the program that co
 ## Terms
 
 - Target: a way narry's source is compiled: Nim, Nimony, JavaScript.
-- ulp, unit in the last place: the distance between two neighbouring floats.
+- ulp, unit in the last place: the distance between two neighboring floats.
 - Case: one call, its arguments and NumPy's answer.
 - Kernel: what a backend does to one number.
 

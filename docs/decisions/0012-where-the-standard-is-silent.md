@@ -7,8 +7,8 @@ date: 2026-12-24
 
 ## Context
 
-The Array API standard leaves some behaviour undefined on purpose, because the libraries it
-standardises disagree (the post
+The Array API standard leaves some behavior undefined on purpose, because the libraries it
+standardizes disagree (the post
 [The Array API standard](../devlog/the-array-api-standard/#what-is-left-out-on-purpose) lists
 them). NumPy defines all of it. Decision 0004 says NumPy decides the values; it did not say
 whether NumPy also decides where the standard chose silence. Three gaps cannot stay open in

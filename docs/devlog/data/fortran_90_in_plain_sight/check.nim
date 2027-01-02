@@ -1,5 +1,5 @@
 ## Compares narry with gfortran: every example, then the Ising cube after 1, 2, 20, 21 and
-## 200 turns, spin counts and pairs of neighbours. Prints one line. targets.sh runs it on Nim, on
+## 200 turns, spin counts and pairs of neighbors. Prints one line. targets.sh runs it on Nim, on
 ## JavaScript and on Nimony; the post runs it when the page is built.
 import std/strutils
 when defined(nimony): import std/syncio

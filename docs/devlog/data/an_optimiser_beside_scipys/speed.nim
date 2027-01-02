@@ -1,4 +1,4 @@
-## What a step of the optimiser costs, without the function it walks down, and the same walk on the backend that
+## What a step of the optimizer costs, without the function it walks down, and the same walk on the backend that
 ## records. Prints lines `name | number | microseconds a step`; measure.sh runs it on C and on JavaScript.
 import std/strutils
 import narry

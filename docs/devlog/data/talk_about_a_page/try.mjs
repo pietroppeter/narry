@@ -150,7 +150,7 @@ await page.evaluate(() => { window.endless = true; }); await page.tap(does('talk
 assert.equal(await page.textContent(does('talk')), 'Talk'); await page.tap(does('talk')); await rest(60);
 assert.match(await said(), /Listening/); assert.equal(await page.textContent(does('talk')), 'Stop'); await page.evaluate(() => { window.endless = false; });
 await page.tap(does('talk')); await rest(150);
-// a recogniser that stays silent is replaced once
+// a recognizer that stays silent is replaced once
 const count0 = await page.evaluate(() => { window.mute = true; return window.voices.length; }); await page.tap(does('talk')); await rest(200);
 await page.evaluate(() => { window.mute = false; }); await rest(4300);
 assert.equal(await page.evaluate(() => window.voices.length), count0 + 2); assert.match(await said(), /Listening/);

@@ -138,7 +138,7 @@ nbText: &"""
 
 The page [Nim 2 and Nimony](../two-compilers/) has {findings.len} differences, and most are not debts: two compilers may differ,
 and a program can live with it. One comes here when it costs us code or a trap, and a change there would
-remove it. Code ported from another project, such as NumPy's random numbers, is not a debt either: it is where it should be, with its licence.
+remove it. Code ported from another project, such as NumPy's random numbers, is not a debt either: it is where it should be, with its license.
 
 ## Keeping this page
 

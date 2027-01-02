@@ -1,10 +1,10 @@
-## The two pictures of the post *An optimiser beside SciPy's*: a curve and, under it, a row for each place where a search
-## looked, the first at the top. SVG text in the page's own colours (the classes of `.arr`, docs/theme.nim).
+## The two pictures of the post *An optimizer beside SciPy's*: a curve and, under it, a row for each place where a search
+## looked, the first at the top. SVG text in the page's own colors (the classes of `.arr`, docs/theme.nim).
 import std/[strutils, math]
 
 type Looks* = object
   name*: string
-  colour*: int                 ## which of the drawing's colours
+  color*: int                 ## which of the drawing's colors
   places*: seq[float]
 
 const
@@ -46,7 +46,7 @@ proc looksPicture*(f: proc (x: float): float; first, last, low, up, empty: float
   parts.add "<path fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"1.5\" d=\"" & path & "\"/>"
   var at = bottom + 10.0
   for s in sets:
-    parts.add "<g class=\"ax" & $s.colour & "\">" & text(wide - right, at, "axlab", "end", s.name)
+    parts.add "<g class=\"ax" & $s.color & "\">" & text(wide - right, at, "axlab", "end", s.name)
     at += 12.0
     for i, p in s.places:
       parts.add text(left - 8.0, at + 3.5, "lab", "end", $(i + 1))

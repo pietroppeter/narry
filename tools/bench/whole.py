@@ -22,7 +22,7 @@ work = root / "build" / "whole"
 options = argparse.ArgumentParser()
 options.add_argument("--label", default="")
 options.add_argument("--passes", type=int, default=5)
-options.add_argument("--programs", default="planets,bell,standardise,chances,clusters,over,orders,life,learn,product,solve,spectrogram,fit,pca")
+options.add_argument("--programs", default="planets,bell,standardize,chances,clusters,over,orders,life,learn,product,solve,spectrogram,fit,pca")
 options.add_argument("--ways", default="")
 options.add_argument("--without", default="")
 options.add_argument("--gpu", action="store_true")

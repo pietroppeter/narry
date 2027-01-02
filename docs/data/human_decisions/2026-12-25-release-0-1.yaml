@@ -135,8 +135,8 @@
 - at: 2026-12-25 19:01
   phase: 6
   about: posts
-  context: "He was not sure of his selection of favourite articles in the release post and asked which ones Claude would highlight. Of six named, he liked three."
-  decision: "Three of Claude's picks go under his own list, marked as Claude's: the optimiser beside SciPy's, the proofs that run, the line that learns."
+  context: "He was not sure of his selection of favorite articles in the release post and asked which ones Claude would highlight. Of six named, he liked three."
+  decision: "Three of Claude's picks go under his own list, marked as Claude's: the optimizer beside SciPy's, the proofs that run, the line that learns."
   kind: review
   weight: chose
 - at: 2026-12-25 23:21

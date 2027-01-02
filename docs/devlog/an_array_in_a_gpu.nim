@@ -72,7 +72,7 @@ let table = readFile(here / "first.txt").splitLines
 let faster = time("mac", "exp(x)", 10_000_000, cpu) / time("mac", "exp(x)", 10_000_000, there)
 
 nbText: &"""
-A graphics card, a GPU, was made to compute the colour of millions of points on a screen at once. It does so with thousands of small workers, and what they compute need not be a colour. Since today narry can hand them its arrays:
+A graphics card, a GPU, was made to compute the color of millions of points on a screen at once. It does so with thousands of small workers, and what they compute need not be a color. Since today narry can hand them its arrays:
 a *backend* is the part of narry that holds an array's numbers and computes with them, and with `backend = bkGpu` the numbers live in the GPU's memory and are computed there. One source works on a Mac and on Linux, on Nim 2 and on Nimony, the new Nim compiler.
 
 What came out:
@@ -225,11 +225,11 @@ proc chart(): string =
   for (n, words) in [(100, "100"), (1000, "1,000"), (10_000, "10,000"), (100_000, "0.1 M"), (1_000_000, "1 M"), (10_000_000, "10 M")]:
     result.add &"""<text x="{one(px(float(n)))}" y="{one(bottom + 16)}" text-anchor="middle" font-size="10">{words}</text>"""
   var y = bottom + 38
-  for (way, words, colour, dash) in [(cpu, "the processor, one core", "var(--primary)", ""), (there, "GPU, one wait", "var(--secondary)", ""),
+  for (way, words, color, dash) in [(cpu, "the processor, one core", "var(--primary)", ""), (there, "GPU, one wait", "var(--secondary)", ""),
                                      (many, "GPU, one wait for 64 operations", "var(--success)", ""), (copied, "GPU, the numbers copied there and back", "var(--secondary)", "4 4")]:
     var points: seq[string]
     for n in lengths: points.add one(px(float(n))) & "," & one(py(time("mac", "exp(x)", n, way)))
-    let line = "stroke=\"" & colour & "\" stroke-width=\"2.5\" fill=\"none\"" & (if dash.len > 0: " stroke-dasharray=\"" & dash & "\"" else: "")
+    let line = "stroke=\"" & color & "\" stroke-width=\"2.5\" fill=\"none\"" & (if dash.len > 0: " stroke-dasharray=\"" & dash & "\"" else: "")
     result.add "<polyline points=\"" & points.join(" ") & "\" " & line & "/>"
     result.add &"""<line x1="{one(left)}" x2="{one(left + 26)}" y1="{one(y - 4)}" y2="{one(y - 4)}" {line}/><text x="{one(left + 34)}" y="{one(y)}" font-size="11">{words}</text>"""
     y += 18

@@ -26,7 +26,7 @@ A logistic regression written with narry will be compared with scikit-learn's. s
 
 - Loss: how badly some coefficients explain the rows; a fit makes it small.
 - `alpha`: the strength of the penalty for large coefficients.
-- `tol`: the optimiser stops when no slope is larger.
+- `tol`: the optimizer stops when no slope is larger.
 
 ## Not known
 
@@ -38,5 +38,5 @@ A logistic regression written with narry will be compared with scikit-learn's. s
 
 - `machines.py`, `machines.json`, `walk.nim`, here
 - [Decision 0067](https://pietroppeter.github.io/narry/decisions/)
-- [How an optimiser stops](https://pietroppeter.github.io/narry/devlog/how-an-optimiser-stops/)
+- [How an optimizer stops](https://pietroppeter.github.io/narry/devlog/how-an-optimiser-stops/)
 - [LogisticRegression](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html)

@@ -1,8 +1,8 @@
 ## Draws a small line chart as SVG text, for the timings of the post *Are smaller strides
 ## faster?*: named places along the bottom, evenly spaced, and one line for each series,
-## with a square at every measurement and the series named under the chart in its colour.
-## It names no colour: it uses the classes of the drawings of an array (`.arr`, and `.ax0`,
-## `.ax1`, `.ax2` for the three colours, in docs/theme.nim).
+## with a square at every measurement and the series named under the chart in its color.
+## It names no color: it uses the classes of the drawings of an array (`.arr`, and `.ax0`,
+## `.ax1`, `.ax2` for the three colors, in docs/theme.nim).
 
 type Series* = object
   name*: string

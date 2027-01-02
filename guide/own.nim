@@ -3,7 +3,7 @@ import std/math
 import narry
 
 # ---- vectorize
-proc fare(km: float): float =          # a taxi: 4 to start, then cheaper after ten kilometres
+proc fare(km: float): float =          # a taxi: 4 to start, then cheaper after ten kilometers
   if km <= 0: 0.0
   elif km <= 10: 4 + 1.5 * km
   else: 19 + 1.1 * (km - 10)

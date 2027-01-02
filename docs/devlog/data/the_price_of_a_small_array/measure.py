@@ -129,7 +129,7 @@ for turn in range(12):
 
 
 def instructions(program):
-    """Instructions of the processor for one addition: a count, which no neighbour disturbs."""
+    """Instructions of the processor for one addition: a count, which no neighbor disturbs."""
     out = subprocess.run(["valgrind", "--tool=callgrind", f"--callgrind-out-file={work}/{program}.cg",
                           str(work / program)], capture_output=True, text=True, check=True)
     return round(int(re.search(r"refs:\s+([\d,]+)", out.stderr)[1].replace(",", "")) / (50 * 20_000))

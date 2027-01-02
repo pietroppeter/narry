@@ -58,7 +58,7 @@ With a side of 1024 it takes **{ns("byColumns", "1024")} ns**, {int(round(t("byC
 
 ## The memory
 
-A processor does not fetch one number from memory. It fetches a **line** of eight neighbours, and keeps the last lines it used close by, in its **cache**. A row lies in memory in one piece, so eight of its numbers come with one fetch. In a column each number is on a line of its own.
+A processor does not fetch one number from memory. It fetches a **line** of eight neighbors, and keeps the last lines it used close by, in its **cache**. A row lies in memory in one piece, so eight of its numbers come with one fetch. In a column each number is on a line of its own.
 
 Here is a small product to step through. Its lines have 4 numbers, and its cache has room for 10 lines. Press **play**, then try the other two ways.
 """
@@ -179,15 +179,15 @@ A program can ask the processor before it calls a kernel. So the program needs n
 """
 
 nbSvg(ladder(@[
-  Bar(name: "the definition", ns: t("byColumns"), colour: "--neutral-5"),
-  Bar(name: "by rows", ns: t("byRows"), colour: "--neutral-5"),
-  Bar(name: "narry today", ns: t("ours"), colour: "--primary"),
-  Bar(name: "blocks and copies, 2 at a time", ns: t("blocksOfTwo"), colour: "--secondary"),
-  Bar(name: "4 at a time", ns: t("blocksOfFour"), colour: "--secondary"),
-  Bar(name: "8 at a time", ns: t("blocksOfEight"), colour: "--secondary"),
-  Bar(name: "8 at a time, one rounding", ns: t("fusedEight"), colour: "--warning"),
-  Bar(name: "Arraymancer, 8 at a time, one rounding", ns: t("laserEight"), colour: "--neutral-7"),
-  Bar(name: "NumPy (OpenBLAS)", ns: t("numpy"), colour: "--neutral-7")],
+  Bar(name: "the definition", ns: t("byColumns"), color: "--neutral-5"),
+  Bar(name: "by rows", ns: t("byRows"), color: "--neutral-5"),
+  Bar(name: "narry today", ns: t("ours"), color: "--primary"),
+  Bar(name: "blocks and copies, 2 at a time", ns: t("blocksOfTwo"), color: "--secondary"),
+  Bar(name: "4 at a time", ns: t("blocksOfFour"), color: "--secondary"),
+  Bar(name: "8 at a time", ns: t("blocksOfEight"), color: "--secondary"),
+  Bar(name: "8 at a time, one rounding", ns: t("fusedEight"), color: "--warning"),
+  Bar(name: "Arraymancer, 8 at a time, one rounding", ns: t("laserEight"), color: "--neutral-7"),
+  Bar(name: "NumPy (OpenBLAS)", ns: t("numpy"), color: "--neutral-7")],
   "Nanoseconds for a multiplication, for nine ways to multiply two tables of side 1000"),
   "**Nanoseconds for one multiplication and its addition, side 1000, one thread.** The blue bars give the same bits as ours. The yellow one does not.")
 

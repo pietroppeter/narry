@@ -8,7 +8,7 @@ const { chromium } = require('playwright');
   p.on('pageerror', e => console.log('ERROR ' + e.message));
   await p.route('**/*', r => r.fulfill({ contentType: 'text/html', body: `<style>canvas { display: block; width: 100%; aspect-ratio: 3 / 2 } [hidden] { display: none }</style>
     <body><style>html { --secondary: #0E6E9E; --primary: #8E3A93; --photo-light: #fff }</style><div class="app" data-app="line"></div><div class="app" data-app="twice"></div>` }));
-  // this Chromium cannot show a canvas that a GPU paints (one filled with a single colour stays empty too), so the shader paints a
+  // this Chromium cannot show a canvas that a GPU paints (one filled with a single color stays empty too), so the shader paints a
   // texture of the same size, which `shown` reads back and puts on the canvas
   await p.addInitScript(() => {
     const plain = HTMLCanvasElement.prototype.getContext;

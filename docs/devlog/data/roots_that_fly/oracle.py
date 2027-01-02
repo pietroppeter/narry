@@ -22,7 +22,7 @@ def roots(c):
 
 starts = {
     "oneToTwenty": coefficients([mpf(k) for k in range(1, 21)]),
-    "centred": coefficients([mpf(k) - mpf(21) / 2 for k in range(1, 21)]),
+    "centered": coefficients([mpf(k) - mpf(21) / 2 for k in range(1, 21)]),
     "circle": [mpf(1)] + [mpf(0)] * 19 + [mpf(-1)],
 }
 

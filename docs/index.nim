@@ -43,7 +43,7 @@ proc light(t: sink Tabella): Tabella =
     columnLabelsBorderBottomColor = "transparent")
 
 proc against(t: sink Tabella; column: string; time: tuple[times, numpy: seq[string]]): Tabella =
-  ## Colours a column by how many times faster or slower than NumPy each of its times is, on as many cores.
+  ## Colors a column by how many times faster or slower than NumPy each of its times is, on as many cores.
   result = t
   for i, ms in time.times:
     if ms.len > 0: result = result.tabStyle(style.fill(tint(parseFloat(ms) / parseFloat(time.numpy[i]))), loc.body(cols = [column], rows = [i]))
@@ -81,13 +81,13 @@ Runs with Nim 2 (to C and to JavaScript), with [Nimony](https://github.com/nim-l
   Tile(name: "modes", title: "You cannot hear the shape of a drum", href: d & "two-drums-that-sound-the-same/", moves: true,
        what: "Two drums of different shapes that make the same sound. Hit them on the page and listen."),
   Tile(name: "guns", title: "The Game of Life on a GPU", href: d & "the-game-of-life-on-a-gpu/", moves: true,
-       what: "The same game on 600,000 cells, where all of them ask their neighbours at the same moment. Draw on it."),
+       what: "The same game on 600,000 cells, where all of them ask their neighbors at the same moment. Draw on it."),
   Tile(name: "ball", title: "Rays through a glass ball", href: d & "rays-through-a-glass-ball/", moves: true,
        what: "Why does a ball of glass turn the world upside down? Follow the light, and go around it with a finger."),
   Tile(name: "iverson", title: "Iverson's examples, run again", href: d & "iversons-examples-run-again/",
        what: "In 1979 Kenneth Iverson hoped that others would try his examples in other languages. Here are twenty-four of them."),
   Tile(name: "shader", title: "What is a shader?", href: d & "what-is-a-shader/", moves: true,
-       what: "A function that is told where a pixel is and answers with its colour. Type one, and your graphics card paints it."),
+       what: "A function that is told where a pixel is and answers with its color. Type one, and your graphics card paints it."),
   Tile(name: "line", title: "Watch a line learn to separate points", href: d & "watch-a-line-learn/", moves: true,
        what: "Put points on the page, and a line learns to part them, one small step at a time."),
   Tile(name: "mandelbrot", title: "The Mandelbrot set without a loop", href: d & "a-mandelbrot-set-broadcast/", moves: true,
@@ -96,7 +96,7 @@ Runs with Nim 2 (to C and to JavaScript), with [Nimony](https://github.com/nim-l
        what: "How people have drawn an array and its memory, and the same pictures made in Nim. Three of them answer when pressed."),
   Tile(name: "valley", title: "A valley drawn with distances", href: d & "drawing-with-distances/", moves: true,
        what: "A snowy valley to walk around in. There is no model of it anywhere: one function says how far things are."),
-  Tile(name: "stars", title: "Recognising a song, the way Shazam does", href: d & "name-that-tune/", moves: true,
+  Tile(name: "stars", title: "Recognizing a song, the way Shazam does", href: d & "name-that-tune/", moves: true,
        what: "A few seconds of an old song under noise, and a program that says which one. It keeps the brightest points, like stars."),
   Tile(name: "crystal", title: "How snow crystals grow", href: d & "how-snow-crystals-grow/", moves: true,
        what: "It grows from one tile of ice, by a few rules. Grow one of your own on the page."),
@@ -113,7 +113,7 @@ Runs with Nim 2 (to C and to JavaScript), with [Nimony](https://github.com/nim-l
   Tile(name: "globe", title: "What happens in a snow globe", href: d & "what-happens-in-a-snow-globe/", moves: true,
        what: "Shake it: every flake is a row of a table, pushed by the water. On a phone it feels how you hold it."),
   Tile(name: "ladybird", title: "Why so many dimensions?", href: d & "why-many-dimensions/", moves: true,
-       what: "A grey picture has two axes, colour adds a third, a film a fourth. Press each one and see what it is for."),
+       what: "A gray picture has two axes, color adds a third, a film a fourth. Press each one and see what it is for."),
   Tile(name: "few", title: "Decomposing a picture", href: d & "a-picture-in-few-numbers/", moves: true,
        what: "Every picture is a sum of simple ones, a column times a row each. Add them one at a time until you see the lighthouse."),
   Tile(name: "numpy", title: "How NumPy started", href: d & "how-numpy-started/",
@@ -127,7 +127,7 @@ Runs with Nim 2 (to C and to JavaScript), with [Nimony](https://github.com/nim-l
   Tile(name: "flakes", title: "What is the sound of snow?", href: d & "what-is-the-sound-of-snow/", moves: true,
        what: "It squeaks, it rings and it hushes. Three old studies done again with arrays, and you can listen to each."),
   Tile(name: "heal", title: "Healing a picture", href: d & "heal-a-picture/", moves: true,
-       what: "Lose nine pixels in ten and get most of the picture back: each missing one becomes the mean of its neighbours."),
+       what: "Lose nine pixels in ten and get most of the picture back: each missing one becomes the mean of its neighbors."),
   Tile(name: "strides", title: "Are smaller strides faster?", href: d & "are-smaller-strides-faster/",
        what: "The same numbers added by rows and by columns. Which is faster depends on how many there are."),
   Tile(name: "playground", title: "A playground in Python", href: d & "a-playground-in-python/", moves: true,
@@ -158,7 +158,7 @@ nbToc(tfolded = true)
 nbText: """
 ## What are arrays?
 
-An array is a grid of numbers, all of one type. With one dimension it is a vector, such as a sound. With two it is a matrix, or a grey picture. With more it is often called a tensor: a film, or the
+An array is a grid of numbers, all of one type. With one dimension it is a vector, such as a sound. With two it is a matrix, or a gray picture. With more it is often called a tensor: a film, or the
 temperature everywhere in a room.
 
 Most of scientific computing stands on them. Equations, simulations, pictures and machine learning all come down to grids of numbers, and `a + b` adds two whole grids at once, which computers do fast.
@@ -221,7 +221,7 @@ nbText: """
 `draw` can show the memory too, with each stride as an arrow:
 """
 
-nbFigure "Twelve numbers in memory, and the table they make. One row down is a jump of 4 numbers, one column to the right a jump of 1. Each arrow in the memory has the colour of its arrow beside the table.":
+nbFigure "Twelve numbers in memory, and the table they make. One row down is a jump of 4 numbers, one column to the right a jump of 1. Each arrow in the memory has the color of its arrow beside the table.":
   draw(small, memory = true)
 
 nbText: """
@@ -264,11 +264,11 @@ Every array has the same type, `Array`. What it holds and where its numbers live
 """
 
 nbCode:
-  proc centred(x: Array): Array =
+  proc centered(x: Array): Array =
     x - mean(x)
 
   let ages = asarray([1.0, 2.0, 6.0])
-  echo centred(ages)
+  echo centered(ages)
   echo dtype(ages), " ", backend(ages)
 
 nbText: """
@@ -412,7 +412,7 @@ let speedTable = tabella(speeds):
   light()
   against("narry", (speeds.mapIt(it.narry), speeds.mapIt(it.numpy)))
   lineBefore("numpyFour")
-  tabSourceNote colourKey()
+  tabSourceNote colorKey()
 nbTable speedTable
 
 nbText: """
@@ -433,7 +433,7 @@ let tensorRows = @[
           productFour: middle("plain four fused", "product"), formulaFour: middle("plain four", "bell")),
   Tensors(way: "Alone, one loop", formula: middle("plain fused", "bell"), formulaFour: middle("plain four fused", "bell"))]   # only Arraymancer by itself can be asked for that
 proc besideNumpy(own: seq[string]): tuple[times, numpy: seq[string]] =
-  ## The column of a program, whose first row is NumPy: that one gets no colour.
+  ## The column of a program, whose first row is NumPy: that one gets no color.
   (@[""] & own[1 .. ^1], own.mapIt(own[0]))
 let tensorTable = tabella(tensorRows):
   colsLabel {"way": "", "product": "Product", "formula": "Formula", "productFour": "Product", "formulaFour": "Formula"}
@@ -446,7 +446,7 @@ let tensorTable = tabella(tensorRows):
   against("productFour", besideNumpy(tensorRows.mapIt(it.productFour)))
   against("formulaFour", besideNumpy(tensorRows.mapIt(it.formulaFour)))
   lineBefore("productFour")
-  tabSourceNote colourKey()
+  tabSourceNote colorKey()
 nbTable tensorTable
 
 nbText: """

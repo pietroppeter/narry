@@ -1,5 +1,5 @@
 ## The two pictures of the post *A logistic regression like scikit-learn's*: small pictures of 8 by 8 squares, as SVG text in the page's
-## own colours (the classes of `.arr`, docs/theme.nim).
+## own colors (the classes of `.arr`, docs/theme.nim).
 import std/strutils
 
 const
@@ -12,7 +12,7 @@ func text(x, y: float; class, anchor, s: string): string =
   "<text class=\"" & class & "\" x=\"" & n(x) & "\" y=\"" & n(y) & "\" text-anchor=\"" & anchor & "\">" & s & "</text>"
 
 proc squares(x, y: float; numbers: seq[float]; largest: float; above, below: string): string =
-  ## 64 numbers as 8 rows of squares: the farther from 0, the stronger the colour, `above` 0 one and `below` 0 the other.
+  ## 64 numbers as 8 rows of squares: the farther from 0, the stronger the color, `above` 0 one and `below` 0 the other.
   result = "<rect fill=\"var(--neutral-1)\" x=\"" & n(x) & "\" y=\"" & n(y) & "\" width=\"" & n(side) & "\" height=\"" & n(side) & "\"/>"
   for i, v in numbers:
     let strength = abs(v) / largest

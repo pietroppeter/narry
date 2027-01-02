@@ -1,0 +1,20 @@
+# American spelling, for the words and for the names that a program types.
+- at: 2027-01-02 08:46
+  phase: 7
+  about: framework
+  context: "The pages were in British spelling. In a list of what was open before the announcement, one line asked whether that stays."
+  decision: "American spelling everywhere: it is more international now, and he is more used to it."
+  kind: rule
+  weight: own
+  toward: familiar
+  record: 0151
+  source: 7rxVBapV6hhGJQZkVJmagi
+- at: 2027-01-02 08:53
+  phase: 7
+  about: drawing
+  context: "Four names that a program types were British: one argument and one list in narry/picture, released the day before, and two looks in narry/draw."
+  decision: "They change too, in the next release. The old ones still work with a warning, except the argument."
+  kind: design
+  weight: ok
+  record: 0151
+  source: 7rxVBapV6hhGJQZkVJmagi

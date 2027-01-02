@@ -157,7 +157,7 @@ Claude Code, a coding agent, asked for the file more than every AI search bot an
 The study quotes Google's John Mueller, who calls the file "a temporary crutch, perhaps to
 Coding tools that read documentation are the readers we have in mind.
 
-Two neighbours of the idea are worth knowing:
+Two neighbors of the idea are worth knowing:
 
 - **Asking for Markdown.** Cloudflare can answer a request that says `Accept: text/markdown`
   with the page converted to Markdown. It is done by the server, for sites behind Cloudflare.
