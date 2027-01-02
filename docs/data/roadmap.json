@@ -2237,7 +2237,7 @@
           "gives": "American spelling, in what a program types too.",
           "what": "Pietro chose American spelling for the whole of narry (decision 0151), and for the names that programs type, in this release. It comes one day after narry/picture, so that few programs hold the old names. Pietro publishes it.",
           "done_when": "0.3.3 installs with nimble and with uv, lengi finds nothing, and the pages Effort and Weight have its row.",
-          "status": "started",
+          "status": "done",
           "owner": "Switch narry to American spelling",
           "post": "narry-0-3",
           "pr": 538

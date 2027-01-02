@@ -1,12 +1,12 @@
 {
  "about": "Written by tools/weigh.nim: what somebody downloads, in bytes.",
- "weighed": "2027-01-01",
+ "weighed": "2027-01-02",
  "releases": [
   {
    "version": "0.1.0",
    "pip": null,
    "date": "2026-12-25",
-   "nimble": 5666086,
+   "nimble": 5668315,
    "installed": 668989,
    "history": 7164841,
    "files": 18718120,
@@ -21,7 +21,7 @@
    "version": "0.1.1",
    "pip": null,
    "date": "2026-12-25",
-   "nimble": 10041067,
+   "nimble": 10056460,
    "installed": 669661,
    "history": 7351206,
    "files": 19256112,
@@ -36,7 +36,7 @@
    "version": "0.1.2",
    "pip": null,
    "date": "2026-12-25",
-   "nimble": 10273690,
+   "nimble": 10289993,
    "installed": 708917,
    "history": 7549309,
    "files": 19963624,
@@ -51,7 +51,7 @@
    "version": "0.2.0",
    "pip": null,
    "date": "2026-12-26",
-   "nimble": 16087973,
+   "nimble": 16106721,
    "installed": 959781,
    "history": 12466004,
    "files": 30717054,
@@ -69,7 +69,7 @@
     1047355
    ],
    "date": "2026-12-27",
-   "nimble": 21464910,
+   "nimble": 21524276,
    "installed": 1135646,
    "history": 15200823,
    "files": 34408814,
@@ -88,7 +88,7 @@
     1160479
    ],
    "date": "2026-12-28",
-   "nimble": 25310047,
+   "nimble": 25392950,
    "installed": 1158690,
    "history": 18770453,
    "files": 38906226,
@@ -107,7 +107,7 @@
     1160643
    ],
    "date": "2026-12-31",
-   "nimble": 27916692,
+   "nimble": 27993936,
    "installed": 1163894,
    "history": 24954784,
    "files": 40326821,
@@ -126,9 +126,9 @@
     1160618
    ],
    "date": "2027-01-01",
-   "nimble": 32528643,
+   "nimble": 32639199,
    "installed": 1193277,
-   "history": 27147937,
+   "history": 27149387,
    "files": 41391700,
    "parts": {
     "rest": 1607865,
@@ -137,30 +137,49 @@
     "answers": 18871912,
     "library": 1192776
    }
+  },
+  {
+   "version": "0.3.3",
+   "pip": [
+    717142,
+    1160615
+   ],
+   "date": "2027-01-02",
+   "nimble": 33873817,
+   "installed": 1193549,
+   "history": 30120727,
+   "files": 41467568,
+   "parts": {
+    "rest": 1621245,
+    "site": 17003505,
+    "media": 2777858,
+    "answers": 18871912,
+    "library": 1193048
+   }
   }
  ],
  "main": {
-  "date": "2027-01-01",
-  "nimble": 33021657,
-  "installed": 1193277,
-  "history": 27150627,
-  "files": 41392725,
+  "date": "2027-01-02",
+  "nimble": 33873817,
+  "installed": 1193549,
+  "history": 30255584,
+  "files": 41467568,
   "parts": {
-   "rest": 1607993,
-   "site": 16976501,
-   "media": 2743543,
+   "rest": 1621245,
+   "site": 17003505,
+   "media": 2777858,
    "answers": 18871912,
-   "library": 1192776
+   "library": 1193048
   }
  },
- "clone": 28644170,
+ "clone": 31350462,
  "home": {
-  "bytes": 1551742,
+  "bytes": 1523205,
   "files": 68
  },
  "media": {
-  "bytes": 64080285,
-  "files": 114
+  "bytes": 71201488,
+  "files": 127
  },
- "site": 213165600
+ "site": 213330133
 }
