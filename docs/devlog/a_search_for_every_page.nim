@@ -84,6 +84,7 @@ When no page has a word, the search counts how many letters must be added, remov
 
 - `browser.mjs`, the program that took the picture, makes its searches at 390 pixels of width, as on a phone. It also tries the keys (`/` opens the window, the arrows go through the results, Enter opens one, Escape closes it) and the buttons. For three searches, in the light and in the dark mode, it checks that no result is wider than the window. We run it by hand, after a change to the search.
 - The bar has five icons now. They stand a little closer together on a phone, so that the longest name of a page, *Nim 2 and Nimony*, still fits beside them at that width. `browser.mjs` checks this too.
+- The first version broke the figures of a page that move or answer a press, such as the band of squares on the home page, once the search was opened. The search and the figures are Nim programs compiled to JavaScript, and both put functions with the same names on the page. Now the search keeps its names to itself, and `browser.mjs` checks that it replaces none.
 - Not tried: a real phone. The window is made so that the keyboard of an iPhone comes up by itself, and nobody has seen it do so yet.
 - Not tried: [Pagefind](https://github.com/Pagefind/pagefind), a search made for sites like this one. We wrote our own because this site already has interactive figures written in Nim and compiled to JavaScript. A search written the same way needs no tool that the site does not use already. We cannot say which of the two finds better.
 """
