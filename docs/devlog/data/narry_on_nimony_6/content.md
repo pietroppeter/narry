@@ -13,7 +13,7 @@ Nimony 6.0.0, the first stable release of the new Nim compiler (29 December 2026
 
 ## Facts
 
-- The announcement promises that code that compiles with 6.0.0 keeps compiling with the releases of the 6 line. So the pin becomes a release of Nimony (decision 0137, proposed).
+- The announcement promises that code that compiles with 6.0.0 keeps compiling with the releases of the 6 line. So the pin becomes a release of Nimony (decision 0137).
 - narry relies on the inside of Nimony in two places, which can still change: it reads the count of owners from memory, and its plugins use the compiler's modules.
 - The changelog names fourteen changes in the language that can make Nimony refuse a program. None asked for a change in narry.
 - The programs that show where Nim 2 and Nimony differ give the same answers; in two, a line number in an error moved. The workarounds stay.

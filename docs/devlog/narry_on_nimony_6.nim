@@ -56,7 +56,7 @@ Until 6.0.0, any commit of Nimony could refuse a program that the commit before 
 about every three months. Nimony still accepts some programs by mistake. When a correction makes it refuse such a program, the project will first give warnings and time to change the code.
 
 For narry this changes what the pin is. Until now we moved the pin to the newest commit that worked, with every release of narry and at the start of each large part of the work. From now on the pin is a release of Nimony, and it moves when Nimony has a new release, or sooner if narry waits for a correction
-([decision 0137](../../decisions/), which waits for Pietro's approval). Somebody who reads that narry was tested with Nimony 6.0.0 can download the same compiler.
+([decision 0137](../../decisions/), which Pietro accepted on 2 January 2027). Somebody who reads that narry was tested with Nimony 6.0.0 can download the same compiler.
 
 We do not read the promise as covering the inside of the compiler, and narry relies on it in two places. The first is the count of the variables that refer to an array. When nothing else needs an array, narry can write a result over its numbers in place of asking for new memory, and the count is a part of how it decides. Nimony has no public procedure for
 this, so narry reads the count from memory. The second is narry's plugins, small programs that Nimony runs while it compiles: they use the compiler's own modules. Both the place of the count and those modules can still change, so we run all the tests again at each release of Nimony.
@@ -159,7 +159,7 @@ built from the commit we expect. Where the script finds no such download for the
 ## What this changes for narry
 
 - `reference/PIN` names Nimony 6.0.0 (commit `a02d1c5`), and the release of narry after 0.3.0 will come out with it.
-- The pin is a release of Nimony from now on. This is decision 0137, still a proposal.
+- The pin is a release of Nimony from now on. This is decision 0137, which Pietro accepted on 2 January 2027.
 - GitHub's machines run the tests without a C compiler too, at each change of the library: `NIMONY_COMMAND=n sh tools/nimonytest.sh`.
 - The page [Nim 2 and Nimony](../../two-compilers/), which lists the differences, has a new row on building without a C compiler, and a corrected one on Nimony's JavaScript and WebAssembly. The page [Upstream debt](../../upstream/) has a new line on the macro that stops Nimony when it compiles for a web page.
 - `tools/nimony.sh` puts the pinned Nimony on a machine in seconds.
