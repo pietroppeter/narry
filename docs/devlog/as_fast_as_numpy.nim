@@ -79,7 +79,7 @@ for n in threeSizes:
   nbSvg(tiles(run, n), &"**{items(n)} items**: {run.count(n, vFaster)} faster, {run.count(n, vEven)} even, {run.count(n, vSlower)} slower.")
 nbHowMade: """
 Each operation falls in a column by its time over NumPy's: a column is a factor of the square root of two, and the first and the last hold everything beyond them. The
-colour says faster, even or slower, so a column at the edge of "even" can hold two colours.
+color says faster, even or slower, so a column at the edge of "even" can hold two colors.
 """ & codeOf("docs/benchmarks.nim", "tiles")
 
 nbText: """
@@ -107,7 +107,7 @@ narry builds the first two out of several other operations. Each step makes an a
 
 **Tables with short rows.** `sum(t, axis = 1)` on rows of ten is {gain("reductions", "sum(t, axis = 1)")} times faster, `max(t, axis = 0)` {gain("reductions", "max(t, axis = 0)")} times. In NumPy a row of ten
 costs {short(tried("masks numpy", "rows of 10"))} ns an item to sum and a row of a thousand {short(tried("masks numpy", "rows of 1000"))}: it starts its loop again for each row, and a short row does not pay for the start. This is probably also why
-*standardise* and *distances*, two of the whole formulas we timed, which work on rows of ten, are {gain("formulas", "standardise")} and {gain("formulas", "distances")} times faster.
+*standardize* and *distances*, two of the whole formulas we timed, which work on rows of ten, are {gain("formulas", "standardize")} and {gain("formulas", "distances")} times faster.
 
 **Picking with a mask.** `a[m]` is {gain("picking", "a[m]")} times faster. A processor guesses which way each test will go and works ahead; a wrong guess costs it the work. With a mask that has no pattern NumPy
 takes {short(tried("masks numpy", "no pattern"))} ns an item, with one that repeats {short(tried("masks numpy", "a pattern"))}. narry takes {short(tried("masks narry", "no pattern"))} and {short(tried("masks narry", "a pattern"))}: its loop has [no test to guess](../every-loop-over-plain-rows/).
@@ -177,7 +177,7 @@ Apart from those above, five of the slowest beside NumPy are written with other 
 
 - `repeat(a, 3)`, {r("making", "repeat(a, 3)")} times: it writes a list of three million positions, one by one, and then picks.
 - `all(yes)`, {r("reductions", "all(yes)")} times: it looks at each item, where NumPy looks at many at once. Both take little: {t("nim", "reductions", "all(yes)")} ns an item against {t("numpy", "reductions", "all(yes)")}.
-- `round(s)`, {r("elementwise", "round(s)")} times: NumPy's rule, to the even neighbour, written with tests, where newer processors have an instruction.
+- `round(s)`, {r("elementwise", "round(s)")} times: NumPy's rule, to the even neighbor, written with tests, where newer processors have an instruction.
 - `arange(n)`, {r("making", "arange(n)")} times: the numbers are made as a list and then copied into the array.
 - `nonzero(m)`, {r("picking", "nonzero(m)")} times: it makes every position, then picks those where the mask is true.
 

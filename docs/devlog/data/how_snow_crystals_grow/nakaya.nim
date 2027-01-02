@@ -1,6 +1,6 @@
 ## Draws the diagram that Ukichiro Nakaya made in the 1930s, as Kenneth Libbrecht's review of 2005 tells it (its figure 2):
-## which kind of crystal grows at which temperature and with how much vapour in the air. The curve is computed here with
-## narry: how much more vapour the air over supercooled water holds than ice can stand (Magnus's formulas, as the
+## which kind of crystal grows at which temperature and with how much vapor in the air. The curve is computed here with
+## narry: how much more vapor the air over supercooled water holds than ice can stand (Magnus's formulas, as the
 ## World Meteorological Organization gives them). The places of the kinds are read off the review's words, not measured.
 import std/[strutils, math]
 import narry
@@ -8,14 +8,14 @@ import narry
 const
   (left, top, wide, tall) = (34.0, 16.0, 300.0, 230.0)
   coldest = -35.0
-  most = 0.32             ## grams of vapour in a cubic metre of air, over what ice can stand
+  most = 0.32             ## grams of vapor in a cubic meter of air, over what ice can stand
 
 func d1(x: float): string = formatFloat(x, ffDecimal, 1)
 func across(celsius: float): float = left + celsius / coldest * wide
 func up(excess: float): float = top + tall - excess / most * tall
 
 proc excessOverWater*(celsius: Array): Array {.raises: ArrayError.} =
-  ## Grams of vapour in a cubic metre of air that is saturated over liquid water, beyond what is saturated over ice.
+  ## Grams of vapor in a cubic meter of air that is saturated over liquid water, beyond what is saturated over ice.
   let overWater = 611.2 * exp(17.62 * celsius / (243.12 + celsius))      # pascals
   let overIce = 611.2 * exp(22.46 * celsius / (272.62 + celsius))
   result = (overWater - overIce) / (461.5 * (celsius + 273.15)) * 1000.0
@@ -42,7 +42,7 @@ func column(x, y, w, h: float): string =
   "<rect class=\"kind\" x=\"" & d1(x - w / 2) & "\" y=\"" & d1(y - h / 2) & "\" width=\"" & d1(w) & "\" height=\"" & d1(h) & "\"/>"
 
 proc nakayaDiagram*(): string {.raises: ArrayError.} =
-  result = "<svg class=\"snow chart\" viewBox=\"0 0 340 296\" role=\"img\" aria-label=\"Nakaya's diagram: the kind of snow crystal by temperature and vapour\">"
+  result = "<svg class=\"snow chart\" viewBox=\"0 0 340 296\" role=\"img\" aria-label=\"Nakaya's diagram: the kind of snow crystal by temperature and vapor\">"
   # the four bands of temperature
   for (warm, cold, name) in [(0.0, -3.5, "plates"), (-3.5, -10.0, "columns"), (-10.0, -22.0, "plates"), (-22.0, -35.0, "columns, plates")]:
     result.add "<rect class=\"band" & (if name.startsWith("columns"): " other" else: "") & "\" x=\"" & d1(across(warm)) & "\" y=\"" & d1(top) & "\" width=\"" &
@@ -55,7 +55,7 @@ proc nakayaDiagram*(): string {.raises: ArrayError.} =
   for i in 0 ..< xs.len: curve.add (if i == 0: "M" else: "L") & d1(across(xs[i])) & " " & d1(up(ys[i]))
   result.add "<path class=\"curve\" d=\"" & curve & "\"/>"
   result.add "<text class=\"note\" x=\"" & d1(across(-24)) & "\" y=\"" & d1(up(0.185)) & "\">in a cloud</text>"
-  # the kinds: simple at the bottom, more elaborate with more vapour
+  # the kinds: simple at the bottom, more elaborate with more vapor
   result.add plate(across(-1.8), up(0.03), 6) & star(across(-1.8), up(0.1), 7, true)
   result.add column(across(-6.5), up(0.03), 6, 11) & column(across(-6.5), up(0.11), 4, 16) & column(across(-6.5), up(0.2), 1.5, 24)
   result.add plate(across(-16), up(0.03), 7) & plate(across(-13.5), up(0.1), 9) & star(across(-18.5), up(0.1), 9) &
@@ -70,4 +70,4 @@ proc nakayaDiagram*(): string {.raises: ArrayError.} =
   result.add "<text x=\"" & d1(left + wide / 2) & "\" y=\"" & d1(top + tall + 28) & "\" text-anchor=\"middle\">temperature, °C</text>"
   for excess in [0.0, 0.1, 0.2, 0.3]:
     result.add "<text x=\"" & d1(left - 5) & "\" y=\"" & d1(up(excess) + 3.5) & "\" text-anchor=\"end\">" & d1(excess) & "</text>"
-  result.add "<text transform=\"translate(9 " & d1(top + tall / 2) & ") rotate(-90)\" text-anchor=\"middle\">more vapour, g/m³</text></svg>"
+  result.add "<text transform=\"translate(9 " & d1(top + tall / 2) & ") rotate(-90)\" text-anchor=\"middle\">more vapor, g/m³</text></svg>"

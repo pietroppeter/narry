@@ -5,7 +5,7 @@
 import narry
 
 type Window* = object
-  ## A piece of the plane: its centre, its width, and how many points it is sampled at.
+  ## A piece of the plane: its center, its width, and how many points it is sampled at.
   x*, y*, width*: float
   rows*, columns*: int
 

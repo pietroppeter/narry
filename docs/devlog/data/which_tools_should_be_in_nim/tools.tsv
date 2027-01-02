@@ -7,7 +7,7 @@ tools/skillexamples.nim	checks	nim	stays	runs the examples of the guide for agen
 tools/links.nim	checks	nim	stays	finds links that lead nowhere
 tools/agentfiles.nim	checks	nim	stays	checks the files that agents read
 tools/humandecisions.nim	checks	nim	stays	reads the log of Pietro's decisions and checks each entry
-tools/drift.nim	checks	nim	stays	finds HTML and colours typed into a page
+tools/drift.nim	checks	nim	stays	finds HTML and colors typed into a page
 tools/stage.nim	checks	nim	stays	writes a new repository that starts from this one's framework
 tools/stagetest.sh	checks	reason	stays	writes such a repository and runs its checks
 tools/bigfiles.py	checks	convenience	now	fails when a file over 1 MB is not on the list of exceptions

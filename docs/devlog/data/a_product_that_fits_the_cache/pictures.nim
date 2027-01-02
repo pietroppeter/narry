@@ -1,5 +1,5 @@
 ## The other two pictures of the post *A matrix product that fits the cache*: how a copy puts numbers in the order in which
-## they are read, and the times as bars. SVG text in the page's own colours (docs/theme.nim).
+## they are read, and the times as bars. SVG text in the page's own colors (docs/theme.nim).
 import std/strutils
 
 func n(x: float): string = formatFloat(x, ffDecimal, 1)
@@ -34,7 +34,7 @@ proc packing*(): string =
 type Bar* = object
   name*: string
   ns*: float
-  colour*: string         ## a token of the look
+  color*: string         ## a token of the look
 
 proc ladder*(bars: seq[Bar]; label: string): string =
   ## A bar for each way, as long as its time.
@@ -44,6 +44,6 @@ proc ladder*(bars: seq[Bar]; label: string): string =
   var y = 12.0
   for b in bars:
     parts.add text("lab", 0, y, "start", b.name) & text("lab", 340, y, "end", formatFloat(b.ns, ffDecimal, 3))
-    parts.add "<rect fill=\"var(" & b.colour & ")\" x=\"0\" y=\"" & n(y + 4) & "\" width=\"" & n(max(b.ns / most * 340, 1)) & "\" height=\"11\"/>"
+    parts.add "<rect fill=\"var(" & b.color & ")\" x=\"0\" y=\"" & n(y + 4) & "\" width=\"" & n(max(b.ns / most * 340, 1)) & "\" height=\"11\"/>"
     y += 32
   svg(y - 10, label, parts)

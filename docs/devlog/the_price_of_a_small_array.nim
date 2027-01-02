@@ -98,7 +98,7 @@ nbText: """
 ## The question
 
 Most of what is written about fast arrays is about large ones. But a point is three numbers, a
-colour is three or four, and a row of a small table is ten. A program that works on such things one
+color is three or four, and a row of a small table is ten. A program that works on such things one
 at a time calls the library thousands of times, and each call adds almost nothing. It is not a
 detail: [How NumPy started](../how-numpy-started/) tells how numarray, an array library from before NumPy, was fast on large arrays
 and slow on small ones. SciPy never moved to it, also because numarray lacked the C interface that SciPy used.
@@ -216,7 +216,7 @@ const rungs = [
 proc ladderChart(target, where: string): string =
   var bars: seq[Bar]
   for k, (key, name) in rungs:
-    bars.add Bar(name: name, value: rung(target, key), colour: (if key == "library": 2 elif key in ["copies", "walk"]: 0 else: 1))
+    bars.add Bar(name: name, value: rung(target, key), color: (if key == "library": 2 elif key in ["copies", "walk"]: 0 else: 1))
   barChart(bars, "nanoseconds for one a + b, ten float64, " & where,
     "Bar chart: the time of adding ten numbers, from the loop by hand to narry, one piece more at each bar, " & where)
 
@@ -341,12 +341,12 @@ else: walk2(w, reordered(a.shape, order), ...)
 """
 
 nbSvg(barChart(@[
-  Bar(name: "browser, today", value: webToday, colour: 0),
-  Bar(name: "browser, with the patch", value: webCheaper, colour: 2),
-  Bar(name: "C, today", value: cToday, colour: 0),
-  Bar(name: "C, with the patch", value: cCheaper, colour: 2),
-  Bar(name: "C by Nimony, today", value: nyToday, colour: 0),
-  Bar(name: "C by Nimony, with the patch", value: nyCheaper, colour: 2)],
+  Bar(name: "browser, today", value: webToday, color: 0),
+  Bar(name: "browser, with the patch", value: webCheaper, color: 2),
+  Bar(name: "C, today", value: cToday, color: 0),
+  Bar(name: "C, with the patch", value: cCheaper, color: 2),
+  Bar(name: "C by Nimony, today", value: nyToday, color: 0),
+  Bar(name: "C by Nimony, with the patch", value: nyCheaper, color: 2)],
   "nanoseconds for one a + b, ten float64",
   "Bar chart: one addition of ten numbers in a browser, on C and on C by Nimony, today and with the patch"),
   &"**The patch.** In a browser one addition goes from {ns(webToday)} to {ns(webCheaper)} ns. On C, where copying was a smaller part of the time, from {ns(cToday)} to {ns(cCheaper)}, and `a + b` asks for {cheaperPieces} pieces instead of {pieces(\"a + b\")}.")
@@ -366,10 +366,10 @@ four axes. In the second, the `Array` and the backend's array are also **one obj
 """
 
 nbSvg(barChart(@[
-  Bar(name: "as today: six pieces", value: rung("c", "backend"), colour: 0),
-  Bar(name: "shape and strides inside: four pieces", value: rung("c", "shape_inside"), colour: 2),
-  Bar(name: "and one object: three pieces", value: rung("c", "one_object"), colour: 2),
-  Bar(name: "C++'s xarray, for comparison", value: num(m["cpp"]["xarray"]["10"]), colour: 1)],
+  Bar(name: "as today: six pieces", value: rung("c", "backend"), color: 0),
+  Bar(name: "shape and strides inside: four pieces", value: rung("c", "shape_inside"), color: 2),
+  Bar(name: "and one object: three pieces", value: rung("c", "one_object"), color: 2),
+  Bar(name: "C++'s xarray, for comparison", value: num(m["cpp"]["xarray"]["10"]), color: 1)],
   "nanoseconds for one a + b, ten float64, toys on C",
   "Bar chart: the toy array with six, four and three pieces of memory, beside xarray"),
   &"**Fewer pieces, on C.** The toys leave out the library's checks and its walk, so compare them with each other. Moving the shape and the strides inside is most of the gain.")

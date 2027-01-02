@@ -58,14 +58,14 @@ let tooBig = learnFrom(X, y, 20.0, 2000)
 doAssert small.steps < 20_000 and tooBig.steps == 2000
 
 nbText: """
-Give a computer some purple squares and some blue discs, and ask for a line with the squares on one side and the
-discs on the other. It starts with a wrong line. Then it moves the line a little, to where the points surprise it
+Give a computer some purple squares and some blue disks, and ask for a line with the squares on one side and the
+disks on the other. It starts with a wrong line. Then it moves the line a little, to where the points surprise it
 less, and does that again. (How a surprise is measured comes below.) Here it is, with narry, an array library for Nim, doing the arithmetic in your browser:
 """
 
 nbInteractive("learn", firstPanel(), """
-**Press learn, then tap the board while it learns.** On the black line the computer cannot say: a square and a disc are equally likely there. Beyond the dotted
-lines it is more than 90% sure, and the surer it is, the stronger the colour of the tiles. Try the button *street*, and *ring* with *bend*.
+**Press learn, then tap the board while it learns.** On the black line the computer cannot say: a square and a disk are equally likely there. Beyond the dotted
+lines it is more than 90% sure, and the surer it is, the stronger the color of the tiles. Try the button *street*, and *ring* with *bend*.
 """)
 
 nbHowMade """
@@ -74,7 +74,7 @@ nbHowMade """
 
 **2. The learning** is `learn`, explained below. While it plays, the browser calls it a few times for each frame.
 
-**3. What the line believes.** The board is cut into 20 by 20 tiles. The corners of all the tiles are one array, and one matrix product gives the score of every corner. A tile has the mean of its four corners, and the surer it is, the stronger its colour:
+**3. What the line believes.** The board is cut into 20 by 20 tiles. The corners of all the tiles are one array, and one matrix product gives the score of every corner. A tile has the mean of its four corners, and the surer it is, the stronger its color:
 """ & codeOf("board.nim", "corners", "mosaic") & """
 
 **4. The lines.** The black line is where the score is zero, the dotted ones where the chance is 9 in 10. In each tile, `level` looks for the edges whose ends lie on two sides of that number, and joins the crossings. It does not know that the line is straight, so the same code draws the ring:
@@ -131,7 +131,7 @@ nbText: &"""
 ## How a line can be surprised
 
 A line on a board is three numbers, the **weights**: one that stands alone, one for how far across a point is, one for how far up.
-Multiply the second by how far across the point is and the third by how far up, add the three, and you have a score. Zero is on the line, above zero is the discs' side, and the
+Multiply the second by how far across the point is and the third by how far up, add the three, and you have a score. Zero is on the line, above zero is the disks' side, and the
 farther from zero, the farther from the line.
 
 The score becomes a chance, between 0 and 1, through a curve shaped like an S:
@@ -139,12 +139,12 @@ The score becomes a chance, between 0 and 1, through a curve shaped like an S:
 
 nbCode:
   let score = asarray(@[-4.0, -1.0, 0.0, 1.0, 4.0])
-  echo round(1 / (1 + exp(-score)) * 100) / 100     # how sure it is of a disc
+  echo round(1 / (1 + exp(-score)) * 100) / 100     # how sure it is of a disk
 
 nbText: &"""
 (`@[...]` is a `seq`, Nim's list of any length.)
 
-Now show it the answer. A disc it had called a disc at 0.98 is no surprise. A disc at 0.02 is a big one. The **surprise** on the board is minus the
+Now show it the answer. A disk it had called a disk at 0.98 is no surprise. A disk at 0.02 is a big one. The **surprise** on the board is minus the
 logarithm of the chance it gave to what was true, averaged over the points: 0 for someone always right and certain, {f(ln(2.0), 3)} for someone
 who always says fifty-fifty. Books call it the *log loss*, and the whole thing a *logistic regression*.
 
@@ -239,8 +239,8 @@ for scale in [1.0, 10.0, 100.0]:
 nbText: &"""
 ### The unit matters too
 
-The board goes from -1 to 1 both ways, and that is a choice which made this easy. Say *across* had been measured in smaller units, as centimetres
-instead of metres. The points are the same and so is the best line, but the numbers for *across* are larger, so a small change of their weight
+The board goes from -1 to 1 both ways, and that is a choice which made this easy. Say *across* had been measured in smaller units, as centimeters
+instead of meters. The points are the same and so is the best line, but the numbers for *across* are larger, so a small change of their weight
 moves every score a lot. The valley becomes a gorge: steep across, nearly flat along. A step short
 enough not to jump the gorge is far too short to get along it. The best of five lengths, from 10 down to 0.001:
 
@@ -281,7 +281,7 @@ turn the line less than the ten times before: below, it turns by {f(looks[3].ang
 | steps | direction across the line | surprise | surprise, by the textbook |
 |---:|---:|---:|---:|
 {streetRows}
-(One detail: in their theorem a street is wide when small weights are enough to put every point clearly on its side, and the first weight, the one that stands alone, is counted too. A street far from the middle of the board needs a large first weight, so the theorem favours
+(One detail: in their theorem a street is wide when small weights are enough to put every point clearly on its side, and the first weight, the one that stands alone, is counted too. A street far from the middle of the board needs a large first weight, so the theorem favors
 streets near the middle. Our street passes close to the middle, and a search that counts the first weight gave the same angle to a tenth of a degree.)
 
 **So the points do not say how large the weights should be when the learning stops.** The rule for stopping says it, or a penalty. With the penalty scikit-learn has by default, very large weights cost more than the surprise they save. In our `gradient` it would be one more term, each weight but the first divided by the number of points. So there is a lowest place
@@ -325,7 +325,7 @@ block:
   let two = learnFrom(columns(p.xy, curved), p.kind, 1.0, 2000)
   let missed = toInt(sum((columns(p.xy, straight) ∙ one.w > 0) != (p.kind > 0)))
   nbSvg(boards([("three columns", belief(one.w, straight) & points), ("six columns", belief(two.w, curved) & points)],
-    "Two boards with a ring of squares around discs: a straight line, and a closed curve around the discs"),
+    "Two boards with a ring of squares around disks: a straight line, and a closed curve around the disks"),
     &"**The same four lines of code.** With three columns {missed} of {p.kind.shape[0]} points are on the wrong side and the tiles stay pale: it knows that it does not know. With six, none are.")
 
 nbText: &"""
@@ -366,7 +366,7 @@ nbText: &"""
 Nothing changes in `src/`, the code of the library. The lessons are filed in the steps of the [roadmap](../../roadmap/) that need them:
 
 1. **`w -= step` stops on a backend that cannot be written to**, such as the tape, and it is the first way anyone would write a step. `w = w - step` runs everywhere, and the check uses it on the tape. An
-   optimiser that should run on any backend has to be written that way. It is in the step *An optimiser*.
+   optimizer that should run on any backend has to be written that way. It is in the step *An optimizer*.
 2. **The loss needs `logaddexp`.** The textbook's formula gives `nan` in an ordinary fit. It is in the step *A logistic regression*.
 3. **Points that can be parted have no answer to compare**, unless there is a penalty. Two correct programs may differ there as much as they like. It is
    in the same step, for the choice of its tests.
@@ -389,7 +389,7 @@ Two side quests are proposed:
 - scikit-learn, [`_logistic.py`](https://github.com/scikit-learn/scikit-learn/blob/d7914e80432c3d0ae44911ab67b4aeb0e3c2d391/sklearn/linear_model/_logistic.py), for the
   default tolerance of 0.0001 and the penalty; scikit-learn {sklearnVersion}, asked for its lines (`oracle.py`).
 - Wikipedia, [*Gradient descent*](https://en.wikipedia.org/wiki/Gradient_descent), for Cauchy, and [*Logistic regression*](https://en.wikipedia.org/wiki/Logistic_regression).
-- The board owes its idea to TensorFlow's [Neural Network Playground](https://github.com/tensorflow/playground), where a network learns to colour a plane in the browser. No code
+- The board owes its idea to TensorFlow's [Neural Network Playground](https://github.com/tensorflow/playground), where a network learns to color a plane in the browser. No code
   or picture was taken from it.
 - This repository: [Two ways from here](../two-ways-from-here/), which proposed this quest, and [The same random numbers](../the-same-random-numbers/).
 """

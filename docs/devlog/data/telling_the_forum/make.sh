@@ -10,7 +10,7 @@ if [ "${2:-}" != join ]; then
   node "$here/atlas.js" "$W/atlas"
   node "$here/../../../../tools/clips/snowman.js" "$W/snowman" 600 400 48 4
 fi
-# a GIF has 256 colours: they are chosen for the whole film, and only what changes is written in each frame
+# a GIF has 256 colors: they are chosen for the whole film, and only what changes is written in each frame
 gif() { ffmpeg -v error -y -framerate $2 -i "$W/$1/%04d.$3" -vf "$4,split[a][b];[a]palettegen=max_colors=$5:stats_mode=full[p];[b][p]paletteuse=dither=$6:diff_mode=rectangle" -loop 0 "$out/$1.gif"; }
 gif flake 14 png "tpad=stop_mode=clone:stop_duration=2" 96 none &
 gif built 12 png "tpad=stop_mode=clone:stop_duration=3" 64 none &
@@ -30,6 +30,6 @@ cp "$W/home/0015.png" "$out/home-top.png"
 ffmpeg -v error -y -i "$W/home/0015.png" -i "$W/shots/home-contents.png" -filter_complex "[1]crop=iw:ih-8:0:8[c];[0][c]vstack" -frames:v 1 "$out/home-long.png"
 # the top of the page and its contents beside each other, in one picture
 ffmpeg -v error -y -i "$out/home-top.png" -i "$W/shots/home-contents.png" -filter_complex "[1]pad=iw:max(ih\,1530):0:0:color=0xf3f2ee[r];[0]pad=iw:max(ih\,1530):0:0:color=0xf3f2ee[l];[l][r]hstack" -frames:v 1 "$out/home-side-by-side.png"
-# 256 colours are enough for a picture of a page, which is then four times lighter
+# 256 colors are enough for a picture of a page, which is then four times lighter
 for k in home-top home-long home-side-by-side; do ffmpeg -v error -y -i "$out/$k.png" -vf "split[a][b];[a]palettegen=max_colors=256[p];[b][p]paletteuse=dither=sierra2_4a" "$W/$k.png"; mv "$W/$k.png" "$out/$k.png"; done
 ls -l "$out"/*.gif "$out"/*.png "$out"/*.mp4

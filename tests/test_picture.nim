@@ -124,23 +124,23 @@ proc same(a, b: seq[int]): bool =
 
 proc run() {.canFail.} =
   for backend in Backend:
-    # every number from 0 to 255, in grey, is its own grey, the first row at the top
+    # every number from 0 to 255, in gray, is its own gray, the first row at the top
     let all = reshape(arange(256, dtInt32, backend), [8, 32])
-    let grey = readBack(picture(all, greys, low = 0, high = 255))
-    assert grey.columns == 32 and grey.rows == 8 and grey.channels == 1 and same(grey.pixels, toInts(all))
-    for k in 0 ..< 256: assert grey.palette[3 * k] == k and grey.palette[3 * k + 2] == k
+    let gray = readBack(picture(all, grays, low = 0, high = 255))
+    assert gray.columns == 32 and gray.rows == 8 and gray.channels == 1 and same(gray.pixels, toInts(all))
+    for k in 0 ..< 256: assert gray.palette[3 * k] == k and gray.palette[3 * k + 2] == k
 
-    # the smallest and the largest take the first and the last colour; a view is read as it is seen
+    # the smallest and the largest take the first and the last color; a view is read as it is seen
     let table = asarray([[1, 2, 3], [4, 5, 9]], dtInt32, backend)
     let named = readBack(picture(table.T, ["#102030", "#ff8800"]))
     assert named.columns == 2 and named.rows == 3
     assert named.pixels[0] == 0 and named.pixels[5] == 255 and named.pixels[1] == 96       # (4 - 1) / 8 of 256
     assert named.palette[0] == 16 and named.palette[2] == 48 and named.palette[765] == 255 and named.palette[766] == 136
-    # what is beyond the ends takes their colours
+    # what is beyond the ends takes their colors
     assert same(readBack(picture(table, low = 2, high = 4)).pixels, @[0, 0, 128, 255, 255, 255])
     assert same(readBack(picture(asarray([5, 5], dtInt32, backend))).pixels, @[0, 0])      # nothing between smallest and largest
-    assert same(readBack(picture(table > 3, greys)).pixels, @[0, 0, 0, 255, 255, 255])
-    assert same(readBack(picture(table > 0, greys)).pixels, @[255, 255, 255, 255, 255, 255])
+    assert same(readBack(picture(table > 3, grays)).pixels, @[0, 0, 0, 255, 255, 255])
+    assert same(readBack(picture(table > 0, grays)).pixels, @[255, 255, 255, 255, 255, 255])
 
     # a square for each number
     let large = readBack(picture(table, zoom = 3))
@@ -154,7 +154,7 @@ proc run() {.canFail.} =
 
     # a NaN is transparent, an infinity is the end it is past
     let odd = asarray([0.0, 0.0 / 0.0, 1.0, 1.0 / 0.0, -1.0 / 0.0], dtFloat32, backend)
-    let holes = readBack(picture(odd, greys))
+    let holes = readBack(picture(odd, grays))
     assert holes.channels == 4 and same(holes.pixels, @[0, 0, 0, 255, 0, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0, 0, 255])
 
     assert fails(picture(table, ["red"])) and fails(picture(table, ["#12345g"])) and fails(picture(table, zoom = 0))
@@ -166,12 +166,13 @@ proc run() {.canFail.} =
   # what compresses, what does not, and what repeats from far away (more than 32768 bytes back)
   let noise = randomState(3).randint(0, 256, [150, 300])
   let twice = concat([noise, noise, zeros([40, 300], dtInt64)], axis = 0)
-  let png = picture(twice, greys, low = 0, high = 255)
+  let png = picture(twice, grays, low = 0, high = 255)
   assert same(readBack(png).pixels, toInts(twice))
   let wave = linspace(0.0, 1.0, 120)
   let rgb = stack([broadcastTo(wave, [50, 120]), broadcastTo(wave * wave, [50, 120]), randomState(4).uniform(0.0, 1.0, [50, 120])], axis = 2)
   assert same(readBack(picture(rgb)).pixels, toInts(astype(floor(rgb * 255.0 + 0.5), dtInt64)))
   assert picture(zeros([300, 300])).len < 2000
+  assert greys == grays           # its name in 0.3.2
   assert fails(picture(asarray([1 + 2'j, 2 + 0'j])))
   when not defined(js):
     assert refuses(savePicture("no such folder/a.png", wave))

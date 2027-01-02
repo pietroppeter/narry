@@ -1,7 +1,7 @@
-## A textarea with its Python in colour, for the figures where a reader types a program. A textarea has one colour for all its letters, so its own are
-## made invisible, and the same text lies under it in colours, moved along when the textarea scrolls. The caret, the selection and the keyboard are
+## A textarea with its Python in color, for the figures where a reader types a program. A textarea has one color for all its letters, so its own are
+## made invisible, and the same text lies under it in colors, moved along when the textarea scrolls. The caret, the selection and the keyboard are
 ## the browser's, as in any textarea.
-##   let paint = editor.coloured()     # once; it follows what the reader types
+##   let paint = editor.colored()     # once; it follows what the reader types
 ##   editor.value = ...; paint()       # after the page itself changes the text
 import std/dom
 import ../highlighter
@@ -9,8 +9,8 @@ import ../highlighter
 proc text(e: Element): cstring {.importjs: "#.value".}
 proc follow(under, e: Element) {.importjs: "#.style.transform = (e => 'translate(' + -e.scrollLeft + 'px, ' + -e.scrollTop + 'px)')(#)".}
 
-proc coloured*(editor: Element): proc () =
-  ## Puts the colours under a textarea, and gives what paints them again.
+proc colored*(editor: Element): proc () =
+  ## Puts the colors under a textarea, and gives what paints them again.
   let both = document.createElement("div")
   both.setAttribute("class", "app-code")
   editor.parentNode.insertBefore(both, editor)

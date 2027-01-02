@@ -77,7 +77,7 @@ if __name__ == "__main__":
     plain, _ = digits("test", SKIP, ASK, as_drawn, 1)
     confused = np.zeros((10, 10), int)
     np.add.at(confused, (right, answers), 1)
-    out = {"learnt": LEARN, "asked": ASK, "right": float((answers == right).mean()), "bands": bands, "confused": confused.tolist(),
+    out = {"learned": LEARN, "asked": ASK, "right": float((answers == right).mean()), "bands": bands, "confused": confused.tolist(),
            "oldAtHome": score(home, old.data[1200:] / 16, old.target[1200:]), "oldAbroad": score(theirs, asked, right), "oldAsDrawn": score(theirs, plain, right)}
     (here / "checked.json").write_text(json.dumps(out) + "\n")
     print(json.dumps(out, indent=1))

@@ -145,7 +145,7 @@ For `eigh` the mirrors work from both sides, so the table stays symmetric, and t
 
 ### A walk
 
-What is left is thin: it has numbers only on the diagonal and just beside it, so it is cheap to work on. A small *turn* mixes two neighbouring rows so that one number beside the diagonal becomes
+What is left is thin: it has numbers only on the diagonal and just beside it, so it is cheap to work on. A small *turn* mixes two neighboring rows so that one number beside the diagonal becomes
 zero. It makes the next one a little larger than zero, the next turn chases that, and so on down the table. After each such sweep the numbers beside the diagonal are smaller. When
 one of them is so small that it counts as nothing, the table falls in two smaller ones, and each is walked by itself.
 
@@ -153,13 +153,13 @@ The turn that takes a pair of numbers (f, g) to (r, 0) has r = √(f² + g²), `
 the table to the other, is `walkSingularValues` for `svd` and `walkEigenvalues` for `eigh`; both are in `factors.nim`, which is whole at the end of this page.
 """ & codeOf("that_day.nim", "turn", "gone") & """
 
-The vectors come from the same two steps. All the mirrors multiplied together make a first table of vectors, and each turn of the walk is used on two neighbours of those vectors too. In `svd` what is done from the left ends in `U`, and what is done from the
+The vectors come from the same two steps. All the mirrors multiplied together make a first table of vectors, and each turn of the walk is used on two neighbors of those vectors too. In `svd` what is done from the left ends in `U`, and what is done from the
 right in `Vh`.
 
 `gone` decides when a number beside the diagonal (`e`) counts as nothing, and it has two questions for a reason. With the first alone (nothing beside the largest number of the whole
-table) the walk never ended on one of the hard tables, the one whose singular values are all equal: the numbers went down to a few roundings of their neighbours
-and stayed there, above the limit. That limit, `nothing`, is very strict: an eighth of `eps`, the epsilon of `float64`, times the largest number. The second question, nothing beside its two neighbours on the diagonal, `d`, is LAPACK's. Its limit is 32
-times as wide on that table, whose neighbours are as large as its largest number, and with it that table ends at once.
+table) the walk never ended on one of the hard tables, the one whose singular values are all equal: the numbers went down to a few roundings of their neighbors
+and stayed there, above the limit. That limit, `nothing`, is very strict: an eighth of `eps`, the epsilon of `float64`, times the largest number. The second question, nothing beside its two neighbors on the diagonal, `d`, is LAPACK's. Its limit is 32
+times as wide on that table, whose neighbors are as large as its largest number, and with it that table ends at once.
 
 ### Before any of it
 
@@ -299,7 +299,7 @@ nbText: """
   that builds PCA and linear regression on top.
 - `matrixNorm` has the three norms that are singular values, `2`, `-2` and `"nuc"`, which [the step on products and norms](../products-diagonals-and-norms/) left failing until now. They are NumPy's within 8 units in the last place on the referee's cases.
 - `eig`, for a table that is not symmetric, is the next step, and reuses the mirrors and the turns.
-- AGENTS.md now says where the decompositions live, and that a walk must compare a number with its neighbours too, and not only with the whole table.
+- AGENTS.md now says where the decompositions live, and that a walk must compare a number with its neighbors too, and not only with the whole table.
 - [The research on what to borrow for speed](../what-to-borrow-for-speed/) ran beside this step, and Pietro's answer there was to borrow nothing for now. So the way to go faster is ours: several mirrors gathered in a block, which is applied to the table with one call of our own matrix product. That is written into the roadmap's step on fast versions, and would sit behind the same seven names.
 
 ## Sources

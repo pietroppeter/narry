@@ -23,7 +23,7 @@ proc step*(g: Grid): Grid =
       if around == 3 or (g[r][c] == 1 and around == 2): result[r][c] = 1
 
 proc stepRound*(g: Grid): Grid =
-  ## The next generation on a world without edges: a neighbour past an edge is the cell
+  ## The next generation on a world without edges: a neighbor past an edge is the cell
   ## at the opposite one. The border is left dead.
   let rows = g.len - 2
   let columns = g[0].len - 2

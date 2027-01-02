@@ -59,12 +59,12 @@ It had rivals, all free among Nim's packages on 26 December 2026:
 """
 
 nbSvg(barChart(@[
-  Bar(name: "posts of this devlog", value: areas("docs/devlog"), colour: 1),
-  Bar(name: "the library, src/", value: areas("src"), colour: 2),
-  Bar(name: "data of the living pages", value: areas("docs/data"), colour: 1),
-  Bar(name: "tests", value: areas("tests"), colour: 2),
-  Bar(name: "NumPy's values", value: areas("reference/values"), colour: 2),
-  Bar(name: "tools", value: areas("tools"), colour: 2)],
+  Bar(name: "posts of this devlog", value: areas("docs/devlog"), color: 1),
+  Bar(name: "the library, src/", value: areas("src"), color: 2),
+  Bar(name: "data of the living pages", value: areas("docs/data"), color: 1),
+  Bar(name: "tests", value: areas("tests"), color: 2),
+  Bar(name: "NumPy's values", value: areas("reference/values"), color: 2),
+  Bar(name: "tools", value: areas("tools"), color: 2)],
   "times", "Bar chart: how many times the old name was written, in six parts of the repository"),
   "How many times the old name was written, in the six parts that had most of it. We wrote about the library far more often than the library wrote about itself. The living pages are the ones we keep up to date, such as the roadmap. NumPy's values are the answers of NumPy that our tests compare with.")
 

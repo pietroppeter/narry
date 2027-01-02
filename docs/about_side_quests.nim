@@ -72,7 +72,7 @@ pull request.
    window on the Mandelbrot set looked slow only because it showed more of the set
    ([The Mandelbrot set without a loop](../devlog/a-mandelbrot-set-broadcast/)).
    A check that a model keeps a symmetry compares what the model decides (which tiles are ice),
-   not its floats: a sum of six neighbours in a fixed order differs in its last bit from the
+   not its floats: a sum of six neighbors in a fixed order differs in its last bit from the
    same six in another order ([How snow crystals grow](../devlog/how-snow-crystals-grow/)).
    A quest whose code runs in a loop, each turn feeding the next, runs that loop on every
    backend: the tape took a game no test had played, and could not finish it
@@ -86,8 +86,8 @@ pull request.
    ([Fortran 90](../devlog/fortran-90-in-plain-sight/)).
    Best of all is a case whose answer is nothing: a ball of glass that does not bend light must be invisible, and asking for
    that found two mistakes on which two programs agreed ([Rays through a glass ball](../devlog/rays-through-a-glass-ball/)).
-   Such a case can be made on purpose, by switching off the one cause of what is seen: water that bends every colour alike must
-   give a rainbow with no colour ([A rainbow from one drop](../devlog/a-rainbow-from-one-drop/)).
+   Such a case can be made on purpose, by switching off the one cause of what is seen: water that bends every color alike must
+   give a rainbow with no color ([A rainbow from one drop](../devlog/a-rainbow-from-one-drop/)).
    A quest that makes a sound plays it only when its button is pressed, and a line on its picture
    says where the sound is ([A sound as a picture](../devlog/a-sound-as-a-picture/)).
    Every sound goes through `playSamples` of `docs/figures/loudspeaker.nim`, an audio element: Web Audio stayed silent on an iPhone, with no error.

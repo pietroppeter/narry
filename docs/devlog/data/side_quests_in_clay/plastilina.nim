@@ -186,7 +186,7 @@ template clayScene*(m: Meta, build: proc (ctx: Ctx): Live) =
 func frac*(x: float): float = x - floor(x)   ## the part after the point, always in 0 ..< 1
 
 func mix*(a, b: Color, u: float): Color =
-  ## The colour u of the way from a to b, channel by channel.
+  ## The color u of the way from a to b, channel by channel.
   var c = 0
   for shift in [16, 8, 0]:
     let x = (a shr shift) and 0xff

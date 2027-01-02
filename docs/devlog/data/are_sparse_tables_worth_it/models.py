@@ -1,5 +1,5 @@
 # Every model of scikit-learn that says it accepts a sparse table, taught the same table twice: full and sparse. The table is words in newsgroup messages, 1,500 messages
-# by the 4,000 commonest words. Says which was faster and whether they learnt the same. Writes models.json. One thread, the fastest of up to three rounds, 25 seconds at most for each. A model that
+# by the 4,000 commonest words. Says which was faster and whether they learned the same. Writes models.json. One thread, the fastest of up to three rounds, 25 seconds at most for each. A model that
 # models.json has already is not asked again: delete the file to ask all.
 import json, multiprocessing, os, time, warnings
 os.environ["OPENBLAS_NUM_THREADS"] = "1"; os.environ["OMP_NUM_THREADS"] = "1"

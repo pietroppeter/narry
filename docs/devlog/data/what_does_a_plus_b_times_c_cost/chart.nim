@@ -1,12 +1,12 @@
 ## Draws a small bar chart as SVG text, for the timings of the post *What does `a + b * c`
 ## cost?*: one bar for each way of computing, its name above it and its number at its end.
-## It names no colour: it uses the classes of the drawings of an array (`.arr`, and `.ax0`,
-## `.ax1`, `.ax2` for the three colours, in docs/theme.nim).
+## It names no color: it uses the classes of the drawings of an array (`.arr`, and `.ax0`,
+## `.ax1`, `.ax2` for the three colors, in docs/theme.nim).
 
 type Bar* = object
   name*: string
   value*: float
-  colour*: int      ## 0, 1 or 2: which of the three colours
+  color*: int      ## 0, 1 or 2: which of the three colors
 
 const
   width = 340
@@ -34,7 +34,7 @@ proc barChart*(bars: seq[Bar]; unit, label: string): string =
   var y = 22
   for b in bars:
     let w = max(2, int(b.value / largest * float(width - left - right) + 0.5))
-    parts.add "<g class=\"ax" & $b.colour & "\">" & text(left, y + 10, "axlab", "start", b.name) &
+    parts.add "<g class=\"ax" & $b.color & "\">" & text(left, y + 10, "axlab", "start", b.name) &
       "<rect class=\"dot\" x=\"" & $left & "\" y=\"" & $(y + 15) & "\" width=\"" & $w & "\" height=\"" & $barHeight & "\"/>" &
       "</g>" & text(left + w + 5, y + 25, "lab", "start", short(b.value))
     y += rowHeight

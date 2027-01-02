@@ -32,7 +32,7 @@ names=${*:-$(cut -d' ' -f1 <<< "$list")}
 [ -n "${FILMED:-}" ] || node "$here/film.js" "$root/docs" "$W" $names
 for k in $names; do
   # a film heavier than 200 kB is made again, a little rougher
-  # one with few pictures a second gets others in between, mixed from its neighbours
+  # one with few pictures a second gets others in between, mixed from its neighbors
   ( fps=$(sed -n "s/^$k //p" <<< "$list"); slow=; [ "$fps" -ge 6 ] || slow="framerate=fps=15:interp_start=0:interp_end=255:scene=100,"
     for rough in 27 30 33 36; do
       write "$W/$k" "$fps" "${slow}scale=420:420:flags=lanczos" $rough jpg

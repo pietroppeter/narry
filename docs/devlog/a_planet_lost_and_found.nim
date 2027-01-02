@@ -47,7 +47,7 @@ let (foundLong, foundLat) = (toFloat(there.long[0] % 360.0), toFloat(there.lat[0
 doAssert abs(off.along) < 1.0 and abs(offCircle.along) > 10.0 and flat > 2.0 * doubt
 
 nbText: """
-On the first evening of 1801 Giuseppe Piazzi, in Palermo, saw a small star that was in no catalogue. The next evening it had moved. He followed it
+On the first evening of 1801 Giuseppe Piazzi, in Palermo, saw a small star that was in no catalog. The next evening it had moved. He followed it
 for six weeks, fell ill, and by the time the astronomers of Europe had his numbers it was in the sun's glare. It would come out on the other
 side months later, somewhere. Where?
 
@@ -188,7 +188,7 @@ nbSvg(skyMap([Mark(long: toFloat(circleSight.long[0] % 360.0), lat: toFloat(circ
     Mark(long: journal.long, lat: journal.lat, class: "fill-seen", name: "the journal's", under: true),
     Mark(long: foundLong, lat: foundLat, class: "fill-found", name: "found here", under: true),
     Mark(long: toFloat(ourSight.long[0] % 360.0), lat: toFloat(ourSight.lat[0]), class: "fill-ours", name: "our ellipse")], "A map of the sky with four places"),
-  &"**Circles send you to the wrong place.** The black disc is where the journal's November issue, which assumed a circle, said to look on 7 December, {f(foundLong - journal.long)}° from where Ceres was. The lines of the map are longitudes, counted along the sun's path, and latitudes, counted up from it.")
+  &"**Circles send you to the wrong place.** The black disk is where the journal's November issue, which assumed a circle, said to look on 7 December, {f(foundLong - journal.long)}° from where Ceres was. The lines of the map are longitudes, counted along the sun's path, and latitudes, counted up from it.")
 
 let cloud = shaken(sky, best, 60)
 let spread = toFloat(std(asarray(cloud.long)))
@@ -209,19 +209,19 @@ nbHowMade """
 **1.** The misses of the best orbit give the size of one error. `standardNormal` draws thirty-eight errors of that size for each winter:
 """ & codeOf("study.nim", "shaken") & """
 
-**2.** The map, in longitude and latitude, and its discs:
+**2.** The map, in longitude and latitude, and its disks:
 """ & codeOf("pictures.nim", "skyMarks", "skyFrame", "skyMap") & """
 
 **References**
 
 - The place where it was found: Zach's sighting of 7 December, *Monatliche Correspondenz*, February 1802. He measured the angle along the equator, and only estimated the one up from it.
-- The black disc of the map before this one: the same journal, November 1801, page 581.
+- The black disk of the map before this one: the same journal, November 1801, page 581.
 - Making new data from a fit and fitting it again is the [parametric bootstrap](https://en.wikipedia.org/wiki/Bootstrapping_(statistics)).
 """
 
 nbText: &"""
 How far December spreads can also be computed from the slopes, without random numbers, because they say how the orbit moves with each sighting, and how December moves with the orbit. The standard deviation of its longitude is {f(doubt, 2)}°. The place found is {f(abs(off.along) / doubt)} times that far from ours, so Piazzi's errors alone are a poor excuse. A part comes from the sun. Every sighting is made from the earth, and we know where the earth was from the place of the sun: seen from the sun, the earth is in the opposite direction.
-With the sun from a modern formula, in place of the tables of 1801, the same fit is {f(abs(offModern.along), 2)}° off, not {f(abs(off.along), 2)}°. We also leave out the nodding of the earth's axis, the few thousand kilometres between
+With the sun from a modern formula, in place of the tables of 1801, the same fit is {f(abs(offModern.along), 2)}° off, not {f(abs(off.along), 2)}°. We also leave out the nodding of the earth's axis, the few thousand kilometers between
 Palermo and the middle of the earth, and the pull of the other planets. How much of the rest each of these explains, we did not measure.
 
 Gauss was good, and a bit lucky. The ellipse on the map is the fourth and last that he printed in December 1801. Before he heard that Ceres was found he made a fifth, with a more careful calculation that did count the nodding and the place of Palermo. The fifth was farther off than the fourth, on the other side, and he himself called it chance that the fourth came closer.

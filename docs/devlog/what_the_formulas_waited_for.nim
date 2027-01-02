@@ -46,7 +46,7 @@ value is compared with NumPy's. The code is Nim, unless a line says NumPy. The e
 
 - **Two more formulas run, and one lost its detour**, the longer way it was written because narry had no `std`. The class a model predicts is
   `argmax(P, axis = 1)`, the first half of a k-means step ends in an `argmin`, and
-  standardising columns is now `(X - mean(X, axis = 0)) / std(X, axis = 0)`, as in
+  standardizing columns is now `(X - mean(X, axis = 0)) / std(X, axis = 0)`, as in
   scikit-learn. 31 of the 34 are now written, with NumPy's values. Three of the 31 take a longer way, because narry has no power yet.
 - **`a[1 .. _]` is NumPy's `a[1:]`.** An `_` at either end of a range leaves it open, as in
   Arraymancer.
@@ -222,7 +222,7 @@ order, which follows the memory. But a variance sums `d * d`, a new array. In wh
 *new* array lie in memory? narry wrote every answer in rows. NumPy keeps the order its
 arguments have.
 
-The **stride** of an axis is how far apart in memory two neighbours along it are. A table in rows has stride 1 along a row, and the length of a row
+The **stride** of an axis is how far apart in memory two neighbors along it are. A table in rows has stride 1 along a row, and the length of a row
 down a column. Transposing moves no number: it swaps the strides, so a transposed table lies in memory by columns. Its sum with itself does too:
 """
 
@@ -233,7 +233,7 @@ nbFigure "`t + t`, where `t` is a table of two rows and three columns, transpose
 nbText: """
 NumPy's documentation of a ufunc's `order` argument calls this `'K'`: "match the element
 ordering of the inputs as closely as possible". It is the default. The rule looks at two axes at a time, an outer and an inner one.
-They change places in the memory of the answer when the stride of the outer one is smaller, so that the axis with the smallest stride ends up innermost, its neighbours side by side.
+They change places in the memory of the answer when the stride of the outer one is smaller, so that the axis with the smallest stride ends up innermost, its neighbors side by side.
 An array that is stretched along one of them by broadcasting (one row used for all the rows, say) has no
 say. When two arrays disagree, the axes stay as they are, in rows: one array against the change is enough. In the CPU backend:
 
@@ -301,9 +301,9 @@ nbText: """
 ## What this changes for narry
 
 - Four functions of the standard are done: `var` (as `variance`), `std`, `argmax`, `argmin`.
-- Three formulas of the collection, `standardize`, `predict-class` and `nearest-centre`, now use the functions of this step, and no formula takes a detour any more for something on its list.
+- Three formulas of the collection, `standardize`, `predict-class` and `nearest-center`, now use the functions of this step, and no formula takes a detour any more for something on its list.
   Three formulas still wait: for a write through a mask, a linear solve, and
-  a median. Three more (`nearest-centre` is one) take a detour for want of a power, which the step *The rest of the
+  a median. Three more (`nearest-center` is one) take a detour for want of a power, which the step *The rest of the
   elementwise functions* will add.
 - A new array lies in memory in the order of its arguments. A backend that wants NumPy's last
   bits has to do the same, and `tests/test_orders.nim` checks that the CPU backend does.

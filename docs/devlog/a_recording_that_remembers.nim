@@ -23,7 +23,7 @@ proc ms(micro: float): string =
   elif micro < 10_000: &"{micro / 1000:.1f}"
   else: insertSep(wholeNumber(micro / 1000), ',')
 
-const (fit, step, formula, down, life) = ("a logistic regression", "a step of the optimiser", "a formula and its sum", "a step down, in place", "a round of life")
+const (fit, step, formula, down, life) = ("a logistic regression", "a step of the optimizer", "a formula and its sum", "a step down, in place", "a round of life")
 
 nbText: &"""
 narry is an array library for Nim that follows NumPy. This is the first building step of [the GPU phase](../the-plan-for-a-gpu/), the part of the work that is to end with narry computing on a GPU, and there is no GPU in it yet. A *backend* is the part of narry that holds the numbers of an array and computes with them. A GPU backend will write down what a program asks, and compute later. narry has a small backend that does this on the processor, `bkTape`, *the tape*. It is there to try the idea, and not because a program would run faster on it. What is wrong
@@ -53,7 +53,7 @@ Each operation is a **step**: what to do, and which steps it reads. An array is 
 
 ## Keep what somebody holds
 
-Here is a loop that learns, as an optimiser does. It is shorter than the optimiser that we timed, which had the same problem:
+Here is a loop that learns, as an optimizer does. It is shorter than the optimizer that we timed, which had the same problem:
 
 ```nim
 for round in 1 .. 40:
@@ -90,20 +90,20 @@ except ArrayError as e:
   fail(e.msg)
 ```
 
-**Large arrays still forgot.** Before this step, [the plan of the phase](../the-plan-for-a-gpu/) had tried a first version of this change on an optimiser with 650 numbers to learn, and it was fast. With 10,000 the optimiser was slow again. Above a certain size the tape runs several operations together: it takes one block of items through all of them, then the next block, so that the results in between never leave the processor's fast
+**Large arrays still forgot.** Before this step, [the plan of the phase](../the-plan-for-a-gpu/) had tried a first version of this change on an optimizer with 650 numbers to learn, and it was fast. With 10,000 the optimizer was slow again. Above a certain size the tape runs several operations together: it takes one block of items through all of them, then the next block, so that the results in between never leave the processor's fast
 memory. Only the last result was written out as a whole array. The results in between were not, even when the program held them, so they had to be computed again. Now the tape asks before it starts which of the steps in between are held, and writes those out as well.
 """
 
 block:
   var t = "| | The tape before | The tape now | The CPU backend |\n| --- | ---: | ---: | ---: |\n"
-  for (name, n, label) in [(step, 100, "Optimiser, a step, 100 numbers"), (step, 1000, "The same, 1,000"), (step, 10000, "The same, 10,000"),
+  for (name, n, label) in [(step, 100, "Optimizer, a step, 100 numbers"), (step, 1000, "The same, 1,000"), (step, 10000, "The same, 10,000"),
                            (fit, 100, "Logistic regression, 100 rows"), (fit, 10000, "The same, 10,000")]:
     t.add &"| {label} | {ms(before[(name, n)][1])} | {ms(now[(name, n)][1])} | {ms(now[(name, n)][0])} |\n"
   nbText: &"""
 {t}
-Milliseconds, so less is better. The optimiser is L-BFGS, a known method that carries what it saw in its last ten steps along. [Ours](../an-optimiser-beside-scipys/) is one of narry's examples, programs written with the library. It takes 30 steps, and the table has the average of one. Before this change every further step cost more than the last. The logistic regression, another example, learns with the same optimiser. The table has a whole fit, on 10 columns: 9 steps with 100 rows, and 15 with 10,000.
+Milliseconds, so less is better. The optimizer is L-BFGS, a known method that carries what it saw in its last ten steps along. [Ours](../an-optimiser-beside-scipys/) is one of narry's examples, programs written with the library. It takes 30 steps, and the table has the average of one. Before this change every further step cost more than the last. The logistic regression, another example, learns with the same optimizer. The table has a whole fit, on 10 columns: 9 steps with 100 rows, and 15 with 10,000.
 
-In a browser nobody counts who holds an object, so `alone` always answers no. There every step keeps the numbers it has computed, as if the program held it, and JavaScript frees them later, when no array refers to the step any more. It runs one operation at a time, since each one's numbers are wanted. We timed this in Node, which runs JavaScript outside a browser: a step of the optimiser on
+In a browser nobody counts who holds an object, so `alone` always answers no. There every step keeps the numbers it has computed, as if the program held it, and JavaScript frees them later, when no array refers to the step any more. It runs one operation at a time, since each one's numbers are wanted. We timed this in Node, which runs JavaScript outside a browser: a step of the optimizer on
 10,000 numbers takes {ms(js[(step, 10000)][1])} ms on the tape, and {ms(js[(step, 10000)][0])} on the CPU backend.
 
 ## A write is recorded as a new array
@@ -192,7 +192,7 @@ The tape sees the whole formula before it computes. On a GPU that will be worth 
 
 block:
   var t = "| | Items | CPU backend | Tape | Tape beside it |\n| --- | ---: | ---: | ---: | ---: |\n"
-  for (name, n, label) in [(formula, 1000, "A formula and its sum"), (formula, 100000, ""), (formula, 1000000, ""), (step, 1000, "A step of the optimiser"), (step, 100000, ""), (step, 1000000, ""),
+  for (name, n, label) in [(formula, 1000, "A formula and its sum"), (formula, 100000, ""), (formula, 1000000, ""), (step, 1000, "A step of the optimizer"), (step, 100000, ""), (step, 1000000, ""),
                            (fit, 100, "A logistic regression, rows"), (fit, 10000, ""), (fit, 100000, ""), (life, 1024, "A round of the game of life, cells"), (life, 1048576, "")]:
     let (cpu, tape) = now[(name, n)]
     t.add &"| {label} | {insertSep($n, ',')} | {ms(cpu)} | {ms(tape)} | {tape / cpu:.1f} |\n"

@@ -18,7 +18,7 @@ proc soundOf*(climbing: bool): Array {.raises: ArrayError.} =
   if climbing: climb(rate) else: theTune()
 
 proc padded*(s: Array; n: int): Array {.raises: ArrayError.} =
-  ## Half a window of silence at both ends, so that a column is centred on its moment.
+  ## Half a window of silence at both ends, so that a column is centered on its moment.
   concat([zeros(n div 2), s, zeros(n div 2)])
 
 func ms*(n: int): string = $(n * 1000 div rate) & " ms"

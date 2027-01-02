@@ -78,7 +78,7 @@ proc made(rng: RandomState; dtype: DType; n: int; backend: Backend) {.canFail.} 
   let table = stack([v, v + v])
   assert same(repeat(table, 2, 0), stack([v, v, v + v, v + v])) and same(repeat(table, 2, 1), stack([repeat(v, 2), repeat(v + v, 2)]))
   if dtype == dtFloat64 or dtype == dtFloat32:
-    let whole = round(v / 2.0)                                            # halves go to the even neighbour
+    let whole = round(v / 2.0)                                            # halves go to the even neighbor
     let left = abs(v - whole * 2.0)
     assert toBool(all((left == 0.0) or ((left == 1.0) and (whole % 2.0 == 0.0))))
     assert same(round(whole), whole)

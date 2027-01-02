@@ -1,5 +1,5 @@
 ## The elementwise functions in float32, on every backend, within the limits of decision 0117 (tools/judge32.nim): numbers of every
-## size, the neighbours of the places where a function goes wrong, and pairs. The referee has NumPy's answers for a few dozen
+## size, the neighbors of the places where a function goes wrong, and pairs. The referee has NumPy's answers for a few dozen
 ## numbers of each function; here there are many more, and the right answer is the CPU backend's in float64.
 import narry, narry/compat/failing
 import ../tools/judge32
@@ -7,7 +7,7 @@ import std/assertions
 when defined(nimony): import std/syncio
 include narry/compat/canfail
 
-proc passes(j: Judgement; limit: float; backend: Backend; op: string): bool =
+proc passes(j: Judgment; limit: float; backend: Backend; op: string): bool =
   ## What is below 1.2e-38 may be 0 on a GPU, and nowhere else.
   let what = name(backend) & " " & op
   result = j.worst <= limit and j.oddWrong == 0 and (j.tinyLost == 0 or computesIn32Bits(backend)) and j.zerosWrong == 0
@@ -15,8 +15,8 @@ proc passes(j: Judgement; limit: float; backend: Backend; op: string): bool =
 
 proc theJudge() =
   ## The judge says no when it should.
-  proc asked(got, want: float): Judgement =
-    result = newJudgement()
+  proc asked(got, want: float): Judgment =
+    result = newJudgment()
     result.judge(got, want, 1.0, 1.0)
   let one = unit(1.0)
   let nan = single(0x7fc00000'u32)
@@ -43,7 +43,7 @@ proc main() {.canFail.} =
       if not supports(op, dtFloat32) or resultDType(op, dtFloat32) != dtFloat32: continue
       let got = values(unary(op, xs)).f
       let want = right(op, x)
-      var j = newJudgement()
+      var j = newJudgment()
       for i in 0 ..< x.len: j.judge(got[i], want[i], x[i], 1.0)
       if not passes(j, limit(op), backend, name(op)): failed = failed + 1
     let first = asarray(valuesOf(a, dtFloat32), backend)
@@ -52,7 +52,7 @@ proc main() {.canFail.} =
       if not supports(op, dtFloat32) or resultDType(op, dtFloat32) != dtFloat32: continue
       let got = values(binary(op, first, second)).f
       let want = right(op, a, b)
-      var j = newJudgement()
+      var j = newJudgment()
       for i in 0 ..< a.len: j.judge(got[i], want[i], a[i], b[i], isLoose(op))
       if not passes(j, limit(op), backend, name(op)): failed = failed + 1
   assert failed == 0

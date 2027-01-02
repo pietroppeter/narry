@@ -92,7 +92,7 @@ nbHowMade """
 **1. From bits to a number.** The exponent moves the point of the fraction, in powers of two. All ones is the exception:
 """ & codeOf("tiny.nim", "kindOf", "valueOf") & """
 
-**2. The drawing.** One tile for each of the 256 bytes, coloured by its kind and shaded by its exponent; a tap flips a bit or chooses a byte, and the
+**2. The drawing.** One tile for each of the 256 bytes, colored by its kind and shaded by its exponent; a tap flips a bit or chooses a byte, and the
 page draws again with the same procedure, compiled with `nim js`:
 """ & codeOf("tiny.nim", "drawTiny") & """
 
@@ -190,7 +190,7 @@ nbCode:
 nbText: """
 ## At school with the others
 
-Now put a NaN in a row with other numbers, and ask for the row in order. The sort one learns first moves each number to the left while it is smaller than its neighbour. NaN is smaller than nobody,
+Now put a NaN in a row with other numbers, and ask for the row in order. The sort one learns first moves each number to the left while it is smaller than its neighbor. NaN is smaller than nobody,
 and nobody is smaller than NaN. Move it around:
 """
 

@@ -22,7 +22,7 @@ proc mountPair(root: Element; which: string) =
     frames = nil
 
   proc animate(k: int) =
-    ## Colours the tiles of the drum that was hit: only what changed is written.
+    ## Colors the tiles of the drum that was hit: only what changed is written.
     let tiles = root.querySelectorAll(("[data-drum='" & $k & "'] .drum-tile").cstring)
     let (shapes, point) = (p.shapes[k], p.hits[k])
     var most = 0.0

@@ -76,7 +76,7 @@ so narry computes nothing on this page. The counts were made by a script, from t
   {latest.extensions} in two optional extensions (linear algebra and Fourier transforms),
   {latest.inspection} for inspection, and an array object with {latestMethods} methods and
   attributes. NumPy's main namespace has several times that.
-- **It was written by the maintainers of the libraries it standardises**, in a consortium
+- **It was written by the maintainers of the libraries it standardizes**, in a consortium
   announced on {history.eventDate("The Consortium is announced")}, started by Quansight Labs and
   chaired by Ralf Gommers. Most of the text is by Athan Reines.
 - **It won.** NumPy rewrote part of its own namespace to match it in NumPy 2.0. SciPy and
@@ -201,7 +201,7 @@ with pytest and Hypothesis, that any library can run against itself.
 
 Two choices shaped it, both stated in the announcement:
 
-- **Be conservative.** Only standardise what most libraries already have and what people use.
+- **Be conservative.** Only standardize what most libraries already have and what people use.
   In its words, "there will be more consolidation than innovation".
 - **Use data.** Two tools were written first.
   [array-api-comparison](https://github.com/data-apis/array-api-comparison) reads the
@@ -475,7 +475,7 @@ or in the [design topics](https://data-apis.org/array-api/{pin.arrayApi}/design_
 | The `out=` argument | Libraries that compile a whole computation cannot write into a given array |
 | Whether a slice is a view or a copy | Libraries differ; code is told not to change an array that may be shared |
 | Integer mixed with float, bool with number | Libraries disagree on the answer |
-| The accuracy of `sin`, `exp`, `log` and {approximate.len - 3} others | Hardware and maths libraries differ; only `+ - * / %`, `sqrt` and `reciprocal` must be correctly rounded |
+| The accuracy of `sin`, `exp`, `log` and {approximate.len - 3} others | Hardware and math libraries differ; only `+ - * / %`, `sqrt` and `reciprocal` must be correctly rounded |
 | What happens on wrong input | Too many cases, and exceptions cannot be made the same |
 | Dates, strings, objects, `bfloat16`, extended precision | Not supported everywhere |
 | Reading and writing files, polynomials, masked arrays, missing data | Not the core of an array library |
@@ -586,7 +586,7 @@ nbText: &"""
 2. **The last bit is not always the right test.** The standard asks for correct rounding only
    for `+ - * / %`, `sqrt` and `reciprocal`. For {approximate.len} functions it says
    "implementation-dependent approximation", and NumPy's own values for them depend on the CPU
-   and the maths library it was built with. The referee should compare exactly where the
+   and the math library it was built with. The referee should compare exactly where the
    standard is exact (and always for types and shapes), and within a few units in the last
    place (steps between one float and the next) elsewhere. How many is for that step to measure and say.
 3. **The extensions are optional, and so are the value-dependent functions.** `linalg` and

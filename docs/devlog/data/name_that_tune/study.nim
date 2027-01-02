@@ -1,4 +1,4 @@
-## How often the right song is named, and what the votes are when it cannot be: writes study.json for the post *Recognising a song, the way Shazam does*.
+## How often the right song is named, and what the votes are when it cannot be: writes study.json for the post *Recognizing a song, the way Shazam does*.
 ## It is run once, not when the page is built (three minutes on four cores): `sh study.sh`. The library is the twelve melodies and 488 invented songs.
 import std/[json, os, strutils]
 import narry
@@ -28,7 +28,7 @@ when isMainModule:
   let twelve = library(pairs[0 ..< songs.len], names[0 ..< songs.len])
   let big = library(pairs, names)
   let rng = randomState(parseInt(part) + 7)
-  var res = %*{"about": "Written by study.nim (study.sh), for the post Recognising a song, the way Shazam does."}
+  var res = %*{"about": "Written by study.nim (study.sh), for the post Recognizing a song, the way Shazam does."}
 
   proc clipOf(i: int; long: float): Array =
     let n = int(long * float(rate))

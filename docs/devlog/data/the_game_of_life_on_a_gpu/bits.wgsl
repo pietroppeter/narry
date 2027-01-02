@@ -5,7 +5,7 @@
 
 fn cells(x: u32, y: u32) -> u32 { return board[(y % size.y) * size.x + x % size.x]; }
 
-// Each of the 32 cells with its left and right neighbours, counted: x holds the ones, y the twos.
+// Each of the 32 cells with its left and right neighbors, counted: x holds the ones, y the twos.
 fn three(x: u32, y: u32) -> vec2u {
   let here = cells(x, y);
   let left = (here << 1u) | (cells(x + size.x - 1u, y) >> 31u);

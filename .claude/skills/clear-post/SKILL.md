@@ -55,7 +55,7 @@ The reader is a programmer who knows NumPy, not this project, and reads once, on
 >    - Keep every fact, number, link, quotation, code block and figure, and every `{...}` that computes a number. A new number comes from the sources. The words of Pietro and of any other person, where quoted, stay to the letter.
 >    - The post speaks from its own day: do not bring in what happened later, nor today's version of a file where it differs.
 >    - A guess stays a guess, one case stays one case. "Every", "each time" and "only" need a source. Where the original contradicts its sources, correct it and report it.
->    - Blocks only: no HTML, no colours. Plain English, no em-dash.
+>    - Blocks only: no HTML, no colors. Plain English, no em-dash.
 >    - The post may become a quarter longer, not more. Explain a term once, at its first use on the page.
 > 4. Write `docs/devlog/data/NAME/content.md` from the finished text: at most 500 words, plain Markdown, no style. First line: `<!-- What this post says, in short, for agents and for whoever rewrites it. -->`. Then `# Title`, `## Point`, `## Facts` (with reasons, units, and which way is better), `## Terms`, `## Not known`, `## Links`. The site serves it beside the post, so a link is a whole address (`https://pietroppeter.github.io/narry/devlog/SLUG/`), never `../`.
 <!-- >>> only narry -->

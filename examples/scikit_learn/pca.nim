@@ -8,7 +8,7 @@
 ## ```
 ##
 ## `fit` gives back the fitted model (decision 0078). Names are scikit-learn's in camelCase, without the underscore at the end of what was
-## learnt. A direction may point either way: scikit-learn's rule is used, by which its largest number is positive.
+## learned. A direction may point either way: scikit-learn's rule is used, by which its largest number is positive.
 import narry
 import checks
 
@@ -27,7 +27,7 @@ type
     svdSolver*: SvdSolver
 
   FittedPCA* = object
-    ## What it has learnt. Made by `fit`.
+    ## What it has learned. Made by `fit`.
     settings*: PCA
     components*: Array        ## the directions, one in each row, the one with the largest spread first
     explainedVariance*: Array ## how much the points spread along each

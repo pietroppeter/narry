@@ -113,7 +113,7 @@
       "files": 144,
       "lines": 0
     },
-    "licence": {
+    "license": {
       "files": 2,
       "lines": 0
     }
@@ -847,7 +847,7 @@
       "kind": "side",
       "parts": [
         "guide",
-        "licence",
+        "license",
         "posts",
         "records",
         "site"
@@ -1457,7 +1457,7 @@
         "guide",
         "kernels",
         "library-c",
-        "licence",
+        "license",
         "posts",
         "records",
         "referee",
@@ -1684,7 +1684,7 @@
         "bench",
         "entry",
         "guide",
-        "licence",
+        "license",
         "posts",
         "records",
         "referee",
@@ -1915,7 +1915,7 @@
       "kind": "build",
       "parts": [
         "examples",
-        "licence",
+        "license",
         "posts",
         "records",
         "rules",
@@ -1928,7 +1928,7 @@
       "kind": "build",
       "parts": [
         "examples",
-        "licence",
+        "license",
         "posts",
         "records",
         "referee",
@@ -1941,7 +1941,7 @@
       "kind": "build",
       "parts": [
         "examples",
-        "licence",
+        "license",
         "posts",
         "records",
         "referee",
@@ -1953,7 +1953,7 @@
       "post": "how_an_optimiser_stops",
       "kind": "research",
       "parts": [
-        "licence",
+        "license",
         "posts",
         "records"
       ]
@@ -1993,7 +1993,7 @@
       "post": "which_piece_of_scipy",
       "kind": "research",
       "parts": [
-        "licence",
+        "license",
         "posts",
         "records",
         "rules"
@@ -2125,7 +2125,7 @@
         "functions",
         "guide",
         "kernels",
-        "licence",
+        "license",
         "posts",
         "records",
         "referee",
@@ -2246,7 +2246,7 @@
         "functions",
         "guide",
         "kernels",
-        "licence",
+        "license",
         "posts",
         "records",
         "referee",
@@ -2297,7 +2297,7 @@
         "beyond",
         "entry",
         "guide",
-        "licence",
+        "license",
         "posts",
         "records",
         "referee",
@@ -2499,7 +2499,7 @@
         "functions",
         "gone",
         "kernels",
-        "licence",
+        "license",
         "posts",
         "records",
         "referee",
@@ -2572,7 +2572,7 @@
       "post": "pictures_of_an_array",
       "kind": "side",
       "parts": [
-        "licence",
+        "license",
         "posts",
         "records",
         "rules",

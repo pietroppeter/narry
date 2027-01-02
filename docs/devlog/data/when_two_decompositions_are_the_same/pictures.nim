@@ -1,4 +1,4 @@
-## The two pictures of the post, as SVG text. No colour is named but the tokens; the text uses the classes of the
+## The two pictures of the post, as SVG text. No color is named but the tokens; the text uses the classes of the
 ## drawings of an array (docs/theme.nim).
 import std/[strutils, math]
 
@@ -43,13 +43,13 @@ proc roundingsPicture*(rows: seq[TableRow]; ways: seq[string]; limit: float): st
   let height = top + step * float(rows.len) + 26
   proc x(v: float): float = left + (log10(clamp(v, 0.1, 100.0)) + 1.0) / 3.0 * (width - left - 14)
   proc mark(way: int; cx, cy: float; beyond: bool): string =
-    let colour = ["var(--primary)", "var(--secondary)", "currentColor"][way]
+    let color = ["var(--primary)", "var(--secondary)", "currentColor"][way]
     if beyond:
-      return line(cx - 4, cy - 4, cx + 4, cy + 4, "stroke=\"" & colour & "\" stroke-width=\"2\"") &
-             line(cx - 4, cy + 4, cx + 4, cy - 4, "stroke=\"" & colour & "\" stroke-width=\"2\"")
-    if way == 0: "<rect x=\"" & at(cx - 4) & "\" y=\"" & at(cy - 4) & "\" width=\"8\" height=\"8\" fill=\"" & colour & "\"/>"
-    else: "<circle cx=\"" & at(cx) & "\" cy=\"" & at(cy) & "\" r=\"4\" stroke=\"" & colour & "\" stroke-width=\"1.5\" fill=\"" &
-      (if way == 1: colour else: "none") & "\"/>"
+      return line(cx - 4, cy - 4, cx + 4, cy + 4, "stroke=\"" & color & "\" stroke-width=\"2\"") &
+             line(cx - 4, cy + 4, cx + 4, cy - 4, "stroke=\"" & color & "\" stroke-width=\"2\"")
+    if way == 0: "<rect x=\"" & at(cx - 4) & "\" y=\"" & at(cy - 4) & "\" width=\"8\" height=\"8\" fill=\"" & color & "\"/>"
+    else: "<circle cx=\"" & at(cx) & "\" cy=\"" & at(cy) & "\" r=\"4\" stroke=\"" & color & "\" stroke-width=\"1.5\" fill=\"" &
+      (if way == 1: color else: "none") & "\"/>"
   var parts = ""
   for k, w in ways:
     let cx = [12.0, 86.0, 164.0][k]

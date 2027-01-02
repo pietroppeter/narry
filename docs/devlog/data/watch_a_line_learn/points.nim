@@ -4,13 +4,13 @@ import narry
 
 type Points* = object
   xy*: Array       ## a row for each point: across, up
-  kind*: Array     ## 0 for a square, 1 for a disc
+  kind*: Array     ## 0 for a square, 1 for a disk
 
 const each = 14    ## points of a kind
 
-proc two(squares, discs: Array): Points {.raises: ArrayError.} =
-  Points(xy: clip(concat([squares, discs]), -0.95, 0.95),
-         kind: concat([zeros(squares.shape[0]), ones(discs.shape[0])]))
+proc two(squares, disks: Array): Points {.raises: ArrayError.} =
+  Points(xy: clip(concat([squares, disks]), -0.95, 0.95),
+         kind: concat([zeros(squares.shape[0]), ones(disks.shape[0])]))
 
 proc cloud(rng: RandomState; across, up, wide: float): Array {.raises: ArrayError.} =
   result = asarray(@[across, up]) + wide * standardNormal(rng, @[each, 2])
@@ -28,7 +28,7 @@ proc apart*(): Points {.raises: ArrayError.} =
   two(squares, cloud(rng, 0.45, -0.1, 0.19))
 
 proc ring*(): Points {.raises: ArrayError.} =
-  ## Discs in the middle and squares around them: a straight line is no use here.
+  ## Disks in the middle and squares around them: a straight line is no use here.
   let rng = randomState(5)
   let turn = 2 * pi * arange(each) / each
   let far = uniform(rng, 0.66, 0.9, each)

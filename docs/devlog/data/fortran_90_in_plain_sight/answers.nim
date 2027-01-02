@@ -5,7 +5,7 @@ type
     name*, shape*, numbers*: string
   Turn* = object
     ## The cube after some turns: how many spins are up, and how many of the 5184 pairs of
-    ## neighbours agree.
+    ## neighbors agree.
     turn*, up*, alike*: int
 
 const compiler* = "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0"

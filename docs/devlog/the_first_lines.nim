@@ -221,7 +221,7 @@ The fault is on the page [Upstream debt](../../upstream/), which lists what othe
 ## What was checked, and what not
 
 - The whole test suite passes on Nim, on JavaScript and on Nimony. A new test types every line of this post, and each argument by place and by name, on two backends.
-- The signatures of Arraymancer (`544515d`), ndarray (`53df84a`) and MLX (`7dae910`) were read in their sources, and we did not run them. PyTorch's and JAX's behaviour is from their documentation.
+- The signatures of Arraymancer (`544515d`), ndarray (`53df84a`) and MLX (`7dae910`) were read in their sources, and we did not run them. PyTorch's and JAX's behavior is from their documentation.
 - A list of `float32` or `uint8` *Nim* numbers, such as `@[1'f32, 2'f32]`, is still refused, with a message that says what is taken: Nim's `float`, `int`, `bool` and complex numbers.
 
 ## What this changes for narry

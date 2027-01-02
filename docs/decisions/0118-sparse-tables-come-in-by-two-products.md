@@ -12,8 +12,8 @@ look: "A few models take a sparse table, and the rest say no. The other two ways
 A sparse table keeps only the numbers that are not zero. Pietro, on 26 December 2026: they may not always be required, or worth it. The post [Are sparse tables worth it?](../devlog/are-sparse-tables-worth-it/) measured four uses on real tables.
 
 - **Words in texts** need one: with all the words the full table has 700 times the bytes, and with the 4,000 commonest it fits, learns 8 times slower and gets fewer answers right.
-- **Categories turned into columns** need only the position of each 1. **A graph of neighbours** starts as two ordinary arrays. **A system on a grid** needs a product, which is a few slices.
-- The models that learn from words ask for two products, the table times a full one and a full one times the table. Our logistic regression ran on a sparse table by changing types and names, and learnt the same.
+- **Categories turned into columns** need only the position of each 1. **A graph of neighbors** starts as two ordinary arrays. **A system on a grid** needs a product, which is a few slices.
+- The models that learn from words ask for two products, the table times a full one and a full one times the table. Our logistic regression ran on a sparse table by changing types and names, and learned the same.
 
 The working names of the two libraries after narry are algy (after SciPy) and learny (after scikit-learn).
 
@@ -28,7 +28,7 @@ Pietro accepted it on 26 December 2026 as a start, and asked not to overdo spars
 
 ## Consequences
 
-- A model that learns by products is written so that its table is only multiplied, and never filled, centred or copied. The mean is taken away inside the product, as scikit-learn does.
+- A model that learns by products is written so that its table is only multiplied, and never filled, centered or copied. The mean is taken away inside the product, as scikit-learn does.
 - No arithmetic on sparse tables, no indexing, and no family of kinds to convert between.
 - A sparse table lives on the processor. On a GPU it waits for somebody who needs it.
 - Splitting a sparse system into triangles is not planned. Systems from meshes would ask for it, and then this is looked at again.

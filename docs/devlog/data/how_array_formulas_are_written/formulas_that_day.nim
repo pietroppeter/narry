@@ -22,9 +22,9 @@ include narry/compat/canfail
 const notYet* = [
   ("relu-mask", "writing through a mask: `z[z < 0] = 0`"),
   ("predict-class", "`argmax`"),
-  ("nearest-centre", "`argmin`"),
+  ("nearest-center", "`argmin`"),
   ("normal-equations", "`linalg.solve`"),
-  ("median-centre", "`sort` as a function, and a median"),
+  ("median-center", "`sort` as a function, and a median"),
 ]
   ## The formulas of `formulas/formulas.json` that narry cannot write yet, each with what
   ## it waits for.

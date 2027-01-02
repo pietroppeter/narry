@@ -41,7 +41,7 @@
   "TruncatedSVD",
   "TweedieRegressor"
  ],
- "inside_in_words": "trees and their forests, nearest neighbours and what stands on them, support vectors, lasso and other solvers that go one row or one column at a time",
+ "inside_in_words": "trees and their forests, nearest neighbors and what stands on them, support vectors, lasso and other solvers that go one row or one column at a time",
  "inside": [
   "AdaBoostClassifier",
   "AdaBoostRegressor",

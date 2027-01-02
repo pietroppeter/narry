@@ -14,7 +14,7 @@ type PictureApp = ref object
   sel: int
 
 proc mountPicture(root: Element) =
-  let app = PictureApp(root: root, sheet: shColour, sel: -1)
+  let app = PictureApp(root: root, sheet: shColor, sel: -1)
   root.addEventListener("click", proc (ev: Event) =
     let sheet = Element(ev.target).attr("data-sheet")
     let tile = Element(ev.target).attr("data-i")

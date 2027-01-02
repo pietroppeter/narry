@@ -1,5 +1,5 @@
 <!-- What this post says, in short, for agents and for whoever rewrites it. -->
-# Recognising a song, the way Shazam does
+# Recognizing a song, the way Shazam does
 
 ```yaml
 did:
@@ -23,7 +23,7 @@ Shazam names a song from a few seconds in a noisy room. The post rebuilds the me
 - It knows recordings, not melodies: 1% faster is still found, 10% faster or a half tone higher almost never.
 - The rule for "I do not know" (at least five votes, and twice those of the next song) is the weakest part: with a hiss twice as loud it names 91% of the songs in a library of 250, and 4% of those that are not in it.
 - The simpler case first: the keys of a telephone play two of seven pitches at once, and one matrix product reads them. No key of 3,000 is misread with a hiss up to three times as loud; at ten times, 53% are.
-- Nothing changes in `src/`. A filter for the largest number of a neighbourhood (SciPy's `maximum_filter`) is missing. The check on the tape found `zeros` made on the wrong backend.
+- Nothing changes in `src/`. A filter for the largest number of a neighborhood (SciPy's `maximum_filter`) is missing. The check on the tape found `zeros` made on the wrong backend.
 
 ## Terms
 

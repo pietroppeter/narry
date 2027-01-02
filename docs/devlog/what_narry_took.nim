@@ -108,7 +108,7 @@ block:
   var bars: seq[Bar]
   for p in phases:
     let perHour = p["cost_usd"].getFloat / p["hours"].getFloat
-    bars.add Bar(name: $p["id"].getInt & " · " & p["title"].getStr, value: perHour, colour: (if p["id"].getInt == 3: 1 else: 2))
+    bars.add Bar(name: $p["id"].getInt & " · " & p["title"].getStr, value: perHour, color: (if p["id"].getInt == 3: 1 else: 2))
   nbSvg(barChart(bars, "dollars an hour, at list price", "Bar chart: the tokens of each phase, for each hour it was open"),
     "How dense the work was: the tokens of each phase, for each hour it was open, nights included.")
 
@@ -305,7 +305,7 @@ first and shown after; and there is always a side quest to take while a question
 """
 
 nbNote(&"""
-What is still ahead was guessed at {between(ahead, "lines")} lines and {between(ahead, "days")} thread-days. It is tempting to divide by our speed. We would not trust the result. A function of the standard is a page long and NumPy has its answer. An optimiser, a sparse solver or a tree of scikit-learn
+What is still ahead was guessed at {between(ahead, "lines")} lines and {between(ahead, "days")} thread-days. It is tempting to divide by our speed. We would not trust the result. A function of the standard is a page long and NumPy has its answer. An optimizer, a sparse solver or a tree of scikit-learn
 has many right answers, and in the linear algebra phase, the nearest thing we have done, the hard part was knowing which answers are right. The estimate stands until a second piece of SciPy has been built whole.
 """, nkQuestion, "And the rest?")
 

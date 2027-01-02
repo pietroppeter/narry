@@ -128,7 +128,7 @@ computes its own again whenever this page is built, compiled through C, and the 
   small processors called the DAP. The spelling is closest to the Fortran that Burroughs, an American computer maker, made for its own supercomputer.
 - **The committee took things out as well.** One of them, a diagonal that is a view of its matrix (it shares the matrix's numbers, with no copy), is something narry
   still has to build.
-- **The program meant to show arrays off is wrong, and it took running it to see.** It is a model of a magnet, and should bring neighbours into agreement. It
+- **The program meant to show arrays off is wrong, and it took running it to see.** It is a model of a magnet, and should bring neighbors into agreement. It
   sets them against each other.
 
 ## How to read Fortran 90, in one minute
@@ -331,12 +331,12 @@ narry has not built its own yet.
 The longest example is a whole program: the Ising model, a magnet made of a cube of tiny arrows, each up or down. The standard
 says what it should do:
 
-- every arrow looks at its six neighbours, and all arrows decide at the same moment;
+- every arrow looks at its six neighbors, and all arrows decide at the same moment;
 - if three or fewer agree with it, it flips;
 - if four, five or six agree, it flips only by a small chance.
 
-"The rule seems to promote neighborhood alignments", says the text. Six neighbours for each arrow, and not one loop over them. Below is the heart of it in Fortran. `ISING` is the cube,
-true where an arrow is up, and `ONES` has a 1 there and a 0 elsewhere. `COUNT` becomes the number of neighbours that agree with each arrow, `P` holds the small chances, `THRESHOLD` is each arrow's chance to flip, and `RAND (N)` is a cube of random numbers. An `&` continues a line:
+"The rule seems to promote neighborhood alignments", says the text. Six neighbors for each arrow, and not one loop over them. Below is the heart of it in Fortran. `ISING` is the cube,
+true where an arrow is up, and `ONES` has a 1 there and a 0 elsewhere. `COUNT` becomes the number of neighbors that agree with each arrow, `P` holds the small chances, `THRESHOLD` is each arrow's chance to flip, and `RAND (N)` is a cube of random numbers. An `&` continues a line:
 
 ```text
 COUNT = CSHIFT (ONES, -1, 1) + CSHIFT (ONES, 1, 1) &
@@ -354,12 +354,12 @@ WHERE (FLIPS) ISING = .NOT. ISING
 In narry the three lines with `P` become a look-up in a table, `chances[alike]`, where `alike` is Fortran's `COUNT`, and `xor` turns over the arrows that flip. `{{.raises: ArrayError.}}` says that a procedure may fail.
 """ & nimCode("ising.nim", "flips", "transition") & &"""
 
-The program compiles today exactly as printed in 1991. We gave it a cube of 12 by 12 by 12 and chances of 1 in 8, 64 and 512 (for four, five and six neighbours that agree), and counted the pairs of neighbours that agree. At the start, at random, {share(printedTurns[0])}% do.
+The program compiles today exactly as printed in 1991. We gave it a cube of 12 by 12 by 12 and chances of 1 in 8, 64 and 512 (for four, five and six neighbors that agree), and counted the pairs of neighbors that agree. At the start, at random, {share(printedTurns[0])}% do.
 After 200 turns: **{share(printedTurns[1])}%**. The magnet has fallen apart into a chessboard, in Fortran as in narry.
 """
 
-nbSvg(slicesPicture(@[("As printed: all arrows at once", printedRun), ("Repaired: one colour of a chessboard, then the other", halvesRun)]),
-  &"One layer of a cube of {side} by {side} by {side}, larger than the one of the numbers above, computed by narry. A filled tile is an arrow up, an empty one is down. Under each: how many pairs of neighbours, in the whole cube, agree. Top row: from noise to a chessboard, and one turn later every tile has changed to its opposite. Bottom row: same start, same random numbers, and the arrows gather in regions.")
+nbSvg(slicesPicture(@[("As printed: all arrows at once", printedRun), ("Repaired: one color of a chessboard, then the other", halvesRun)]),
+  &"One layer of a cube of {side} by {side} by {side}, larger than the one of the numbers above, computed by narry. A filled tile is an arrow up, an empty one is down. Under each: how many pairs of neighbors, in the whole cube, agree. Top row: from noise to a chessboard, and one turn later every tile has changed to its opposite. Bottom row: same start, same random numbers, and the arrows gather in regions.")
 
 nbHowMade """
 Three steps: make the cube, turn it, and draw one layer of it.
@@ -373,8 +373,8 @@ turns of each.
 to write in Fortran too, so that both languages get the same ones:
 """ & codeOf("ising.nim", "Lehmer", "lehmer", "draw") & """
 
-**2. The number under each layer.** `roll` moves the cube by one step along an axis, so each arrow lies on its neighbour, and `==` compares all the pairs at once. The cube has no edges: the last
-arrow is a neighbour of the first.
+**2. The number under each layer.** `roll` moves the cube by one step along an axis, so each arrow lies on its neighbor, and `==` compares all the pairs at once. The cube has no edges: the last
+arrow is a neighbor of the first.
 """ & codeOf("ising.nim", "alikePairs") & codeOf("", "percent") & """
 
 **3. The picture.** `cube[0, _, _]` is the first layer, 24 by 24 bools. The picture is SVG, written as text by the page when it is built: a filled tile is a small rectangle, and tiles that touch in a row
@@ -384,18 +384,18 @@ become one, to keep the text short.
 **References**
 
 - The program: section C.13.2.3 of [the Fortran 90 standard](https://wg5-fortran.org/N001-N1100/N692.pdf).
-- The repair, one colour of the chessboard and then the other: Norman Margolus, [*Crystalline Computation*](https://arxiv.org/abs/comp-gas/9811002).
+- The repair, one color of the chessboard and then the other: Norman Margolus, [*Crystalline Computation*](https://arxiv.org/abs/comp-gas/9811002).
 - The random numbers, 16807 times the last one, modulo 2³¹ − 1: Stephen Park and Keith Miller, [*Random number generators: good ones are hard to find*](https://doi.org/10.1145/63039.63042), 1988.
 - The shape of the tiles: [paths in SVG](https://www.w3.org/TR/SVG2/paths.html).
 """
 
 nbText: """
-Why? "All at the same moment" is the trap. Think of two neighbours that disagree, one up and one down, both at odds with most of the arrows around them. Each
+Why? "All at the same moment" is the trap. Think of two neighbors that disagree, one up and one down, both at odds with most of the arrows around them. Each
 decides to change, at the same moment as the other: they disagree again. A chessboard, where *everybody* disagrees with everybody, turns into its negative at every turn, for ever.
 This says why a chessboard stays once it is there. Why a random start ends in one, and not in agreement, we saw happen and did not work out.
 
-The cure is an old one for such models, and Norman Margolus describes it in [*Crystalline Computation*](https://arxiv.org/abs/comp-gas/9811002): colour the cube like a chessboard and let the white arrows decide first, then the black ones. No
-two neighbours have the same colour, so nobody decides while a neighbour is deciding.
+The cure is an old one for such models, and Norman Margolus describes it in [*Crystalline Computation*](https://arxiv.org/abs/comp-gas/9811002): color the cube like a chessboard and let the white arrows decide first, then the black ones. No
+two neighbors have the same color, so nobody decides while a neighbor is deciding.
 """ & nimCode("ising.nim", "chessboard", "transitionInHalves") & &"""
 
 Now {halvesRun[^1].note.replace(" alike", "")} of the pairs agree after 20 turns, in the cube of the picture. The standard's text was careful: the rule "*seems* to". And as an

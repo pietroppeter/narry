@@ -16,7 +16,7 @@ nbText: """
 ## Where it stands
 
 The work goes in phases, and each gives the library something. A small tile is a step, in the
-colour its post has in the [devlog](devlog/): full when done, half full while it is built, an outline before.
+color its post has in the [devlog](devlog/): full when done, half full while it is built, an outline before.
 Press a phase to unfold its posts and the steps still to do, and a row for what it is about.
 """
 

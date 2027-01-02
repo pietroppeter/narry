@@ -511,7 +511,7 @@ proc combined[T](op: BinaryOp; t, u: Tensor[T]): Tensor[T] {.canFail.} =
   perPlain(op): mappedPairs(T, t, u, plain(theOp, x, y))
 
 proc floatsCombined[T: SomeFloat](op: BinaryOp; t, u: Tensor[T]): Tensor[T] {.canFail.} =
-  perFloatMaths(op): mappedPairs(T, t, u, T(binaryFloat(theOp, float(x), float(y))))
+  perFloatMath(op): mappedPairs(T, t, u, T(binaryFloat(theOp, float(x), float(y))))
   if op == bFloorDivide: mappedPairs(T, t, u, T(floorDivideFloat(float(x), float(y), T is float32)))
   elif op == bRemainder: mappedPairs(T, t, u, T(remainderFloat(float(x), float(y), T is float32)))
   else: mappedPairs(T, t, u, T(nextAfterFloat(float(x), float(y), T is float32)))

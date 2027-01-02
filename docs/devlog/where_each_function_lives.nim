@@ -64,7 +64,7 @@ This post looks for a rule that says in which of the three a function goes. It s
 What we found:
 
 - **The doubles are mostly the same function.** NumPy and SciPy share {linalgTwice} names of linear algebra and {fftTwice} of Fourier transforms. Called with their defaults, all the functions agree to the last digits except {differ.len}: `cholesky` gives the lower triangle in one and the upper in the other, and `qr` a small table or a full one.
-- **One double gives a wrong number.** For two points 5 centimetres apart on a map in metres, SciPy says {distance["scipy"].getFloat:.3f} and scikit-learn {distance["scikit-learn"].getFloat:.3f}. scikit-learn uses a faster formula that loses digits when two points are near each other and far from zero. A second copy is a second answer.
+- **One double gives a wrong number.** For two points 5 centimeters apart on a map in meters, SciPy says {distance["scipy"].getFloat:.3f} and scikit-learn {distance["scikit-learn"].getFloat:.3f}. scikit-learn uses a faster formula that loses digits when two points are near each other and far from zero. A second copy is a second answer.
 - **A home can be found with four questions**, and all {thousands(total("scipy") + total("scikit_learn"))} public names of SciPy and scikit-learn go through them. Of SciPy's {thousands(total("scipy"))}, {total("scipy", "narry")} go to narry, {thousands(total("scipy", "algy"))} to algy, {total("scipy", "learny")} to learny, and {total("scipy", "nowhere")} are left out.
 - **The proposal we started from holds, with one correction.** Clustering goes to learny, all of it. But LU, which writes a table, its rows reordered, as a product of two triangles, and which we had meant for algy, belongs in narry: `solve` already has one inside, the first half of its work, and for a table of 1,000 by 1,000 a plain loop outside is {ratio(looped("lu of 1000") / looped("lu of 1000 inside"))} times slower.
 - **A name lives in one library, with all its forms.** SciPy's `eigh(a, b)`, with a second table, goes to narry, beside `eigh(a)`.
@@ -76,8 +76,8 @@ What we found:
 SciPy's guide [still says so](https://docs.scipy.org/doc/scipy/tutorial/linalg.html): `scipy.linalg` *contains all the functions in* `numpy.linalg`, *plus some other more advanced ones*, and *is always compiled with BLAS/LAPACK support, while for NumPy this is optional*.
 Its developers would like fewer: *Reduce duplication of functions with* `numpy.linalg` is on [SciPy's roadmap](https://docs.scipy.org/doc/scipy/dev/roadmap-detailed.html).
 
-**SciPy and scikit-learn.** SciPy's k-means groups points around a few centres, and so does scikit-learn's. SciPy's own documentation of `kmeans` sends the reader away: *For more functionalities or optimal performance, you can use* `sklearn.cluster.KMeans`.
-For clusters inside clusters (a tree of merges, called hierarchical clustering) scikit-learn calls SciPy's, unless it is told which points are neighbours.
+**SciPy and scikit-learn.** SciPy's k-means groups points around a few centers, and so does scikit-learn's. SciPy's own documentation of `kmeans` sends the reader away: *For more functionalities or optimal performance, you can use* `sklearn.cluster.KMeans`.
+For clusters inside clusters (a tree of merges, called hierarchical clustering) scikit-learn calls SciPy's, unless it is told which points are neighbors.
 
 None of these reasons is ours. narry has its linear algebra in plain Nim, in one place, and algy and learny have no users yet whose programs could break.
 
@@ -118,7 +118,7 @@ nbText: &"""
 The distance between two points is: subtract, square, add, take the root. scikit-learn opens the square instead, `x² - 2xy + y²`, because `xy` for all the rows at once is one matrix product, the fastest thing a computer does. For 2,000 rows by 2,000, of 50 columns, it took
 {ms(distance["ms"]["scikit-learn"].getFloat)} milliseconds where SciPy took {ms(distance["ms"]["scipy"].getFloat)}.
 
-But when the points are near each other and far from zero, the three terms are huge and almost cancel, and what is left is their rounding. Here is that formula in Nim, with narry, on a map whose coordinates are metres (`asarray` makes an array of a list):
+But when the points are near each other and far from zero, the three terms are huge and almost cancel, and what is left is their rounding. Here is that formula in Nim, with narry, on a map whose coordinates are meters (`asarray` makes an array of a list):
 """
 
 nbCode:
@@ -205,7 +205,7 @@ Nothing in this post needs the third. When the project comes to GPUs, a later ph
 
 ### Does it learn from samples?
 
-A table whose rows are samples goes in, and what comes out was learnt from them: groups, a curve, a model that answers for new rows. That is learny, and so are **all of SciPy's clusters, {clusterNames} names**, with the tools for the tree of merges that scikit-learn does not have (cut it, draw it, compare two).
+A table whose rows are samples goes in, and what comes out was learned from them: groups, a curve, a model that answers for new rows. That is learny, and so are **all of SciPy's clusters, {clusterNames} names**, with the tools for the tree of merges that scikit-learn does not have (cut it, draw it, compare two).
 It costs SciPy nothing: no other part of SciPy's Python code calls its clusters. `gaussian_kde` moves for the same reason, since `KernelDensity` gives the same numbers.
 
 A test of statistics looks at samples too, but it answers a question about them and is done; so do a distance and a mean. Those are algy's.
@@ -232,7 +232,7 @@ let partsTable = tabella(rows, rownameCol = "part"):
   optCssTheme()
 
 nbText: &"""
-Most of it is simply algy's: nobody else has optimisers, splines, filters or distributions. Only `linalg`, `fft` and `cluster` move much, with a few names of `special` and `stats`.
+Most of it is simply algy's: nobody else has optimizers, splines, filters or distributions. Only `linalg`, `fft` and `cluster` move much, with a few names of `special` and `stats`.
 """
 nbFold "The table, part by part":
   nbTable partsTable
@@ -256,7 +256,7 @@ nbText: down
 nbText: """
 ### Should distances be in narry?
 
-Pietro asked, and it is a fair question: k-means, neighbours and many kernels stand on them. These are the distances of 2,000 rows from 2,000 others, with 50 columns:
+Pietro asked, and it is a fair question: k-means, neighbors and many kernels stand on them. These are the distances of 2,000 rows from 2,000 others, with 50 columns:
 """
 
 type Way = object
@@ -289,9 +289,9 @@ What would change the answer is a GPU, where a loop has to take the numbers out.
 
 Three more doubles are not in that list, because scikit-learn does not count them as functions:
 
-- **Trees that find neighbours** (`KDTree` in both, `BallTree` in scikit-learn only): in algy, and learny's neighbours stand on them.
-- **Newton's method with conjugate gradients.** scikit-learn has an adapted version of SciPy's, in which one call gives the value, the slopes and the curvature together; where a call is dear, that is much faster, [its code says](https://github.com/scikit-learn/scikit-learn/blob/1.10.0/sklearn/utils/optimize.py). The optimiser we wrote as an example never
-  calls the function: the caller computes and *tells* it the value and the slopes ([*An optimiser beside SciPy's*](../an-optimiser-beside-scipys/)). A Newton's method written like that could be told all three at once, whoever computes them. So the reason for a copy is gone, and one in algy is enough.
+- **Trees that find neighbors** (`KDTree` in both, `BallTree` in scikit-learn only): in algy, and learny's neighbors stand on them.
+- **Newton's method with conjugate gradients.** scikit-learn has an adapted version of SciPy's, in which one call gives the value, the slopes and the curvature together; where a call is dear, that is much faster, [its code says](https://github.com/scikit-learn/scikit-learn/blob/1.10.0/sklearn/utils/optimize.py). The optimizer we wrote as an example never
+  calls the function: the caller computes and *tells* it the value and the slopes ([*An optimizer beside SciPy's*](../an-optimiser-beside-scipys/)). A Newton's method written like that could be told all three at once, whoever computes them. So the reason for a copy is gone, and one in algy is enough.
 - **Special functions** (`expit`, `logsumexp`): scikit-learn has its own for arrays that are not NumPy's. In algy they work on every backend, as the ones of `examples/scipy/special.nim` do today.
 
 ### Tables that are nearly all zeros
@@ -299,7 +299,7 @@ Three more doubles are not in that list, because scikit-learn does not count the
 A sparse table keeps only the numbers that are not zero. `scipy.sparse` is {sparse["mentions_of_sparse"].getInt} of scikit-learn's {sparse["mentions_of_scipy"].getInt} mentions of SciPy (places where its Python code writes a name of SciPy's), which looks like what it needs most from SciPy. It needs less than it seems: {sparse["only_ask"].getInt} of them only ask *is this table sparse?*
 Of the {sparse["accept"].len + sparse["refuse"].len} models that can be made without arguments, {sparse["accept"].len} accept a sparse table and {sparse["refuse"].len} do not. Accepting one is not needing one: all of them take an ordinary table.
 
-So sparse tables are algy's if we make them, and **learny does not wait for them**. Whether they are worth it gets a research step of its own, [on the roadmap](../../roadmap/): which uses really need them (words counted in texts, categories turned into columns, graphs of neighbours), how large a table must be before they win, and what they would cost every model.
+So sparse tables are algy's if we make them, and **learny does not wait for them**. Whether they are worth it gets a research step of its own, [on the roadmap](../../roadmap/): which uses really need them (words counted in texts, categories turned into columns, graphs of neighbors), how large a table must be before they win, and what they would cost every model.
 
 ## One home, two doors
 

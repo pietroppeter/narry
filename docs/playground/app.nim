@@ -70,7 +70,7 @@ proc drawing(place: Element; svg: cstring) {.importjs: """((place, text) => {
   made.classList.remove('alone');
   place.append(made);
 })(#, #)""".}
-  ## A drawing in SVG, in the page's own colours. The program may have come with a link from anybody, so nothing but shapes and words gets in.
+  ## A drawing in SVG, in the page's own colors. The program may have come with a link from anybody, so nothing but shapes and words gets in.
 
 proc onLine(e: Element; fixed, broken: proc ()) {.importjs: """((e, fixed, broken) => {
   e.addEventListener('input', () => {                 // a phone's keyboard curls the quotes, and Python wants them straight
@@ -146,7 +146,7 @@ proc fill(root: Element) =
     again = root.querySelector(".app-again")
     knobs = root.querySelector(".app-knobs")
     editor = root.querySelector("textarea")
-    colour = editor.coloured()
+    color = editor.colored()
   var
     python: Python
     first = ""           # the program as it was picked, or as it came with the link
@@ -159,10 +159,10 @@ proc fill(root: Element) =
   proc program(): string = $editor.text
 
   proc changed() =
-    ## After any change of the program: the button that undoes it, the program's size, and its colours.
+    ## After any change of the program: the button that undoes it, the program's size, and its colors.
     again.hide(program() == first)
     editor.rows(min(60, program().countLines + 1))
-    colour()
+    color()
 
   proc press() {.async.}
 

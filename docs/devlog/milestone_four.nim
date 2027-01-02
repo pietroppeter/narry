@@ -67,7 +67,7 @@ narry is an array library for Nim that follows NumPy. M4 ends phase 3, the *usag
 
 ## The proof, run on this page
 
-A *logistic regression* learns from rows whose classes are known, and then tells the class of a new row. It learns in steps: at each step an optimiser changes the coefficients, the weights of the columns, to lower the *loss*, a number that says how wrong the regression still is. Ours has scikit-learn's default optimiser, L-BFGS, and its penalty on the squares of the coefficients.
+A *logistic regression* learns from rows whose classes are known, and then tells the class of a new row. It learns in steps: at each step an optimizer changes the coefficients, the weights of the columns, to lower the *loss*, a number that says how wrong the regression still is. Ours has scikit-learn's default optimizer, L-BFGS, and its penalty on the squares of the coefficients.
 The programs themselves are too long for this page. [A logistic regression like scikit-learn's](../a-logistic-regression-like-scikit-learns/) and [Many searches at once](../many-searches-at-once/) explain how they work, and both files are in the fold at the end. Here we only compare their answers with the originals'.
 
 We asked scikit-learn and SciPy for their answers once, and keep them in files, as we do with NumPy's. First the regression: nine fits, on each of narry's two backends, the parts that store the arrays and compute with them. `bkCpu` computes at once. `bkTape` records the operations,
@@ -208,14 +208,14 @@ block:
 nbText: &"""
 Three steps are new: *What a user types first*, *A function of one number, for a whole array*, and *Short rows, and the other dtypes in a browser*. They are in the next phase, whose plan will say when.
 
-The other half of the list is what we found in other people's work. SciPy's optimiser can [stop halfway and call it a success](../an-optimiser-beside-scipys/), and scikit-learn answers minus infinity for the logarithm of a very small probability, which
+The other half of the list is what we found in other people's work. SciPy's optimizer can [stop halfway and call it a success](../an-optimiser-beside-scipys/), and scikit-learn answers minus infinity for the logarithm of a very small probability, which
 [has a finite value](../a-logistic-regression-like-scikit-learns/). We told nobody: to report them or not is Pietro's choice.
 
 ## Looking back
 
 ### What went well
 
-- **Research with a try-out.** Three pieces of SciPy were written small before one was chosen, and the optimiser's rules were known before it was built. Each build step then took about 25 minutes.
+- **Research with a try-out.** Three pieces of SciPy were written small before one was chosen, and the optimizer's rules were known before it was built. Each build step then took about 25 minutes.
 - **Answers first, and two of them.** A fit looks for the coefficients where the loss is lowest, and scikit-learn stops before it gets there. Because the files held both places, a small difference never needed an argument.
 - **Measuring changed the plan.** In a browser, a first try at a matrix product in WebAssembly made a fit more than three times faster than with our own product. Then we found out why ours was slow, and fixed it, and WebAssembly was no faster. We would have borrowed something, that is, called fast code that others wrote, for nothing.
 - **The library stayed closed.** The examples may use only what a user can, and that rule turned every inconvenience into a line of the list above.
@@ -252,7 +252,7 @@ nbHumanDecisions 3
 nbText: &"""
 ## The checks
 
-CI, the checks that GitHub runs on every push, ran {ci["runs"].getInt} times since the last look: {ci["cancelled"].getInt} runs were cancelled by a newer push, and {(if ci["failed"].len == 0: "**none failed**" else: $ci["failed"].len & " failed")}. But it became slow. The table has the median time of the first twenty runs and of the last twenty, in seconds, and then two runs after the changes described below:
+CI, the checks that GitHub runs on every push, ran {ci["runs"].getInt} times since the last look: {ci["cancelled"].getInt} runs were canceled by a newer push, and {(if ci["failed"].len == 0: "**none failed**" else: $ci["failed"].len & " failed")}. But it became slow. The table has the median time of the first twenty runs and of the last twenty, in seconds, and then two runs after the changes described below:
 
 """
 

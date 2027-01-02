@@ -106,11 +106,11 @@ proc choose*(e: var Learner; what: string) {.raises: ArrayError.} =
     e.playing = false
     e.note = welcome
   of "square": e.brush = 0
-  of "disc": e.brush = 1
+  of "disk": e.brush = 1
   of "mixed": e.put(mixed(), "Two clouds that overlap. No line gets every point right.")
   of "apart": e.put(apart(), "Two clouds with a street between them. Watch the dashed lines after every point is right.")
-  of "ring": e.put(ring(), "Discs inside, squares around. Learn with a straight line first, then press bend.")
-  of "clear": e.put(Points(xy: zeros(@[0, 2]), kind: zeros(0)), "An empty board. Choose a square or a disc and tap.")
+  of "ring": e.put(ring(), "Disks inside, squares around. Learn with a straight line first, then press bend.")
+  of "clear": e.put(Points(xy: zeros(@[0, 2]), kind: zeros(0)), "An empty board. Choose a square or a disk and tap.")
   of "bend":
     let moved = e.steps > 0      # it was learning: go on with the other line
     e.shape = if e.shape == straight: curved else: straight
@@ -140,7 +140,7 @@ proc buttons*(e: Learner): string =
   proc row(inside: string): string = "<div class=\"app-buttons\">" & inside & "</div>"
   row(button("learn", playName(e.playing, "learn")) & button("one", "step") & button("forget", "forget") &
       switchButton("data-do=\"bend\"", "bend", e.shape == curved)) &
-    choice("do", {"square": "■ squares", "disc": "● discs"}, (if e.brush == 0: "square" else: "disc"), "A tap adds") &
+    choice("do", {"square": "■ squares", "disk": "● disks"}, (if e.brush == 0: "square" else: "disk"), "A tap adds") &
     row(button("mixed", "mixed") & button("apart", "street") & button("ring", "ring") & button("clear", "clear")) &
     choice("do", {"rate0": "small", "rate1": "good", "rate2": "too big"}, "rate" & $rates.find(e.rate), "Steps")
 
@@ -149,7 +149,7 @@ func note*(e: Learner): string = e.note
 proc panel*(e: Learner): string {.raises: ArrayError.} =
   "<p class=\"app-facts\">" & e.facts & "</p><div class=\"app-drawing\">" &
     board("<g data-part=\"picture\">" & e.picture & "</g><rect data-i=\"board\" width=\"340\" height=\"340\" fill=\"transparent\"/>",
-      "A board with purple squares and blue discs, and the line that parts them") &
+      "A board with purple squares and blue disks, and the line that parts them") &
     "</div><p class=\"app-note\">" & e.note & "</p><div data-part=\"buttons\">" & e.buttons & "</div>"
 
 proc fresh*(): Learner {.raises: ArrayError.} =

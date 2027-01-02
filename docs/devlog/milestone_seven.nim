@@ -170,7 +170,7 @@ nbText: """
   let found = {
     "side-pyscript": "narry runs in a web page written in Python. It also showed a mistake: where an `int` has 32 bits, narry could not hold the larger seeds for random numbers.",
     "side-playground": "Seven short programs to change and run in the page. It showed that narry had no public way to hand over its numbers as bytes, which a picture needs.",
-    "side-draw-a-digit": "Draw a digit and Python guesses it. The first model did well on its own test but often failed on digits drawn in the page, until it learnt from pictures drawn the same way as yours.",
+    "side-draw-a-digit": "Draw a digit and Python guesses it. The first model did well on its own test but often failed on digits drawn in the page, until it learned from pictures drawn the same way as yours.",
     "side-formula-landscape": "Type a formula and move over its hills. It showed that a function you write yourself can lose a NaN (the float that means *not a number*) where narry's own function keeps it.",
     "side-deep-zoom": "A map of Julia sets, and what to do when a number runs out of digits."}
   var t = ""
@@ -244,7 +244,7 @@ for (job, _) in jobs:
 nbText: &"""
 ## The checks
 
-CI ran {ci["runs"].getInt} times in the phase. {ci["cancelled"].getInt} runs were cancelled by a newer push, and {ci["failed"].len} failed, all on pull requests, {failedIn("pages")} of them in the job that builds and checks the pages. No run on `main` failed.
+CI ran {ci["runs"].getInt} times in the phase. {ci["cancelled"].getInt} runs were canceled by a newer push, and {ci["failed"].len} failed, all on pull requests, {failedIn("pages")} of them in the job that builds and checks the pages. No run on `main` failed.
 
 The table shows how long each job takes in seconds: the median of the first twenty runs that passed and of the last twenty (of eight, for the stage, which is new). A dash means that the job did not exist yet. A *backend* is the part of narry that holds the numbers and computes, and a program can add its own.
 

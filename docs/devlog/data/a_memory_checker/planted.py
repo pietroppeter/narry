@@ -17,7 +17,7 @@ BUGS = [
     ("too-early", "A diagonal does not say that it uses the array's numbers", cpu, "  strides[n - 2] = down + across\n  result = CpuArray(buf: a.buf,",
      "  strides[n - 2] = down + across\n  proc nobody(owner: pointer) {.cdecl, raises: [].} = discard\n  var lent = a.buf\n"
      "  if a.dt == dtInt64 and not a.buf.frozen: lent = borrowedBuffer(dtInt64, cast[pointer](rowOf(a.buf.i64)), a.buf.i64.len, nobody, nil)\n  result = CpuArray(buf: lent,"),
-    ("neighbour", "A diagonal starts one number too far", cpu, "a.offset + row * down + column * across", "a.offset + row * down + column * across + 1"),
+    ("neighbor", "A diagonal starts one number too far", cpu, "a.offset + row * down + column * across", "a.offset + row * down + column * across + 1"),
 ]
 LOST = re.compile("lost|LeakSan|error: leak")   # a report of a leak
 # A bug that a test of ours names outright is shown by a program instead, as a user might write it

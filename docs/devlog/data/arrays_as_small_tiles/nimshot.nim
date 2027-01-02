@@ -43,11 +43,11 @@ var
   filmDuration = 5.0
   drawProc: proc (t: Time) {.nimcall.}
 
-# ------------------------------------------------------------------ colours and time
+# ------------------------------------------------------------------ colors and time
 func rgb*(r, g, b: int; a = 1.0): Color = Color(r: r.uint8, g: g.uint8, b: b.uint8, a: a.float32)
 func alpha*(c: Color; a: float): Color = Color(r: c.r, g: c.g, b: c.b, a: (c.a * a).float32)
 func mix*(a, b: Color; t: float): Color =
-  ## Blend two colours, `t` from 0 (all `a`) to 1 (all `b`).
+  ## Blend two colors, `t` from 0 (all `a`) to 1 (all `b`).
   let t = clamp(t, 0.0, 1.0)
   template m(x, y: uint8): uint8 = uint8(round(x.float + (y.float - x.float) * t))
   Color(r: m(a.r, b.r), g: m(a.g, b.g), b: m(a.b, b.b), a: (a.a + (b.a - a.a) * t).float32)
@@ -86,7 +86,7 @@ proc hexagon*(name: string; i: int; cx, cy, w: float; fill: Color; morph = 1.0) 
   if fill.a <= 0.002 or w <= 0: return
   let h = w * (1 + 0.1547 * morph)
   cmds.add Cmd(kind: ckHex.uint32, key: keyOf(name, i), rgb: packRgb(fill), x: cx - w / 2, y: cy - h / 2, w: w, h: h, r: morph, a: fill.a)
-proc disc*(name: string; i: int; x, y, r: float; fill: Color) =
+proc disk*(name: string; i: int; x, y, r: float; fill: Color) =
   panel(name, i, x - r, y - r, 2 * r, 2 * r, fill, r)
 
 proc label*(text: string; size: float; face = FaceRegular): Label =

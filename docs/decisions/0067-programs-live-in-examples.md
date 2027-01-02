@@ -8,14 +8,14 @@ date: 2026-12-25
 ## Context
 
 The usage phase (decision 0066) writes two things with narry: a logistic regression in scikit-learn's
-style, with its optimiser, and a piece of SciPy. Its goal says that neither ends up in the library. Its
+style, with its optimizer, and a piece of SciPy. Its goal says that neither ends up in the library. Its
 step [Answers of scikit-learn and SciPy to compare with](../devlog/two-answers-for-every-fit/) had to say where
 they go. Four places were weighed:
 
 - **In `src/narry/`**, as modules the entry point leaves out. They would be shipped, documented and kept
   working like the library, and could use what the library keeps to itself, which hides the gaps we look for.
 - **In the data folder of the post that builds them**, as the side quests do. A dated post is not rewritten, and
-  the regression needs the optimiser that another post builds.
+  the regression needs the optimizer that another post builds.
 - **In a repository of their own.** It is where a real port of scikit-learn would live. Today every gap found
   would need two pull requests, in two places, with the library pinned between them.
 - **In a folder of this repository**, beside `src/`.

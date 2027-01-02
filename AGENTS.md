@@ -23,7 +23,7 @@ page; the page *How agents build narry* explains the work for people. It is adap
   a decision record says the difference is wanted (decision 0004).
 - narry is MIT (`LICENSE`). NumPy is BSD-3-Clause: a file ported from NumPy, or from any
   other project, starts with a header naming the file it comes from (`## port-of:`), and the
-  first such file adds a `NOTICE` with the copyright notices. Check the licence of anything
+  first such file adds a `NOTICE` with the copyright notices. Check the license of anything
   before reading it closely or reusing it.
 - Everything outside this repository is read only: no issues, comments or pull requests on Nim,
   Nimony, NumPy, the standard or any other project. What we find about them goes in a post.
@@ -194,7 +194,7 @@ page; the page *How agents build narry* explains the work for people. It is adap
   `src/narry/factors.nim` (ported in part from LAPACK) works on a `Grid`, a table as one row of floats; `src/narry/schur.nim` has `eig`'s solver, always in complex numbers, which balances a table first. `tests/test_factors.nim` runs every hard table
   through them on every backend; `pinv` and `matrixRank`, which have one right answer, are compared with NumPy's (`reference/decompositions/pinv.nim`). A new
   one adds its tables to `tools/decompositions.py` first. **Put back, a wrong small value passes** when the table has far larger numbers: `eig`'s tables hold their exact eigenvalues and how far a
-  rounding moves each (`exact_eigenvalues`), and a rounding is counted beside the part of the table it belongs to, never beside the whole. A walk that looks for values that are nothing asks beside its neighbours as well as beside the whole
+  rounding moves each (`exact_eigenvalues`), and a rounding is counted beside the part of the table it belongs to, never beside the whole. A walk that looks for values that are nothing asks beside its neighbors as well as beside the whole
   table, or it never ends on a table whose values are all equal.
 - **`vectorize` is in `src/narry/everynumber.nim`** (decision 0132), plain Nim outside the backends too. Its body is a template for each count of arguments, because Nimony has another type for a
   function that holds something, and checks a generic before it knows the types. The overloads for floats alone are what lets `vectorize(sin, x)` choose among functions of one name: keep them.
@@ -267,7 +267,7 @@ page; the page *How agents build narry* explains the work for people. It is adap
   written for C: each is two loops, for each operation and dtype (the first version made a C file of 74 MB).
 - **The GPU backend** (`src/narry/backends/gpu.nim`; decision 0121) is imported by nothing too. `sh tools/gpu.sh r tests/all.nim` fetches wgpu-native and runs the suite on it, and
   `NIMONY_FLAGS="$(sh tools/gpu.sh --flags)" sh tools/nimonytest.sh` does on Nimony. Without a GPU it needs `mesa-vulkan-drivers`. In `gpu/`: `through_wgpu.c` has every call to WebGPU and all the state (Nimony refuses a global that
-  is not synchronised), `kernels.nim` the text of the kernels, `careful.nim` the functions that pass the judge (decision 0117).
+  is not synchronized), `kernels.nim` the text of the kernels, `careful.nim` the functions that pass the judge (decision 0117).
   - **An operation is written down, not run** (decision 0122): `Numbers` is either a room or the operation that gives it, and `compute` turns a formula into one kernel (`Plan`, `Recipe`). Before anything touches a room, `compute` the numbers; before
     a write, `ownRoom`. What reads `x.room` without it reads whatever was there.
   - A step hands a float to the next through `kept` (`kernels.nim`), or the driver's compiler rewrites the formula and its last bit moves. A number of the program is told, never written in a kernel's text. A change there runs `randomPrograms` in `tests/gpu/test_gpu.nim`, on a Mac too (CI does):
@@ -362,12 +362,12 @@ page; the page *How agents build narry* explains the work for people. It is adap
   - A new elementwise operation is a name in `ops.nim`, a branch in a kernel of `kernels.nim` and a branch in the
     `per...` template of its family. One as cheap as an addition is also a line in `isPlain`, in `perPlain` and in
     `plain` (`plain.nim`); integers wrap around with `compat/wrapping.nim`. `supports` says for which dtypes it is,
-    `operandDType` what its arguments become first (integers that are divided become `float64`), and a maths function
+    `operandDType` what its arguments become first (integers that are divided become `float64`), and a math function
     that a target lacks or answers differently goes in `compat/maths.nim`.
   - **Keep the loops in several files** (the post *What a first build costs*): Nim gives the C compiler a file for each module, and one core works on each. In one file
     a first `-d:release` build took 50 seconds, and in nine it takes 15. When one of them takes much longer than the others, split it. What a file hands to another
     is a procedure that is not generic: a generic one is compiled in the file that calls it.
-  - Keep each procedure that holds loops small (one family): a JavaScript engine does not optimise a function of thousands
+  - Keep each procedure that holds loops small (one family): a JavaScript engine does not optimize a function of thousands
     of lines. A template may not use a name another template injects (Nimony checks it when declared): write the loop
     in a procedure.
 - **The CPU backend is also a library with a C interface** (decisions 0003 and 0087): `nim r tools/library.nim` builds it from `src/narry/capi.nim`, and
@@ -398,7 +398,7 @@ page; the page *How agents build narry* explains the work for people. It is adap
   - **A page that runs Python does it in a worker**, with `docs/playground/pyworker.nim`: the page still answers while Python computes, and a program that never ends can be stopped. The page *Playground* (`docs/playground.nim`) has its
     programs in `docs/playground/programs/`, a file each, listed in `app.nim`: short lines, for a phone, and `name = 0.40     # 0.30 to 0.90` makes a slider. A drawing that a program gives is cleaned before it enters the page (`drawing` in
     `app.nim`), because a program may come with a link from anybody. After a change, run `node docs/devlog/data/a_playground_in_python/safari.mjs SITE` on a Mac: it presses everything in Safari, and with `iphone` after it, in the iPhone simulator.
-    A box where a reader types Python gets its colours from `docs/playground/pyeditor.nim`. A canvas that numbers are painted on asks for `willReadFrequently`: Safari on a machine without a GPU leaves any other one blank, and says nothing.
+    A box where a reader types Python gets its colors from `docs/playground/pyeditor.nim`. A canvas that numbers are painted on asks for `willReadFrequently`: Safari on a machine without a GPU leaves any other one blank, and says nothing.
   - **What narry has beyond the standard goes there too** (decision 0130): a step that adds something of the kind says whether Python gets it. Its name and arguments are NumPy's or SciPy's where they have one,
     even where narry in Nim says it another way (`ix_` is `blockAt`), and it is listed in the README under *Beyond the standard*. A generator is a handle as an array is; `say` answers with text.
   - **The GPU backend is in every wheel but the one for a web page, and WebGPU's library in none**: `_library.py` finds it in the package `wgpu` (the extra `gpu`) and `gpuLibrary` opens it. When `tools/gpu.sh` moves to another version, `wgpu` moves
@@ -432,7 +432,7 @@ page; the page *How agents build narry* explains the work for people. It is adap
 - **The product of two tables of floats may use the processor's wide registers** (decision 0096, an exception to 0088 for this one request; `backends/cpu/wide.nim`, whose
   kernels are in `kernels.c`; the posts *A product as wide as the processor* and *The wide product, elsewhere*). Nim 2 and Nimony, with gcc or clang, on Intel's and AMD's processors and on a Mac: blocks of 256 steps and 96 rows, a tile
   of 6 by 8 or 12 by 16 items in registers, the kernel chosen when the program starts. The order of each item's additions is the plain loops', so the bits are. After a change
-  there, run `tests/test_wide.nim` with `-d:release` too (a build without optimisation never fuses a product and its sum, and hides that mistake), with gcc and with clang, and the
+  there, run `tests/test_wide.nim` with `-d:release` too (a build without optimization never fuses a product and its sum, and hides that mistake), with gcc and with clang, and the
   post's `measure.sh`: its page fails to build when a shape is slower than the plain loop. `setWideLanes(0)` gives the plain loops in a test or a measurement.
 - **To see where a program's time goes**, build it with the backend that holds a stopwatch,
   `docs/devlog/data/where_a_fit_spends_its_time/watch.nim` (its first comment says how): it times every request, on C and on JavaScript.
@@ -513,7 +513,7 @@ page; the page *How agents build narry* explains the work for people. It is adap
   rarer ones fields of `drawOptions`. It works on a `Strided` (the memory as one row, a
   shape, strides, an offset), so a post with a toy of its own fills one and gets the same
   drawing. It writes its own digits for a float, so the three targets draw the same text:
-  keep it free of `$` on a float. A drawing has classes and no colour for its tiles;
+  keep it free of `$` on a float. A drawing has classes and no color for its tiles;
   `drawCss()` has the rules, on CSS variables, and `docs/theme.nim` maps them to the tokens.
 - A page shows a drawing with `nbFigure "caption": draw(a, memory = true)`: the picture
   with its caption in its frame and, joined under it with no gap, the code as it is written in the page (Pietro, 29 December 2026; code and
@@ -529,7 +529,7 @@ page; the page *How agents build narry* explains the work for people. It is adap
   band of squares, which moves slowly; a tap makes a square large, with its words and the way to its page. Each finished side quest has one square there
   (`docs/index.nim`; a picture by `tools/clips/tiles.js` and `crop.py`), which shows what narry computed, and a short film when it has a figure that moves (a few words in `tools/clips/films.js`, then `films.sh NAME`, which writes it into a checkout of narry-media). A few films play at a time, at random. The page *How the home page is made* (`docs/hero.nim`) has the decisions behind the band and how to change it: a change to the top of the page changes it too. Then what narry is, by what each phase brought, with
   arrays drawn by `draw`: a phase that brings something new to a user adds its section. Then how to install it, and how it was built, with the
-  phases and their coloured squares, as on the Roadmap. A short part on speed says that being the fastest is not narry's goal, and gives the numbers of the last run.
+  phases and their colored squares, as on the Roadmap. A short part on speed says that being the fastest is not narry's goal, and gives the numbers of the last run.
 - **An operator is a function under another name** (`src/narry/operators.nim`): `a + b`
   is `add(a, b)`, and it adds nothing but the spelling. A number on either side becomes an
   array with no axes of the dtype NumPy gives it (`beside`): the array's own, `float64` for a
@@ -644,9 +644,9 @@ page; the page *How agents build narry* explains the work for people. It is adap
 - **A fit has two answers in the files**: where scikit-learn stopped (`coef`, `intercept`, `loss`, `steps`), and the lowest
   point of the loss (`lowestCoef`, `lowestIntercept`, `lowestLoss`), found with 50 digits. `closeCoef` is
   scikit-learn again with `tol` 1e-8, `stop` why it stopped, and `reach` times the largest slope left bounds the distance to the lowest point. At its defaults
-  scikit-learn stops about 3 parts in 10,000 away from the lowest point, so an optimiser of ours is held to the
+  scikit-learn stops about 3 parts in 10,000 away from the lowest point, so an optimizer of ours is held to the
   lowest point, and only loosely to scikit-learn's numbers. `apart(got, want)` is the distance; the caller says how
-  much is allowed, and why. Check `lossAt` and `slopeAt` first: the formula at a given point, with no optimiser in the way.
+  much is allowed, and why. Check `lossAt` and `slopeAt` first: the formula at a given point, with no optimizer in the way.
 - `examples/scipy/elementwise.nim` solves many small problems at once, and `search` in it is the loop for others of that kind.
   An array of its state that the loop shrinks is a field of an object, and `fields` walks them; a choice between two numbers is a
   `where`, and a mask is for work that must not be done. Its cases are calls with settings in `elementwise_cases` of `tools/fits.py`.
@@ -658,12 +658,12 @@ page; the page *How agents build narry* explains the work for people. It is adap
   `tell(value, slopes)` while `why` is `walking`. It takes SciPy's steps, so another number of steps is a bug, except where the function has
   no finite number (decision 0075). Its search along a direction is `search.nim`, a port: change it only with SciPy's C beside it.
   `fitOf` in `tests/answers.nim` fits a regression with scikit-learn's settings.
-- **Rows where the caller put them, the optimiser on `bkCpu`** (decision 0124): the coefficients go to the rows with `to`, and the slopes and the loss come back in one array, so on a GPU a look is one wait (`aFitWaitsOnceALook` in `tests/gpu/test_gpu.nim`). In `float32`, and only there, the walk asks the slopes when the loss cannot tell a small step, so its steps are not always SciPy's.
+- **Rows where the caller put them, the optimizer on `bkCpu`** (decision 0124): the coefficients go to the rows with `to`, and the slopes and the loss come back in one array, so on a GPU a look is one wait (`aFitWaitsOnceALook` in `tests/gpu/test_gpu.nim`). In `float32`, and only there, the walk asks the slopes when the loss cannot tell a small step, so its steps are not always SciPy's.
 - `examples/scikit_learn/pca.nim` and `linear_regression.nim` stand on the decompositions; `checks.nim` has what every model asks of `X` first. A direction may point either way: `pointed` turns it as scikit-learn
   does (`svd_flip`), and only then is it compared with the exact one. The value of an enum of an example must not be the name of a function of the library: on Nimony `full` is then taken for the other.
 - **scikit-learn's own tests** run on our arrays with `bash docs/devlog/data/a_pca_and_a_line/python/again.sh OUT` (a minute; needs uv). All 770 pass; run it after a change to what a function of the standard answers.
 - `examples/scikit_learn/logistic_regression.nim` is the shape of a model (decision 0078): `logisticRegression(alpha = 0.1)` has the settings, `fit(X, y)` gives back
-  another object, which has `predict` and what was learnt, with scikit-learn's names in camelCase (`coef_` is `coef`). `expit`, `logExpit`, `logsumexp` and `softmax` are in `examples/scipy/special.nim`: use them,
+  another object, which has `predict` and what was learned, with scikit-learn's names in camelCase (`coef_` is `coef`). `expit`, `logExpit`, `logsumexp` and `softmax` are in `examples/scipy/special.nim`: use them,
   not the formula of a textbook, which overflows.
 - **A program that keeps an array it was handed copies it** (`astype(x, dtFloat64)` does): `b = a` shares the numbers, and the caller may write over them.
 - **Every function has one home** (decision 0114; the post *Where each function lives*). Ask in this order: the standard names it (narry); it is much slower written outside, even as a plain loop on `values`, measured, and has a caller (narry); it learns from a table of samples (scikit-learn's side, all clusters
@@ -672,7 +672,7 @@ page; the page *How agents build narry* explains the work for people. It is adap
   written three times before `examples/scipy/special.nim`.
 - **An example marks what can fail with `{.raises: ArrayError.}`**, as a user's program does, and includes nothing of `compat/` (decision 0094), and so does the test that calls it:
   on Nimony with `-d:narryStop`, `canFail` says nothing, and a procedure without a mark may not call one that has it.
-- **A model that learns by products only multiplies its table** (`X ∙ w`, `r ∙ X`): it never fills, centres or copies it. Then a sparse table, or one that keeps only the positions of categories, can come in by changing
+- **A model that learns by products only multiplies its table** (`X ∙ w`, `r ∙ X`): it never fills, centers or copies it. Then a sparse table, or one that keeps only the positions of categories, can come in by changing
   types (the post *Are sparse tables worth it?*; decision 0118). There is no sparse backend: anything but a product would fill it.
 - **In a generic procedure, `a[_, 0]` does not compile on Nim 2**: write `a[wholeAxis, 0]`. Do not call a type parameter `T` there, because `x.T` is then the type and not the transpose, and name with `mixin` what each type brings (`shape`, `∙`).
 - An example has a test, `tests/test_<piece>.nim`, on the three targets; `tests/test_fits.nim` checks the files themselves.
@@ -988,6 +988,7 @@ tools/                  setup.sh, nimony.sh, nimonytest.sh, onelooptest.sh, link
   bigfiles.nim          fails on a file over 1 MB that bigfiles.txt does not name, with the reason, and on a film or a GIF
   media.nim             the files of narry-media: writes their list, docs/data/media.json; --check asks whether each is online
   asking.nim            what effort, releases and weigh share: starting a program, asking GitHub, moments in UTC
+  spelling.nim          finds British spellings, for CI; --update writes the American ones
   parts.nim             compares docs/data/parts.json with the code: every file in a part, every import allowed; reads the `did` of the posts
   calls.nim             three calls followed through the parts, for the page Architecture; --update writes docs/data/calls.json
   humandecisions.nim    reads the human decisions with yammy; --check checks every entry
@@ -995,9 +996,9 @@ tools/                  setup.sh, nimony.sh, nimonytest.sh, onelooptest.sh, link
 stage/                  what a new repository starts from: its rules, its CI, its first pages, with @NAME@ to fill in
 docs/                   the site: every page is a nimib notebook, built by Nim 2
   all.nim               builds every page in one program; a new page adds its import here, a post nothing
-  theme.nim             the look: fonts, colours, every CSS rule
+  theme.nim             the look: fonts, colors, every CSS rule
   blocks.nim            the blocks of the pages, the pin, and usePage / usePost
-  highlighter.nim       the colours of code in other languages than Nim, when a page is built and inside a page
+  highlighter.nim       the colors of code in other languages than Nim, when a page is built and inside a page
   library.nim           whose site this is: name, address, the pin, and what the framework pages say about narry alone
   pages.nim             sitePages, the list of the living pages
   site.nim              the data the living pages share
@@ -1030,7 +1031,7 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   upstream.nim          the page Upstream debt: what could move to another project, from data/upstream.json
   hero.nim              the page How the home page is made: the band of squares at its top, its films, what was decided
   reviewing.nim         the page How to review a page: Bubble Star for a reader, and where to send a review
-  look.nim              the page The look: colours, typefaces, every block and every part figures share, at work
+  look.nim              the page The look: colors, typefaces, every block and every part figures share, at work
   figures/              what the interactive figures share: controls.nim (sliders, choices, switches), loudspeaker.nim and audio.nim, fingers.nim, paint.nim (a picture by the GPU), look_app.nim (the figures of The look)
   switches.nim          the page Switches: the compile switches the library reads
   backends.nim          the page Backends: the ones there are, what each can do, how a program adds one
@@ -1087,8 +1088,8 @@ docs/                   the site: every page is a nimib notebook, built by Nim 2
   25 December 2026 or before, and gets its number in the next pull request that touches it. Two posts with one number fail the
   build.
 - Its second line is `## kind: research` (or `plan`, `build`, `tooling`, `performance` for one that is mainly about speed, `prose`, `look`, `release`, `side` for a
-  side quest). **`prose` is work that changes how we tell something that is already there** (decision 0143; Pietro, 1 January 2027): titles, openings, captions, pictures that explain, the order of an article. **`look` is work on how the pages look and are used** (decision 0144; Pietro, 1 January 2027): colours, corners, controls, the order of things on a page. The article of a new piece of work is part of that work, and has its kind. The kind is all a post has to say: the devlog list, the home page and the post
-  itself show it as a tag with its word and its colour (`kindTag`, `nbPostCard`), in the order of `postKinds` where they are listed, and the
+  side quest). **`prose` is work that changes how we tell something that is already there** (decision 0143; Pietro, 1 January 2027): titles, openings, captions, pictures that explain, the order of an article. **`look` is work on how the pages look and are used** (decision 0144; Pietro, 1 January 2027): colors, corners, controls, the order of things on a page. The article of a new piece of work is part of that work, and has its kind. The kind is all a post has to say: the devlog list, the home page and the post
+  itself show it as a tag with its word and its color (`kindTag`, `nbPostCard`), in the order of `postKinds` where they are listed, and the
   roadmap does the same for a step.
 - After `nbInit`, call `nb.usePost()`: it sets the output file, the look, the title, the
   contents and Bubble Star. Then Markdown and blocks, then `nbSave`.
@@ -1141,7 +1142,7 @@ nbSave
 - **Every post has its content as plain Markdown too**, `docs/devlog/data/<the notebook's name>/content.md`: what the post says, without its style, in at most 500 words, for agents and for whoever rewrites it. It is written from the finished text, and a pull
   request that changes what the post says changes it too. The site serves it beside the post as `index.md` (`usePost` does it), and `llms.txt` says so: write its links as whole addresses. `tools/agentfiles.nim` fails for a post without one.
 - **A `content.md` says first what the post brought** (decision 0138; Pietro, 1 January 2027), in a block of YAML right under its title, outside the 500 words: one to four lines such as
-  `- {kind: fixed, part: requests, what: "A refused operation gives its memory back on Nim 2"}` under `did:`. The kinds are `added`, `fixed`, `faster`, `found` (learnt, and nothing changed), `rule` and `open` (known, and not done); the part is an id of
+  `- {kind: fixed, part: requests, what: "A refused operation gives its memory back on Nim 2"}` under `did:`. The kinds are `added`, `fixed`, `faster`, `found` (learned, and nothing changed), `rule` and `open` (known, and not done); the part is an id of
   `docs/data/parts.json`. The page *Architecture* lists them by part. `tools/parts.nim` fails for a post without one. What waits for what is the roadmap's, and is not said here.
 - Lead with the findings. Readable on a phone in ten to fifteen minutes; long listings and raw
   data go in `nbFold`. End with `## What this changes for narry` (in a side quest, `## What
@@ -1167,12 +1168,12 @@ nbSave
   `nbMath(latex, caption)` for a formula on a line of its own (KaTeX from `docs/assets/katex/`, never nimib's `useLatex`, which takes it from another site), and
   `nbInteractive` with `nbAppScript` for a figure that answers when pressed: its code is Nim,
   compiled with `nim js` when the page is built and inlined, never JavaScript written by hand. No HTML tags in `nbText`, no CSS
-  and no colours in a page. What is needed a second time becomes a block in `docs/blocks.nim`,
+  and no colors in a page. What is needed a second time becomes a block in `docs/blocks.nim`,
   and its CSS goes in `docs/theme.nim`, from the tokens. `nbRawHtml` is a last resort, with a
   comment saying why.
 - **What belongs together looks like one component** (Pietro, 29 December 2026): one border around it and no gap inside, as a picture with its code or with the fold under it, and code with what it prints. `docs/theme.nim` joins
   them because they follow each other on the page, so a new block of the kind gets its rule there.
-- Notes have kinds: `nkReference` for what the standard says or NumPy does (primary colour),
+- Notes have kinds: `nkReference` for what the standard says or NumPy does (primary color),
   `nkNim` for how narry does it in Nim and Nimony (secondary), `nkDone` for what was
   verified, `nkMade` for how something is made, in lime (the cards of *How it is made* on the home page), `nkWarning`, `nkQuestion` for what is open (for Pietro or a later step), `nkInfo`,
   `nkPlain`.
@@ -1180,15 +1181,15 @@ nbSave
   struggle. Tables: a Markdown table for a few rows of text; tabelline (`tabella(rows): ...`
   with `optCssTheme()`, then `nbTable t`) for data. Diagrams: `nbMermaid(text, caption)`, Mermaid
   text drawn by [nimaki](https://github.com/pietroppeter/nimaki) when the page is built, in
-  the colours of the look, with its text folded under it; `nbTimeline(text, caption)` for a Mermaid timeline, drawn as a plain line that fits a phone; `nbFigure` for a
+  the colors of the look, with its text folded under it; `nbTimeline(text, caption)` for a Mermaid timeline, drawn as a plain line that fits a phone; `nbFigure` for a
   narry array, drawn by the library; `nbSvg(svgText, caption)` for a drawing the page
   makes itself.
 - The look is Tessere, the tiles of a mosaic (`docs/theme.nim`; decision 0010), in two modes,
-  light and dark, from six colour tokens per mode: paper (marble), ink (basalt), primary
+  light and dark, from six color tokens per mode: paper (marble), ink (basalt), primary
   (porphyry purple: the reference, and what is being built now), secondary (blue glass:
-  narry, Nim, links), warning (gold leaf, never text), success (malachite: done). Three more are only for kinds: `--pink` for `prose`, `--orange` for `look`, `--lime` for `tooling`, so that green says only that something is done or right (teal was tried, and was too easy to take for the blue of `research`; decision 0148). Do not add a fourth: in a small square it could not be told from the others. A photograph takes its greys from `--photo-dark` and `--photo-light`,
+  narry, Nim, links), warning (gold leaf, never text), success (malachite: done). Three more are only for kinds: `--pink` for `prose`, `--orange` for `look`, `--lime` for `tooling`, so that green says only that something is done or right (teal was tried, and was too easy to take for the blue of `research`; decision 0148). Do not add a fourth: in a small square it could not be told from the others. A photograph takes its grays from `--photo-dark` and `--photo-light`,
   the same in both modes, so that light stays light. The purple tile of the mark is **Tesserina** (Pietro, 31 December 2026), narry's small mascot:
-  purple at home with the other three, yellow, the colour of side quests, while away on one (the film of *Side quests in clay*). Check a new block in both modes and at
+  purple at home with the other three, yellow, the color of side quests, while away on one (the film of *Side quests in clay*). Check a new block in both modes and at
   390px wide.
 - **Corners come in two sizes** (Pietro, 1 January 2027; the page *The look*, section *Corners*): a small tile takes `var(--dot)`, a part of its side, the same as the tiles of the logo; a sheet (a card, a note, code, a figure, a button) takes `var(--sheet)`.
   A new part takes one of the two, never a number of its own.
@@ -1209,7 +1210,7 @@ nbSave
 - **The header is one line, on a phone too** (Pietro, 27 December 2026): the mark and the name (the way home), the part of the site (`section`, a word or
   two, at most as long as *Nim 2 and Nimony*; the home page says *Home*, so that a screenshot shows where it was taken), then an icon each for the contents, Bubble Star, the light or dark mode and GitHub. It stays in sight while the page scrolls (Pietro, 31 December 2026), so
   `scroll-padding-top` in `docs/theme.nim` keeps what a link leads to under it, and a title needs no way back to the contents. No page says that it is dated or kept up to date.
-- **The page *The look*** (`docs/look.nim`; Pietro, 28 December 2026) shows the colours, the typefaces, every block and every part that figures share, each at work. A new block of `docs/blocks.nim` gets its
+- **The page *The look*** (`docs/look.nim`; Pietro, 28 December 2026) shows the colors, the typefaces, every block and every part that figures share, each at work. A new block of `docs/blocks.nim` gets its
   place there in the same pull request, or the page does not build; so does a new shared part of figures.
 - **A figure takes its controls from `docs/figures/controls.nim`** and never draws its own: `slider` (with `marks`, the small buttons that hang from the values they name, and `steps` for − and +), `sliderLine` where there are several,
   `choice` for one of several, `switchButton` for a part that is there or not, `playName` for *▶ play* and *■ stop*. A plain button starts something. If its name still says what is shown after it was pressed, it is a choice. What a second figure needs moves to
@@ -1227,15 +1228,15 @@ nbSave
   of this repository; `nim r -d:ssl tools/links.nim --external` asks other sites too (404 and
   410 fail). CI runs the first on every run and the second once a week.
 - `nim r tools/drift.nim --fail --allow:docs/theme.nim --allow:docs/blocks.nim docs/` (in CI) fails when a page holds HTML, a style, a script or a
-  hex colour.
+  hex color.
 
 ## Bubble Star, for reviews
 
 - **Every page has [Bubble Star](https://github.com/pietroppeter/bubble-star)** (Pietro, 31 December 2026; decision 0139), which began here as the review mode and now has a repository of its own. A reader meets that name on the pages; *a review* is what a reader writes and sends.
 - **Change it there, never here.** Every page loads the newest script from Bubble Star's own site (Pietro, 1 January 2027; decision 0142), so a change made there is here within about ten minutes, with nothing to do in this repository. The window behind **?** and the line `made_with` of an
-  export say which commit is in use. `deps.lock` has a commit too: it gives the Nim code that writes the tag, and the script of a page built with `-d:singleFile`. What a page does with it is in `usePage` (`docs/blocks.nim`), and its colours are the
+  export say which commit is in use. `deps.lock` has a commit too: it gives the Nim code that writes the tag, and the script of a page built with `-d:singleFile`. What a page does with it is in `usePage` (`docs/blocks.nim`), and its colors are the
   variables `--bubble-star-…` in `docs/theme.nim`.
-- `usePage` and `usePost` add it: *Page revision N · edited D* under the lede, and a speech bubble with an asterisk in the header, always in sight, which opens and closes it. It is grey as the icons beside it, and purple while a review is open. The revision is the number of commits that changed the page's source,
+- `usePage` and `usePost` add it: *Page revision N · edited D* under the lede, and a speech bubble with an asterisk in the header, always in sight, which opens and closes it. It is gray as the icons beside it, and purple while a review is open. The revision is the number of commits that changed the page's source,
   so CI checks out the whole history. Say *page revision* wherever a reader sees it: *version* is the library's (Pietro, 25 December 2026).
 - A page can name the library beside it, *written for narry 0.1.0*:
   `usePage(library = "narry " & narryVersion)`. Without it, nothing is shown.
@@ -1250,6 +1251,8 @@ nbSave
 
 ## Tone and privacy
 
+- **American spelling everywhere** (Pietro, 2 January 2027; decision 0151): *color*, *neighbor*, *optimizer*, in pages, comments, messages and names. `nim r tools/spelling.nim` (in CI) fails on a British word; `--update`
+  writes the American one. What somebody else wrote keeps its spelling: add it to `kept` in that file.
 - This is built in public. Professional, playful, kind to every project and person named;
   credit sources and people for their work. narry stands on Arraymancer, NumPy and the Array
   API standard: never frame it as competing with them.

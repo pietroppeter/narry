@@ -78,7 +78,7 @@ block:
   nbTable t
 
 nbText: """
-A side quest counts in the phase it ran beside. The same posts day by day, each a tile with its number, in the colour of its code: press one to open it.
+A side quest counts in the phase it ran beside. The same posts day by day, each a tile with its number, in the color of its code: press one to open it.
 """
 nbPostDays posts
 

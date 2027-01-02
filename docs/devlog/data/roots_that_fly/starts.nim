@@ -3,14 +3,14 @@ import narry
 import roots
 
 type Start* = enum
-  oneToTwenty, centred, circle, evenly
+  oneToTwenty, centered, circle, evenly
 
 proc startingRoots*(start: Start): seq[float] {.raises: ArrayError.} =
   ## The twenty places, as pairs of a real and an imaginary part.
   let k = arange(1, 21) * 1.0
   let flat = case start
     of oneToTwenty, evenly: stack([k, zeros([20])], axis = 1)
-    of centred: stack([k - 10.5, zeros([20])], axis = 1)
+    of centered: stack([k - 10.5, zeros([20])], axis = 1)
     of circle: stack([cos(k * pi / 10.0), sin(k * pi / 10.0)], axis = 1)
   toFloats(flat)
 
@@ -18,7 +18,7 @@ proc startingCoefficients*(start: Start): Array {.raises: ArrayError.} =
   ## The polynomial with those roots. On the circle it is x²⁰ - 1, which nobody needs to multiply out.
   case start
   of oneToTwenty, evenly: coefficients(arange(1, 21) * 1.0)
-  of centred: coefficients(arange(1, 21) - 10.5)
+  of centered: coefficients(arange(1, 21) - 10.5)
   of circle: concat([ones([1]), zeros([19]), -ones([1])])
 
 proc flown*(start: Start; by: float): seq[float] {.raises: ArrayError.} =

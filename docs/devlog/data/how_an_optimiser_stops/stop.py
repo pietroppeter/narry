@@ -1,9 +1,9 @@
 # Where scikit-learn's logistic regression stops, how far from the lowest point, and how far a machine,
-# a tolerance and another optimiser move it. Writes stop.json. About a minute.
+# a tolerance and another optimizer move it. Writes stop.json. About a minute.
 import json, os, subprocess, sys, warnings
 if "machine" not in sys.argv: os.environ["OPENBLAS_NUM_THREADS"] = "1"       # the fits below run four at a time
 import numpy as np
-from fits import EPS, cases, centred, halving, lbfgs, learn, loss_gradient, lowest
+from fits import EPS, cases, centered, halving, lbfgs, learn, loss_gradient, lowest
 
 warnings.filterwarnings("ignore")
 
@@ -71,10 +71,10 @@ def measure(which):
             h = lbfgs(f, x0, search=halving, gtol=tol, ftol=ftol if ftol else -1.0, maxiter=3000)
             both = min(len(a[6]), len(p))
             row["tols"].append(dict(tol=tol, rule=rule,
-                scipy=dict(steps=a[3], calls=a[4], why=a[5], slope=float(np.max(np.abs(a[2]))), above=float(f(a[0])[0] - bestLoss), off=apart(centred(a[0], y), best)),
-                loops=dict(steps=t[3], calls=t[4], why=t[5], off=apart(centred(t[0], y), best), from_scipy=apart(centred(t[0], y), centred(a[0], y)),
+                scipy=dict(steps=a[3], calls=a[4], why=a[5], slope=float(np.max(np.abs(a[2]))), above=float(f(a[0])[0] - bestLoss), off=apart(centered(a[0], y), best)),
+                loops=dict(steps=t[3], calls=t[4], why=t[5], off=apart(centered(t[0], y), best), from_scipy=apart(centered(t[0], y), centered(a[0], y)),
                            worst_on_path=max(apart(a[6][i], p[i]) for i in range(both)) if both else 0.0),
-                halving=dict(steps=h[3], calls=h[4], why=h[5], off=apart(centred(h[0], y), best), from_scipy=apart(centred(h[0], y), centred(a[0], y)))))
+                halving=dict(steps=h[3], calls=h[4], why=h[5], off=apart(centered(h[0], y), best), from_scipy=apart(centered(h[0], y), centered(a[0], y)))))
     s = row["sklearn"]
     lines = [f"{id}: largest {big:.3g} reach {reach:.3g} | sklearn {s} \n  machines {row['machines']}"]
     for t in row["tols"]:

@@ -1,5 +1,5 @@
-## Draws an array of greys as SVG text: a missing pixel in the page's main colour, the others
-## between the two colours `--photo-dark` and `--photo-light` of docs/theme.nim, so that light
+## Draws an array of grays as SVG text: a missing pixel in the page's main color, the others
+## between the two colors `--photo-dark` and `--photo-light` of docs/theme.nim, so that light
 ## is light in both modes of the page. Runs of equal pixels become one piece of a path.
 import std/strutils
 import narry

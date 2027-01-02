@@ -93,7 +93,7 @@ const narryGpu = {
     this.device.queue.writeBuffer(r.buffer, at, numbers);
   },
 
-  // ---- Numbers for the processor, at once: painted as colours, and the picture is read. One pixel is one number, its four bytes are red,
+  // ---- Numbers for the processor, at once: painted as colors, and the picture is read. One pixel is one number, its four bytes are red,
   // green, blue (or the other way round, as the browser likes) and how opaque the pixel is. A canvas that ignores the last gives the other three as they are, and one that does not gives the last.
   now(r, at, numbers) {
     if (this.isOld(r)) return;

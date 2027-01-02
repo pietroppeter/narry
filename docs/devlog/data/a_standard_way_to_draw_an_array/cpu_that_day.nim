@@ -673,7 +673,7 @@ proc unary*(op: UnaryOp; a: CpuArray): CpuArray {.canFail.} =
   of dkComplex: discard
   result = fresh(o, a.shape)
 
-# One procedure per family, so that each stays small: a JavaScript engine does not optimise a
+# One procedure per family, so that each stays small: a JavaScript engine does not optimize a
 # function of thousands of lines, and one procedure with every loop of `binary` was ten times
 # slower there than these (the post measures it).
 
@@ -1269,7 +1269,7 @@ proc foldPlan(w: var Walk; a: CpuArray; reduced: seq[bool]; gather: bool; g: var
       m = m - 1
     order[place] = axis
     outer = outer + 1
-  # neighbours that continue each other, in the array and in the answer, become one run
+  # neighbors that continue each other, in the array and in the answer, become one run
   var lens: seq[int] = @[]
   var sis: seq[int] = @[]
   var sos: seq[int] = @[]

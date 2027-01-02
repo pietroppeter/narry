@@ -224,7 +224,7 @@ It is still marked experimental in scikit-learn, and has to be turned on, by `se
 
 We asked three referees, none of them ours: NumPy, scikit-learn (twice) and the standard's own suite.
 
-**A fit, next to the same fit on NumPy.** The optimiser took the same number of steps every time, and the largest difference in a coefficient was less than one part in a million million.
+**A fit, next to the same fit on NumPy.** The optimizer took the same number of steps every time, and the largest difference in a coefficient was less than one part in a million million.
 """
 
 block:
@@ -341,7 +341,7 @@ The question has two readings, and the answers differ.
 For Nim we could do it this week. `nimble install` from a copy of the repository worked at the first try: it takes only `src/`, needs no other package, and a small program outside the repository compiled
 with it, to C and to JavaScript.
 
-A version that starts with 0 promises little by custom, so the interface may still change. In favour of doing it early: someone else can try it, and what a stranger trips on is worth more than what we guess. Against: every release is a
+A version that starts with 0 promises little by custom, so the interface may still change. In favor of doing it early: someone else can try it, and what a stranger trips on is worth more than what we guess. Against: every release is a
 moment to check, and some of the names people type were decided only this morning.
 
 What is missing is small: a changelog, a check that installs the package and runs the referee on it (nimaki has one to copy), and Pietro's word on the version. Being in the list that `nimble` searches by

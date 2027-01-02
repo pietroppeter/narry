@@ -6,7 +6,7 @@ from std/math import sqrt, arcsin, arccos, PI
 import narry
 import narry/defaults
 import ../rays_through_a_glass_ball/tracer
-import colours, rainbow
+import colors, rainbow
 
 proc sure(condition: bool; what: string) {.raises: ArrayError.} =
   if not condition: fail("check failed: " & what)
@@ -24,11 +24,11 @@ proc checkRainbow*(): seq[string] {.raises: ArrayError.} =
   ## Every check, and what was asked.
   result = @[]
   sure largest(waterIndex(asarray(waves)) - asarray(waterIndex20)) < 1e-8, "the index of water"
-  result.add "the index of water: the numbers of the package iapws, for 36 colours"
+  result.add "the index of water: the numbers of the package iapws, for 36 colors"
   for index in waterIndex20:
     for bounces in [1, 2]:
       sure abs(bow(index, bounces) - formulaBow(index, bounces)) < 1e-4, "where the bow stands"
-  result.add "both bows, 36 colours: the traced rays turn back where the formula says"
+  result.add "both bows, 36 colors: the traced rays turn back where the formula says"
   var tables = 0
   let want = skyTable({offTheDrop, oneBounce, twoBounces}, zeros([1]), rays = 1000)
   for backend in Backend:
@@ -58,10 +58,10 @@ proc checkRainbow*(): seq[string] {.raises: ArrayError.} =
   # a drop that bends nothing sends nothing back
   sure largest(skyTable({offTheDrop, oneBounce, twoBounces}, zeros([1]), rays = 500, sameForAll = 1.0)) == 0.0, "index 1"
   result.add "a drop that bends nothing (index 1): a sky with no light in it"
-  # water that bends every colour alike makes a bow with no colour
+  # water that bends every color alike makes a bow with no color
   let white = skyTable({oneBounce, twoBounces}, zeros([1]), rays = 500, sameForAll = 1.333)
   sure largest(max(white, axis = 1) - min(white, axis = 1)) < 2e-5 * toFloat(max(white)), "a white bow"
-  result.add "a drop that bends every colour alike: a bow, and it is white"
+  result.add "a drop that bends every color alike: a bow, and it is white"
 
 when isMainModule:
   proc main() {.raises: ArrayError.} =

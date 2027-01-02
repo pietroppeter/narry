@@ -6,6 +6,9 @@ site's Decisions page).
 
 ## Unreleased
 
+- **American spelling**, in the documentation, the messages and the names. In `narry/picture`, `colors = ...` is the argument with the list of colors, and `grays` the list from black to white. In `narry/draw` the two
+  looks are `lkGray` and `lkColor`. The old names of the list and of the looks still work, with a warning. A program that names the argument with the old spelling has to change it.
+
 ## 0.3.2 (1 January 2027)
 
 A small release: an array can be saved as a picture, and two things that stopped agents new to narry are mended. A program written for 0.3.1 needs no edit.
@@ -13,7 +16,7 @@ A small release: an array can be saved as a picture, and two things that stopped
 **Measured against:** the Array API standard 2025.12 and NumPy 2.5.5. **Compiles on:** Nim 2.4 or later, for C
 and for a web page (`nim js`), and Nimony 6.0.0 (29 December 2026).
 
-- **An array can be saved as a picture**, a pixel for each number: `import narry/picture`, then `savePicture("waves.png", a)`. A table takes a list of colours, and an array with a
+- **An array can be saved as a picture**, a pixel for each number: `import narry/picture`, then `savePicture("waves.png", a)`. A table takes a list of colors, and an array with a
   third axis of length 3 is red, green and blue. `picture(a)` gives the same PNG without a file. It needs no other package.
 - **`meshgrid(x, y)` and `meshgrid(x, y, z)` work**, as they are typed in NumPy. The list, `meshgrid([x, y])`, works as before.
 - **The installed package has the README**, and `narry.nim` starts with links to the user guide and to what a coding agent reads.
@@ -121,7 +124,7 @@ and for a web page (`nim js`), and Nimony at commit `fe50052` (26 December 2026)
 
 ### Corrected
 
-- **The examples keep the dtype of their data**: a logistic regression or an optimiser given `float32` computes and answers in `float32`, where it turned everything into `float64`.
+- **The examples keep the dtype of their data**: a logistic regression or an optimizer given `float32` computes and answers in `float32`, where it turned everything into `float64`.
 - **`signbit` and `copysign` read the sign of a NaN**, as NumPy does, except in JavaScript, which does not show it. A NaN counted as positive before.
 - **`tanh` and `tan` of a complex number with a zero and an infinity or a NaN, and `acosh` of `0 + NaN j`**, keep the half of the answer that is known, as the standard asks. The zero in `tanh(∞ + 2j)` has the sign of the 2 (decision 0127).
 - **An answer is never written over memory that was borrowed.** `f(x) + 1` could reuse the numbers of an array that C had lent through `narry_borrow`.

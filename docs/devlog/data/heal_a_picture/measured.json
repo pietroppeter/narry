@@ -7,5 +7,5 @@
     {"target": "narry, JavaScript, browser", "rows": [{"side": 100, "missing": 317, "settle": 888.61, "whole": 1261.83, "close": 2511.53, "loops": 19.66, "pairs": 121.80, "take": 31.39}, {"side": 1000, "missing": 31417, "settle": 646.15, "whole": 2979.28, "close": 3892.80, "loops": 18.46, "pairs": 85.54, "take": 22.85}]},
     {"target": "NumPy 2.5.5", "rows": [{"side": 100, "missing": 317, "settle": 47.23, "whole": 293.64, "close": 343.07}, {"side": 1000, "missing": 31417, "settle": 20.97, "whole": 396.16, "close": 439.26}]}
   ],
-  "widths": [{"side": 5, "turns": 36, "theory": 36, "greys_off_when_slow": 3.0}, {"side": 10, "turns": 123, "theory": 124, "greys_off_when_slow": 11.4}, {"side": 20, "turns": 453, "theory": 454, "greys_off_when_slow": 43.8}, {"side": 40, "turns": 1731, "theory": 1732, "greys_off_when_slow": 212.7}, {"side": 80, "turns": 6763, "theory": 6764, "greys_off_when_slow": 255.0}]
+  "widths": [{"side": 5, "turns": 36, "theory": 36, "grays_off_when_slow": 3.0}, {"side": 10, "turns": 123, "theory": 124, "grays_off_when_slow": 11.4}, {"side": 20, "turns": 453, "theory": 454, "grays_off_when_slow": 43.8}, {"side": 40, "turns": 1731, "theory": 1732, "grays_off_when_slow": 212.7}, {"side": 80, "turns": 6763, "theory": 6764, "grays_off_when_slow": 255.0}]
 }

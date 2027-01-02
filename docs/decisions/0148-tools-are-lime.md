@@ -17,10 +17,10 @@ The hues of the kinds leave two wide gaps: between the gold of `side` and the gr
 
 ## Decision
 
-- `tooling` takes a colour of its own, `--lime`, in the squares, the tags and the cards. The token `--teal` is gone.
+- `tooling` takes a color of its own, `--lime`, in the squares, the tags and the cards. The token `--teal` is gone.
 - This replaces the line about `tooling` in decision 0144. The rest of it stands: the kind `look`, its orange, and the three posts that moved.
 
 ## Consequences
 
 - Green says only that something is done or right, as decision 0144 wanted.
-- Lime is a neighbour of gold. For a reader whose eyes lack the cones for green, it is almost the colour of `look` on a light page, and of `side` on a dark one; green had the same trouble with other kinds. The number of a post and the row of a step say the kind in words.
+- Lime is a neighbor of gold. For a reader whose eyes lack the cones for green, it is almost the color of `look` on a light page, and of `side` on a dark one; green had the same trouble with other kinds. The number of a post and the row of a step say the kind in words.

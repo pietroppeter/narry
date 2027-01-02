@@ -47,7 +47,7 @@ proc phones(): string =
   result.add "</svg>"
 
 nbText: &"""
-narry, an array library for Nim, began as a copy. Its site, its working rules and its checks were taken [from nimaki, part by part](../a-stage-for-an-array/), and nimaki had taken them from *gleam in nim*. All three are projects of Pietro, who directs the coding agents that write them, and who reviews their work: nimaki draws Mermaid diagrams, and *gleam in nim* is a port of the Gleam compiler. The next library, whatever it will be, should start with what was learnt here, and without narry's snow (its emoji is ❄️).
+narry, an array library for Nim, began as a copy. Its site, its working rules and its checks were taken [from nimaki, part by part](../a-stage-for-an-array/), and nimaki had taken them from *gleam in nim*. All three are projects of Pietro, who directs the coding agents that write them, and who reviews their work: nimaki draws Mermaid diagrams, and *gleam in nim* is a port of the Gleam compiler. The next library, whatever it will be, should start with what was learned here, and without narry's snow (its emoji is ❄️).
 
 Now that takes one command, `tools/stage.nim`, a program in Nim that copies files and fills in names. This one makes *twig*, an example whose library holds only its version number:
 
@@ -142,7 +142,7 @@ One thing comes along that a new library may not expect: narry itself. The block
 1. Make the repository on GitHub, and choose *GitHub Actions* as the source of its pages (Settings, then Pages).
 2. Read its `AGENTS.md`. It has {newRules} lines where narry's has {thousands(rules["lines"][2].getInt)}: the rules that hold for any library, and a line where its goal goes.
 3. Write its first post. The plan is there with three questions to answer: which program should be possible at the end of the first phase, what says that an answer is right, and where it must run.
-4. Choose its look. It starts with narry's tiles and colours and a 🌱, and a step of its roadmap is there to change them.
+4. Choose its look. It starts with narry's tiles and colors and a 🌱, and a step of its roadmap is there to change them.
 
 The roadmap has a first phase of five steps, in the order that worked here: the plan, research on who does the same elsewhere, a *referee* that knows the right answers, the look, and a milestone (a post that shows that the phase reached its goal, and looks back at it).
 """

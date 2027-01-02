@@ -1,5 +1,5 @@
 ## The pictures of the post *What happens in a snow globe*, as SVG text: three swirls, how long the water moves, the way of one flake,
-## and heaps. They name no colour but the page's own, so they follow light and dark.
+## and heaps. They name no color but the page's own, so they follow light and dark.
 import std/[math, strutils]
 import narry except round
 import water

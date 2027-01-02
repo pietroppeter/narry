@@ -1,4 +1,4 @@
-## The boards to press of the post *Recognising a song, the way Shazam does*, compiled with `nim js` when the page is built. It is narry in the browser: the
+## The boards to press of the post *Recognizing a song, the way Shazam does*, compiled with `nim js` when the page is built. It is narry in the browser: the
 ## tune, the hiss, the stars and the votes are computed there. A sound plays only when its button is pressed.
 import std/[dom, strutils]
 import narry
@@ -57,7 +57,7 @@ proc mountListen(root: Element) =
 
 proc mountDial(root: Element) =
   let rng = randomState(now())
-  var d = Dialled(strength: newSeq[float](7))
+  var d = Dialed(strength: newSeq[float](7))
   proc render() = root.innerHTML = dialPanel(d).cstring
   proc hear(sound: Array) =
     # a moment of silence first: a phone may lose the start of a sound
@@ -70,7 +70,7 @@ proc mountDial(root: Element) =
       hear(d.aloud(d.keys, rng))
       return
     elif hiss.len > 0:
-      d = Dialled(noise: parseInt(hiss), strength: newSeq[float](7))
+      d = Dialed(noise: parseInt(hiss), strength: newSeq[float](7))
     else: return
     render())
   render()

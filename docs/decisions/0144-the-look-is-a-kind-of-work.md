@@ -15,12 +15,12 @@ Pietro, 1 January 2027: "this kind of activity on the look, the style of the pag
 
 ## Decision
 
-- There is a ninth kind, `look`, with the code `look`: work on how the pages look and are used. Colours, corners, controls and the order of things on a page belong to it. The page *The look* shows the result.
-- Its colour is orange, `--orange` in `docs/theme.nim`, one value for each mode. Four colours were tried among the small squares of the roadmap. Teal was too close to the green and to the blue, indigo stood between the blue and the purple, and red looked like an error. Indigo and red are farther from their nearest neighbour than orange on a light page, so this choice was made by eye.
+- There is a ninth kind, `look`, with the code `look`: work on how the pages look and are used. Colors, corners, controls and the order of things on a page belong to it. The page *The look* shows the result.
+- Its color is orange, `--orange` in `docs/theme.nim`, one value for each mode. Four colors were tried among the small squares of the roadmap. Teal was too close to the green and to the blue, indigo stood between the blue and the purple, and red looked like an error. Indigo and red are farther from their nearest neighbor than orange on a light page, so this choice was made by eye.
 - *The look, iterated* was `tool.3` and is now `look.1`, *One slider for every figure* was `tool.18` and is `look.2`, and *A square for every side quest* was `tool.20` and is `look.3`. Pietro said yes to moving them. Their addresses are the same, and the old numbers are not used again.
 - This is the second exception to decision 0098, where a number never changes, after `prose.1`.
-- `tooling` is teal, `--teal`, and no longer green. Pietro suggested it: green and red are the usual colours of success and failure, and green is used here for what is done or right.
-- There should be no tenth kind with a colour of its own: in a square of 13 pixels it could not be told from the others.
+- `tooling` is teal, `--teal`, and no longer green. Pietro suggested it: green and red are the usual colors of success and failure, and green is used here for what is done or right.
+- There should be no tenth kind with a color of its own: in a square of 13 pixels it could not be told from the others.
 
 ## Consequences
 

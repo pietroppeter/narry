@@ -1,4 +1,4 @@
-## The picture of the post, as SVG text: eigenvalues as points of the plane of complex numbers. No colour is named but the tokens.
+## The picture of the post, as SVG text: eigenvalues as points of the plane of complex numbers. No color is named but the tokens.
 import std/[strutils, math]
 
 proc at(x: float): string = formatFloat(x, ffDecimal, 1)

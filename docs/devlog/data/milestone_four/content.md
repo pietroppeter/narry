@@ -22,7 +22,7 @@ M4 is reached: a logistic regression in scikit-learn's style and SciPy's `scipy.
 - Three new steps on the roadmap.
 - Went well: trying before choosing; two stored answers for each fit (where scikit-learn stops, and the lowest point); measuring first, which avoided borrowing a WebAssembly product for nothing.
 - Went badly: 0.1 was released before the list was read; the testers were agents who know the library; `expit` and `softmax` were written three times.
-- CI: 153 runs, 25 cancelled, none failed, but the jobs became slower. The tests of each compiler now run on two machines, and the pages are built without stack traces.
+- CI: 153 runs, 25 canceled, none failed, but the jobs became slower. The tests of each compiler now run on two machines, and the pages are built without stack traces.
 - New rules: before a release, decide each awkward line; before borrowing something fast, find out why ours is slow; what a second example needs moves to a shared module.
 
 ## Terms

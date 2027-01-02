@@ -6,10 +6,10 @@ import water, heap
 
 type
   Glass* = object
-    ## What is known of a globe, in metres, kilograms and seconds.
+    ## What is known of a globe, in meters, kilograms and seconds.
     radius*: float           ## of the globe
     flake*, thick*: float    ## the radius and the thickness of a flake
-    heavier*: float          ## how much heavier plastic is than the water, for each cubic metre
+    heavier*: float          ## how much heavier plastic is than the water, for each cubic meter
     dense*, sticky*: float   ## the water's density, and its viscosity
     many*: int               ## flakes
   Globe* = object
@@ -23,7 +23,7 @@ type
     load*: float             ## what all the snow weighs in the water, beside the water's own mass, for each radius cubed
     turning*: Array          ## how fast the glass turns about x, y and z
     small*: float            ## how large the eddies are that the swirls cannot hold; 0 leaves them out
-    shear*: float            ## how fast neighbouring water parts, at a flake, in the mean
+    shear*: float            ## how fast neighboring water parts, at a flake, in the mean
     uneven: Array            ## (axis, flake): how a flake lies on a heap, which is never quite flat
     pull, here, u, slopes: Array   ## of the step under way
     eddies, smooth: Array    ## (axis, flake): the push of the eddies too small for the swirls, about 1 in size
@@ -40,7 +40,7 @@ proc usual*(): Glass =
   Glass(radius: 0.035, flake: 0.0007, thick: 0.0001, heavier: 250.0, dense: 1130.0, sticky: 0.006, many: 1600)
 
 proc fallingFlat*(g: Glass): float =
-  ## Metres a second of a thin disc that falls flat: its weight against 16 · viscosity · radius · speed.
+  ## Meters a second of a thin disk that falls flat: its weight against 16 · viscosity · radius · speed.
   let weight = PI * g.flake * g.flake * g.thick * g.heavier * gravity
   weight / (16.0 * g.sticky * g.flake)
 
@@ -76,9 +76,9 @@ proc start*(g: var Globe; pull: Array) {.raises: ArrayError.} =
   let here = g.water.powers.at(g.x)
   let (u, slopes) = g.water.flow(g.much, here)
   let down = pull[_, newaxis]
-  # a thin disc falls one and a half times as fast on its edge as flat, and a tilted one glides sideways
+  # a thin disk falls one and a half times as fast on its edge as flat, and a tilted one glides sideways
   let sinks = (1.5 * down - 0.5 * (pull ∙ g.faces) * g.faces) * g.falls
-  # the faster neighbouring water parts, the more it breaks into eddies too small for the swirls: each flake gets a push of its own,
+  # the faster neighboring water parts, the more it breaks into eddies too small for the swirls: each flake gets a push of its own,
   # which changes little from one step to the next
   let shears = sqrt(sum(slopes * slopes, axis = 0))
   g.shear = toFloat(mean(shears))
@@ -101,7 +101,7 @@ proc finish*(g: var Globe) {.raises: ArrayError.} =
   let drag = (2.0 * through + sum(through * g.faces, axis = 0) * g.faces) / (3.0 * g.falls)
   let each = g.load / float(g.glass.many) * gravity / g.glass.radius
   g.much = g.water.after(g.much, g.turning, step, g.rate + g.small * g.small * g.shear) + g.water.pushed(g.here, drag * (each * step))
-  # the water turns the flat sides (Jeffery, 1922, for a disc with no thickness), and one that lies down looks along the pull
+  # the water turns the flat sides (Jeffery, 1922, for a disk with no thickness), and one that lies down looks along the pull
   let bent = sum(reshape(g.slopes, [3, 3, -1]) * g.faces, axis = 1)
   let turned = g.faces - (bent + crossed(g.turning) ∙ g.faces) * step
   let side = where(g.pull ∙ turned < 0.0, -1.0, 1.0)

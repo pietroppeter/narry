@@ -170,7 +170,7 @@ Those two are about 105 + 98i and 105 − 98i. Beside numbers of 14 billion bill
 
 The way out is to give the solver another table: one with the same eigenvalues, and with numbers of similar size.
 
-Such a table exists because of a rule. Take the second column and multiply it by some number, then take the second row and divide it by the same number: the eigenvalues do not change. It is like measuring one of the axes in metres where it was in kilometres: the numbers are written differently, and what the table does is the same. The rule holds for the third column and row, and for every other pair.
+Such a table exists because of a rule. Take the second column and multiply it by some number, then take the second row and divide it by the same number: the eigenvalues do not change. It is like measuring one of the axes in meters where it was in kilometers: the numbers are written differently, and what the table does is the same. The rule holds for the third column and row, and for every other pair.
 
 **Balancing** uses it on every pair. Where the column holds small numbers and its row large ones, the column is multiplied and the row divided until the two are about the same size. Then the next pair, and around again until nothing changes any more. The multipliers are always 2, 4, 8 and so on (or a half, a quarter): a computer counts in twos, so these can be applied without dropping a single digit.
 

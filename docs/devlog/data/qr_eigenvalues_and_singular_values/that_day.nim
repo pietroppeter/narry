@@ -55,7 +55,7 @@ proc reflect(m: Mirrors; k: int; a: var Grid; fromCol: int; conjugate: bool; wor
     i = i + 1
 
 proc gone(d, e: seq[float]; k: int; nothing: float): bool {.inline.} =
-  ## Whether the number beside the diagonal after place `k` is nothing: beside the whole table, or beside its two neighbours.
+  ## Whether the number beside the diagonal after place `k` is nothing: beside the whole table, or beside its two neighbors.
   abs(e[k]) <= nothing or abs(e[k]) <= 2.0 * eps * (abs(d[k]) + abs(d[k + 1]))
 
 proc tableAt(s: Stack; k: int; by: var float): Grid =

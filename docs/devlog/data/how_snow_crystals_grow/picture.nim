@@ -1,6 +1,6 @@
 ## Draws the crystals of the post as SVG. A floor of tiles is drawn row by row: a run of tiles that look the same is one
 ## thick stroke, so a big crystal stays a small drawing. A stored crystal is drawn as its sixth, used six times.
-## No colours here: classes, and docs/theme.nim has their rules (`.snow`).
+## No colors here: classes, and docs/theme.nim has their rules (`.snow`).
 import std/[strutils, math]
 import narry
 import stored
@@ -90,15 +90,15 @@ proc waterDrawing*(water: Array; most: float; shown = 0): string {.raises: Array
 var drawn = 0      ## stored crystals drawn so far in this page: each needs a name of its own
 
 proc storedDrawing*(s: Stored; air = false): string =
-  ## What goes in a `frame` for a stored crystal: thicker ice is paler; with `air`, the vapour around it too, as far
+  ## What goes in a `frame` for a stored crystal: thicker ice is paler; with `air`, the vapor around it too, as far
   ## as the six sixths cover a whole circle.
   inc drawn
   let id = "snow-sixth-" & $drawn
-  let showAir = air and s.vapour.len > 0
-  let pitch = if showAir: size / (float(s.vapour.len) * sqrt(3.0)) else: size / (2.0 * float(s.reach) + 14.0)
+  let showAir = air and s.vapor.len > 0
+  let pitch = if showAir: size / (float(s.vapor.len) * sqrt(3.0)) else: size / (2.0 * float(s.reach) + 14.0)
   var sixth = ""
   if showAir:
-    var rows = s.vapour                  # the vapour where there is no crystal: darker where less is left
+    var rows = s.vapor                  # the vapor where there is no crystal: darker where less is left
     for i in 0 ..< s.side:
       for j in 0 ..< s.side:
         if s.ice[i][j] != '.': rows[i][j] = 'x'

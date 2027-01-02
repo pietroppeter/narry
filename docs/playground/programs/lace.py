@@ -1,7 +1,7 @@
 import narry as ny
 from playground import picture
 
-# air freezes when this many of its six neighbours are ice
+# air freezes when this many of its six neighbors are ice
 freezes = [1]        # try [1, 3] or [1, 4]
 size = 64
 

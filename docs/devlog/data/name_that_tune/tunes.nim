@@ -1,4 +1,4 @@
-## Twelve old melodies, and an instrument to play them on: every sound of the post *Recognising a song, the way Shazam does* is made here, from the notes
+## Twelve old melodies, and an instrument to play them on: every sound of the post *Recognizing a song, the way Shazam does* is made here, from the notes
 ## as text. The melodies are free for all to use: nobody has owned them for a long time. They were typed from memory for this post.
 ## `invent` makes a song nobody wrote.
 when defined(nimony): import std/syncio

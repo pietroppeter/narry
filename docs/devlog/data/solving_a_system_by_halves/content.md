@@ -22,7 +22,7 @@ narry, an array library for Nim, has `solve`, `inv`, `det`, `slogdet` and `chole
 - All 156 hard tables pass. An answer is put back (into the equations, or for `cholesky` as L times its transpose) and the difference counted in roundings; a determinant is compared with the exact one, from fractions. The farthest answer is 1.2 roundings away, the limit is 30.
 - `det` multiplies the diagonal and keeps the power of two apart; NumPy adds logarithms. narry is nearer to the exact value 11 times of 46, NumPy 4.
 - The table 1 to 9 has no inverse, but narry's `solve` answers with numbers near 1e16, because the last divisor is a rounding error. NumPy refuses it here, and answers when OpenBLAS works as on an older processor. `matrixRank` says 2.
-- Filling a hole of 377 pixels with means of neighbours is one system of 377 equations; repeating the means takes 1045 turns.
+- Filling a hole of 377 pixels with means of neighbors is one system of 377 equations; repeating the means takes 1045 turns.
 - `inv` is 8.2 times faster than the inverse of Falkoff and Iverson's paper of 1967 on 200 columns.
 
 ## Terms

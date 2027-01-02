@@ -408,7 +408,7 @@ jobs:
       # Without stack traces the pages build in two thirds of the time (128 s became 78 s where it was
       # measured), and compile as fast. A page that fails still says which line; for the calls that
       # led there, build it locally: nim r docs/all.nim
-      # -O1, because the posts compute: a build without optimisation took 43 seconds on the page of the snow crystals alone, and
+      # -O1, because the posts compute: a build without optimization took 43 seconds on the page of the snow crystals alone, and
       # takes 8 with it. -O3 saves 16 seconds more, and costs 76 when nothing is in the cache
       - name: Compile the pages
         run: nim c -d:nimibQuiet --stackTrace:off --lineTrace:off --passC:-O1 docs/all.nim
@@ -443,7 +443,11 @@ jobs:
           nim r --hints:off tools/parts.nim
           nim r --hints:off --path:src tools/calls.nim
 
-      - name: No HTML, styles or colours in the pages
+      # American spelling (decision 0151), in every file (about twenty seconds, to compile and to read them)
+      - name: The spelling
+        run: nim r --hints:off tools/spelling.nim
+
+      - name: No HTML, styles or colors in the pages
         run: nim r tools/drift.nim --fail --allow:docs/theme.nim --allow:docs/blocks.nim docs/
 
       - name: Assemble site
@@ -471,7 +475,7 @@ jobs:
 
       # Runs on main do not wait for each other, so an older one could finish last: only the run of
       # main's newest commit deploys (its site holds the older commit too). It is asked here and not
-      # in the job deploy: an older run that got that far cancelled the newer one's deploy, and then
+      # in the job deploy: an older run that got that far canceled the newer one's deploy, and then
       # stopped, and neither was published (31 December 2026).
       - name: Still the newest commit of main
         id: newest

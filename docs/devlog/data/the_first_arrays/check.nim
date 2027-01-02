@@ -16,6 +16,6 @@ assert place(@[3, 4, 5], @[3, 4, 5]) == 60 and place(@[3, 4, 5], @[1, 1, 2]) == 
 assert location(@[2, 3], @[1, 1], 1000) == 1000 and location(@[2, 3], @[2, 3], 1000) == 995
 # the report's example: a vector of 7 elements, Relabel a(3)
 var old: seq[int] = @[]
-for i in 1 .. 7: old.add relabelled(7, 3, i)
+for i in 1 .. 7: old.add relabeled(7, 3, i)
 assert old == @[3, 4, 5, 6, 7, 1, 2]
 echo "the first Fortran: ok"

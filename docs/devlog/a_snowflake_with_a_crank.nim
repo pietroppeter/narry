@@ -40,11 +40,11 @@ nbText: &"""
 The model is Clifford Reiter's, from [a paper of 2005](https://webbox.lafayette.edu/~reiterc/mvp/sfn/index.html). The crystal grows on a floor of six-sided tiles, each with a little water. A tile with one unit of water or more is ice, and one tile in the middle starts as ice.
 
 1. **Ice, and every tile that touches ice, keeps its water** and gets a little more.
-2. **All other water spreads**, each tile sharing with its six neighbours. The ice, and the tiles that touch it, take in what spreads to them and give nothing back.
+2. **All other water spreads**, each tile sharing with its six neighbors. The ice, and the tiles that touch it, take in what spreads to them and give nothing back.
 
-With arrays, a step is a sum over neighbours and a few choices, each a `where`. In the code, `f` is the crystal. `f.water` is the water in each tile, `f.far` how many tiles it is from the middle, and `f.edge` how many tiles there are from the middle to the border.
-`f.weather` is the weather of this crystal: it says how much water the air holds (`vapour`) and how much water the ice, and every tile that touches it, gets in a step (`extra`). There are twelve values of each, for twelve rings around the middle: when the ice reaches the next ring, the next two values are used. `f.reach` is how far from the middle the ice has come, and `f.steps` counts the steps.
-`roll` gives a copy of an array moved along one axis, and `around` adds six moved copies, one for each neighbour.
+With arrays, a step is a sum over neighbors and a few choices, each a `where`. In the code, `f` is the crystal. `f.water` is the water in each tile, `f.far` how many tiles it is from the middle, and `f.edge` how many tiles there are from the middle to the border.
+`f.weather` is the weather of this crystal: it says how much water the air holds (`vapor`) and how much water the ice, and every tile that touches it, gets in a step (`extra`). There are twelve values of each, for twelve rings around the middle: when the ice reaches the next ring, the next two values are used. `f.reach` is how far from the middle the ice has come, and `f.steps` counts the steps.
+`roll` gives a copy of an array moved along one axis, and `around` adds six moved copies, one for each neighbor.
 
 """ & codeOf("crystal.nim", "around", "grow") & """
 
@@ -52,7 +52,7 @@ The name is the seed of the random numbers that draw the weather. narry's random
 
 """ & codeOf("crystal.nim", "weatherOf") & """
 
-## A screen with no grey
+## A screen with no gray
 
 The screen has 400 by 240 pixels, and each is black or white. That makes a problem. Ice that holds more water should look whiter, and there is no such thing as whiter.
 
@@ -65,13 +65,13 @@ The way out is old, from printed newspapers: **more white dots or fewer**. Take 
 15  7 13  5
 ```
 
-To show a grey of 6 sixteenths, make a pixel white where its number is under 6. The square repeats over the whole screen. From a distance the eye sees grey. It is called ordered dithering, and the square carries the name of Bryce Bayer.
+To show a gray of 6 sixteenths, make a pixel white where its number is under 6. The square repeats over the whole screen. From a distance the eye sees gray. It is called ordered dithering, and the square carries the name of Bryce Bayer.
 
 narry works out the shade of every tile, again with a choice and no loop:
 
 """ & codeOf("screen.nim", "shadesOf") & """
 
-And each pixel asks which tile it is in. A tile is 2 pixels wide, each row of tiles starts half a tile further right, and rows are the square root of 3 pixels apart. So the middles of all six neighbours are 2 pixels away, and arms with the same number of tiles are equally long on the screen, whatever their direction:
+And each pixel asks which tile it is in. A tile is 2 pixels wide, each row of tiles starts half a tile further right, and rows are the square root of 3 pixels apart. So the middles of all six neighbors are 2 pixels away, and arms with the same number of tiles are equally long on the screen, whatever their direction:
 
 """ & codeOf("screen.nim", "paint")
 
@@ -91,7 +91,7 @@ nbText: &"""
 The console's processor computes with `float32`, numbers of about seven digits. For a `float64`, with sixteen, it has to imitate the arithmetic in many small steps. On an emulated processor of the same kind, a step of the crystal takes {millions("float32")} million
 instructions in `float32` and {millions("float64")} million in `float64`.
 
-So the crystal here is grown in `float32`. Is it still the same one? A tile turns to ice when it reaches 1, and a small error could make it do so a step earlier, change its neighbours, and grow another crystal. We asked NumPy to grow six names in both dtypes. For each name, the two have the same number of steps and
+So the crystal here is grown in `float32`. Is it still the same one? A tile turns to ice when it reaches 1, and a small error could make it do so a step earlier, change its neighbors, and grow another crystal. We asked NumPy to grow six names in both dtypes. For each name, the two have the same number of steps and
 of tiles of ice; only the sum of all the water differs, by less than two parts in a million. narry agrees with NumPy in both, to the last bit. The page checks two of the names now, in both dtypes, as it is built:
 """
 
@@ -122,10 +122,10 @@ The game first ran on a real Playdate on 27 December, and a step took 402 ms: a 
 **The sums went the long way round.** narry wrote a sum of two `float32` as a sum of two `float64`, rounded at the end. The answer is the same, and a recent C compiler turns it into the one instruction it is. gcc 9, which built the game on the Mac, did not. This processor has no `float64`, so every sum became
 two conversions, a small program that adds, and a conversion back. We had not seen it on the emulated processor, because we had built for it with gcc 13. There a step was 3.8 million instructions, the number further up; the table has 30.1 million for the first version. narry now [writes the sum as `float32`](https://github.com/pietroppeter/narry/pull/392), and no compiler has anything to guess.
 
-**The memory is slow.** The second row of the table is the step with that repaired, and with formulas that walk over the memory half as often. Its 120 ms, shared among the 14,641 tiles, are some 1,400 cycles of the processor for each tile, where the arithmetic is about ten sums. The rest is walking: an operation on whole arrays walks over all the tiles, and the step still had some twenty walks. (The formulas shown above had about twice as many. Each `roll` there walks over all the tiles to make a moved copy of the array, and the new formulas read the neighbours in place, as views.) The arrays do not fit in the processor's cache, so each walk waits for the memory again. Other developers
+**The memory is slow.** The second row of the table is the step with that repaired, and with formulas that walk over the memory half as often. Its 120 ms, shared among the 14,641 tiles, are some 1,400 cycles of the processor for each tile, where the arithmetic is about ten sums. The rest is walking: an operation on whole arrays walks over all the tiles, and the step still had some twenty walks. (The formulas shown above had about twice as many. Each `roll` there walks over all the tiles to make a moved copy of the array, and the new formulas read the neighbors in place, as views.) The arrays do not fit in the processor's cache, so each walk waits for the memory again. Other developers
 [found the same](https://devforum.play.date/t/dirty-optimization-secrets-c-for-playdate/23011): a quick processor with slow memory.
 
-**So the console runs a loop.** It is the same step in one walk. It copies three rows at a time, a row and the two beside it, where the neighbours are, to the part of the memory that is fast, and it gives the same water in every tile, to the last bit. The game of today is in [a repository of its own](https://github.com/pietroppeter/playdate-snowflake); the code in this post is its first version. The loop is [`loop.nim`](https://github.com/pietroppeter/playdate-snowflake/blob/main/src/loop.nim) there.
+**So the console runs a loop.** It is the same step in one walk. It copies three rows at a time, a row and the two beside it, where the neighbors are, to the part of the memory that is fast, and it gives the same water in every tile, to the last bit. The game of today is in [a repository of its own](https://github.com/pietroppeter/playdate-snowflake); the code in this post is its first version. The loop is [`loop.nim`](https://github.com/pietroppeter/playdate-snowflake/blob/main/src/loop.nim) there.
 
 ### So what is narry good for there?
 
@@ -144,7 +144,7 @@ infinity on purpose. When it fills an array with a zero, it divides 1 by that ze
 
 ### Put it on yours
 
-You need the [Playdate SDK](https://play.date/dev/), which is free and has its own licence, [Nim](https://nim-lang.org) 2.4 or later, and a Mac.
+You need the [Playdate SDK](https://play.date/dev/), which is free and has its own license, [Nim](https://nim-lang.org) 2.4 or later, and a Mac.
 
 ```sh
 git clone https://github.com/pietroppeter/playdate-snowflake

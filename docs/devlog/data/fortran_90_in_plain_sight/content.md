@@ -20,8 +20,8 @@ Fortran 90, the standard of 1991, let programs work on whole arrays. We ran its 
 - John Reid, of the committee, wrote in 1992 that the design was much influenced by the ICL DAP, a computer of 64 by 64 processors. The spelling is closest to the Fortran of the Burroughs Scientific Processor. No source says that one came from the other.
 - A survey by John R. Rice of January 1980 uses "broadcast" for a scalar, fifteen years before Python's mailing list.
 - `IDENTIFY` could name a diagonal with no copy. It was removed in 1988, 34 to 1. Strides can do it.
-- The Ising program flips an arrow when three or fewer of its six neighbours agree with it, all arrows at the same moment. In a 12 by 12 by 12 cube the pairs of neighbours that agree went from 51% to 18% in 200 turns: a chessboard. Two neighbours that disagree, each also at odds with most of its neighbours, both flip, and disagree again.
-- Repair: colour the cube as a chessboard and update one colour, then the other. In a 24 by 24 by 24 cube 94% agree after 20 turns.
+- The Ising program flips an arrow when three or fewer of its six neighbors agree with it, all arrows at the same moment. In a 12 by 12 by 12 cube the pairs of neighbors that agree went from 51% to 18% in 200 turns: a chessboard. Two neighbors that disagree, each also at odds with most of its neighbors, both flip, and disagree again.
+- Repair: color the cube as a chessboard and update one color, then the other. In a 24 by 24 by 24 cube 94% agree after 20 turns.
 - narry: the roadmap asks for a diagonal that is a view; there is no `MASK` argument.
 
 ## Terms

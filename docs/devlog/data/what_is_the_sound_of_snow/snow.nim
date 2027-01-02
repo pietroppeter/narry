@@ -49,13 +49,13 @@ proc highOverLow*(steps: Array): Array {.raises: ArrayError.} =
   ## Arabadzhi's two peaks: decibels of 1000-1600 hertz over 250-400, in each piece, in order.
   sort(10.0 * log10(between(steps, 1000.0, 1600.0) / between(steps, 250.0, 400.0)))
 
-proc centres*(like: Array): Array {.raises: ArrayError.} =
+proc centers*(like: Array): Array {.raises: ArrayError.} =
   ## The middle of each band, in hertz.
   100.0 * 2.0 ^ (arange(bands, backend(like)) / 6.0)
 
 proc curve*(steps: Array): Array {.raises: ArrayError.} =
   ## The decibels in each band, a third of an octave wide, the loudest being 0.
-  let (f, c) = (hertz(steps), centres(steps))
+  let (f, c) = (hertz(steps), centers(steps))
   let wide = pow(2.0, 1.0 / 6.0)
   let within = logicalAnd(f[_, newaxis] >= c / wide, f[_, newaxis] < c * wide)
   let db = 10.0 * log10(mean(steps, axis = 0) ∙ astype(within, dtFloat64))
@@ -72,7 +72,7 @@ proc foot*(n: int): Array {.raises: ArrayError.} =
   let t = arange(n) / float(n)
   exp(-(((t - 0.25) / 0.09) ^ 2)) + 0.7 * exp(-(((t - 0.62) / 0.13) ^ 2))
 
-proc coloured*(x, db: Array): Array {.raises: ArrayError.} =
+proc colored*(x, db: Array): Array {.raises: ArrayError.} =
   ## The sound with the strengths of a `curve`: every pitch is multiplied by what the curve says there.
   let n = x.shape[0]
   let f = maximum(hertz(x, n), 1.0)
@@ -87,18 +87,18 @@ proc walk*(db: Array; perSecond: float; rng: RandomState; steps = 4): Array {.ra
   const n = 9600
   var all: seq[Array] = @[zeros(1600)]
   for s in 0 ..< steps:
-    let one = coloured(clicks(n, perSecond, rng) * foot(n), db)
+    let one = colored(clicks(n, perSecond, rng) * foot(n), db)
     all.add one * (0.12 / (sqrt(mean(one * one)) + 1e-9).toFloat)
   clip(concat(all), -1.0, 1.0)
 
 # ---- a snowflake on water
 
 type Ring* = object
-  ## A bubble that rings: its radius in millionths of a metre, its pitch in hertz, and how many swings its ringing lasts (Q).
+  ## A bubble that rings: its radius in millionths of a meter, its pitch in hertz, and how many swings its ringing lasts (Q).
   radius*, pitch*, q*: Array
 
 proc spring(w, r: Array): Array {.raises: ArrayError.} =
-  ## How stiff the gas of a bubble of r metres is at w radians a second. The imaginary part is what it loses by warming the water.
+  ## How stiff the gas of a bubble of r meters is at w radians a second. The imaginary part is what it loses by warming the water.
   let x = 2.08e-5 / (w * r * r)                      # how far heat goes in the gas during a swing, beside the bubble
   let s = sqrt(0.5 / x) * (1.0 + 1'j)
   let coth = (1.0 + exp(-2.0 * s)) / (1.0 - exp(-2.0 * s))
@@ -158,22 +158,22 @@ proc slowed*(pascals: Array; seconds: float): Array {.raises: ArrayError.} =
 
 # ---- the hush
 
-const (air, soundSpeed) = (1.32, 328.0)      # at -5 degrees: kilograms in a cubic metre, metres a second
+const (air, soundSpeed) = (1.32, 328.0)      # at -5 degrees: kilograms in a cubic meter, meters a second
 
-proc absorbed*(f: Array; resistance, metres: float): Array {.raises: ArrayError.} =
+proc absorbed*(f: Array; resistance, meters: float): Array {.raises: ArrayError.} =
   ## How much of the sound a layer keeps, from 0 to 1, by Miki's formula. `resistance`: how hard air is to push through it, Pa s / m2.
   let x = f / resistance
   let push = 1.0 + 0.070 * x ^ -0.632 - 0.107'j * x ^ -0.632
   let wave = 2.0 * PI * f / soundSpeed * (1.0 + 0.109 * x ^ -0.618 - 0.160'j * x ^ -0.618)
-  let there = exp(-2'j * wave * metres)
+  let there = exp(-2'j * wave * meters)
   let layer = push * (1.0 + there) / (1.0 - there)
   1.0 - abs((layer - 1.0) / (layer + 1.0)) ^ 2
 
 proc fades*(f: Array): Array {.raises: ArrayError.} =
-  ## Decibels lost in a centimetre of snow, on a line through what was measured over an owl's prey: 0.3 at 500 hertz, 0.6 at 3000.
+  ## Decibels lost in a centimeter of snow, on a line through what was measured over an owl's prey: 0.3 at 500 hertz, 0.6 at 3000.
   0.3 * (maximum(f, 60.0) / 500.0) ^ (ln(2.0) / ln(6.0))
 
-proc buried*(sound: Array; centimetres: float): Array {.raises: ArrayError.} =
+proc buried*(sound: Array; centimeters: float): Array {.raises: ArrayError.} =
   ## The sound as it comes out from under the snow.
   let n = sound.shape[0]
-  irfft(rfft(sound) * 10.0 ^ (-fades(hertz(sound, n)) * centimetres / 20.0), n)
+  irfft(rfft(sound) * 10.0 ^ (-fades(hertz(sound, n)) * centimeters / 20.0), n)

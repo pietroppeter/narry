@@ -31,8 +31,8 @@ proc pick*(a: Toy; axis, i: int): Toy =
 
 proc moveAxis*(a: Toy; source, destination: int): Toy =
   ## `np.moveaxis(a, source, destination)`: the same items, with one axis taken out and put
-  ## back at another place, as when a picture kept as (rows, columns, colours) is wanted as
-  ## (colours, rows, columns). Nothing moves: the shape and the strides are reordered.
+  ## back at another place, as when a picture kept as (rows, columns, colors) is wanted as
+  ## (colors, rows, columns). Nothing moves: the shape and the strides are reordered.
   var others: seq[int] = @[]
   for k in 0 ..< a.shape.len:
     if k != source: others.add k

@@ -374,7 +374,7 @@ proc computed(op: BinaryOp; a, b: CpuArray; overFirst, overSecond: bool; place: 
     if isComparison(op): floatComparison(op, w, x, y, o)
     elif op == bFloorDivide or op == bRemainder or op == bNextafter: floatDivision(op, w, x, y, o)
     elif op == bComplex: floatsToComplex(w, x, y, o)
-    else: floatMaths(op, w, x, y, o)
+    else: floatMath(op, w, x, y, o)
   of dkSigned:
     if isComparison(op): signedComparison(op, w, x, y, o)
     elif isBitwise(op): signedBits(op, w, x, y, o)

@@ -51,7 +51,7 @@ func view(f: Flight): View =
   case f.start
   of oneToTwenty: wide()
   of evenly: near()
-  of centred: middle()
+  of centered: middle()
   of circle: unit()
 
 proc picture*(f: var Flight): string {.raises: ArrayError.} =
@@ -78,15 +78,15 @@ func note*(f: Flight): string =
   of oneToTwenty:
     if f.stop == wilkinson and not f.up: "This is Wilkinson's change: −210 became −210.00000012, and ten of the twenty roots left the line."
     elif f.stop < 14: "Nothing seems to happen yet."
-    elif f.stop < 34: "Two neighbours run into each other, and leave the line together, one up and one down."
+    elif f.stop < 34: "Two neighbors run into each other, and leave the line together, one up and one down."
     elif f.stop == wilkinson: "The same size of change, the other way: ten roots leave the line, and other pairs have met."
     else: "The roots from 1 to 4 have hardly moved. The others are flying."
-  of centred: "The same twenty steps, moved so that zero is in their middle. The same changes, and every root stays on the line, close to its place."
+  of centered: "The same twenty steps, moved so that zero is in their middle. The same changes, and every root stays on the line, close to its place."
   of circle: "Twenty roots evenly on a circle: the polynomial x²⁰ − 1. They do not care."
   of evenly: "No polynomial here: a symmetric table with the eigenvalues 1 to 20, and the change made in one of its places."
 
 func buttons*(f: Flight): string =
-  choice("do", {"oneToTwenty": "1 to 20", "centred": "around zero", "circle": "on a circle", "evenly": "in a table"}, $f.start) &
+  choice("do", {"oneToTwenty": "1 to 20", "centered": "around zero", "circle": "on a circle", "evenly": "in a table"}, $f.start) &
     "<div class=\"app-buttons\"><button type=\"button\" data-do=\"fly\">" & playName(f.flying, "fly") & "</button>" &
     switchButton("data-do=\"sign\"", "the other way", f.up) & "</div>"
 
@@ -132,7 +132,7 @@ when defined(js) and isMainModule:
     of "sign":
       g.f.up = not g.f.up
       g.f.begin()
-    of "oneToTwenty", "centred", "circle", "evenly":
+    of "oneToTwenty", "centered", "circle", "evenly":
       g.f.start = parseEnum[Start](what)
       g.f.begin()
     else: return

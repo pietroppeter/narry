@@ -1,4 +1,4 @@
-## The colours of code that a page shows: a small highlighter for many languages, with the classes of nimib's own for Nim. It needs nothing
+## The colors of code that a page shows: a small highlighter for many languages, with the classes of nimib's own for Nim. It needs nothing
 ## but the standard library, so a program in a page can use it too (`playground/pyeditor.nim`).
 import std/strutils
 
@@ -8,7 +8,7 @@ type Lang = object
   names: seq[string]       ## the tags of a fence
   keywords, literals: seq[string]
   comments: seq[string]    ## what starts a comment that runs to the end of the line
-  types: bool              ## Capitalised words are types (or constructors)
+  types: bool              ## Capitalized words are types (or constructors)
   atSign: bool             ## @words are meta (attributes, decorators, module attributes)
 
 const langs = [

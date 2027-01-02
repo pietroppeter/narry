@@ -198,7 +198,7 @@ In git it is {merges.len} merges in a day, {claims} of them claims, which only r
 | [A planet lost, and found](../a-planet-lost-and-found/) | What least squares are for: Ceres, in 1801. |
 | [You cannot hear the shape of a drum](../two-drums-that-sound-the-same/) | What eigenvalues are, for the ear. |
 | [One tiny change, and ten roots fly away](../roots-that-fly/) | **The bug of the phase**: `eig` answered 105 twice and eighteen zeros, where the answers were 1 to 20. The largest number of the table was over 13 billion billions. |
-| [Recognising a song, the way Shazam does](../name-that-tune/) | What a Fourier transform is for, on an old song in noise. |
+| [Recognizing a song, the way Shazam does](../name-that-tune/) | What a Fourier transform is for, on an old song in noise. |
 
 Before this phase side quests were a rest between steps. Here two of the nine found something wrong in the library that no test had, because they used it for something nobody had planned.
 
@@ -263,7 +263,7 @@ proc median(when0, job: string): string = $int(ci[when0][job]["median"].getFloat
 nbText: &"""
 ## The checks
 
-CI ran {ci["runs"].getInt} times in the phase. {ci["cancelled"].getInt} runs were cancelled by a newer push, and {ci["failed"].len} failed, all on pull requests: {failedAt("Build the pages")} because a page did not build, {failedAt("Run jiro4989/setup-nim-action@v2")} because the site that serves
+CI ran {ci["runs"].getInt} times in the phase. {ci["cancelled"].getInt} runs were canceled by a newer push, and {ci["failed"].len} failed, all on pull requests: {failedAt("Build the pages")} because a page did not build, {failedAt("Run jiro4989/setup-nim-action@v2")} because the site that serves
 Nim was down (we no longer need it), and one in a test on Nimony. `main` never failed.
 
 It became slow again. The table has the middle time (the median) of the first twenty runs of the phase and of the last twenty, in seconds. "What a program can add" is, for example, a backend from outside narry:

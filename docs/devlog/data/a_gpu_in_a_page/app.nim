@@ -19,7 +19,7 @@ proc `[]=`(b: Bytes; i: int; x: float) {.importjs: "#[#] = #".}
 proc `[]`(b: Bytes; i: int): float {.importjs: "#[#]".}
 proc size(canvas: Element; w, h: int) {.importjs: "((c, w, h) => { c.width = w; c.height = h; })(#, #, #)".}
 proc token(name: cstring): cstring {.importjs: "getComputedStyle(document.documentElement).getPropertyValue(#).trim()".}
-proc fill(c: Context; colour: cstring) {.importjs: "#.fillStyle = #".}
+proc fill(c: Context; color: cstring) {.importjs: "#.fillStyle = #".}
 proc fillRect(c: Context; x, y, w, h: int) {.importjs: "#.fillRect(#, #, #, #)".}
 proc now(): float {.importjs: "performance.now()".}
 proc frame(): Future[void] {.importjs: "new Promise(f => requestAnimationFrame(f))".}
@@ -39,16 +39,16 @@ const
   columns = 360
 
 let asker = document.createElement("canvas").getContext()
-proc colour(name: string): array[3, float] =
-  ## A colour of the look, asked of a canvas, which knows every way to write one.
+proc color(name: string): array[3, float] =
+  ## A color of the look, asked of a canvas, which knows every way to write one.
   asker.fill(token(name.cstring))
   asker.fillRect(0, 0, 1, 1)
   let d = asker.getImageData(0, 0, 1, 1).data
   for b in 0 .. 2: result[b] = d[b]
 
 proc paint(context: Context; image: ImageData; heights: Values) =
-  ## A pixel for each number: one colour below the level of the water, another above.
-  let (low, middle, high) = (colour("--secondary"), colour("--photo-light"), colour("--primary"))
+  ## A pixel for each number: one color below the level of the water, another above.
+  let (low, middle, high) = (color("--secondary"), color("--photo-light"), color("--primary"))
   let bytes = image.data
   for i in 0 ..< rows * columns:
     let v = heights.f[i] / 1.4

@@ -1,11 +1,11 @@
 ## Draws how far a walk downhill is from two answers, step by step, as SVG text: a row of tiles for each
 ## answer, the distance on a scale where every line is a hundred times smaller than the one above. It
-## names no colour: it uses the classes of the drawings of an array (`.arr`, `.ax0`, `.ax1`, in docs/theme.nim).
+## names no color: it uses the classes of the drawings of an array (`.arr`, `.ax0`, `.ax1`, in docs/theme.nim).
 import std/math
 
 type Trace* = object
   name*: string
-  colour*: int                       ## which of the three colours
+  color*: int                       ## which of the three colors
   points*: seq[(int, float)]         ## the step, and the distance after it
 
 const
@@ -27,13 +27,13 @@ proc walkChart*(traces: seq[Trace]; label: string): string =
   proc down(d: float): float = float(top) + min(decades, -log10(max(d, 1e-16))) / decades * float(height)
   var parts = ""
   for i, t in traces:
-    parts.add "<g class=\"ax" & $t.colour & "\"><rect class=\"dot\" x=\"4\" y=\"" & $(5 + 16 * i) & "\" width=\"9\" height=\"9\"/>" &
+    parts.add "<g class=\"ax" & $t.color & "\"><rect class=\"dot\" x=\"4\" y=\"" & $(5 + 16 * i) & "\" width=\"9\" height=\"9\"/>" &
       text(18, float(14 + 16 * i), "axlab", "start", t.name) & "</g>"
   for d in countup(0, 16, 4):
     let y = down(pow(10.0, -float(d)))
     parts.add text(float(left - 6), y + 4, "lab", "end", if d == 0: "1" else: "1e-" & $d)
   for t in traces:
-    parts.add "<g class=\"ax" & $t.colour & "\">"
+    parts.add "<g class=\"ax" & $t.color & "\">"
     for p in t.points:
       parts.add "<rect class=\"dot\" x=\"" & $int(across(p[0]) - 2) & "\" y=\"" & $int(down(p[1]) - 2) & "\" width=\"5\" height=\"5\"/>"
     parts.add "</g>"

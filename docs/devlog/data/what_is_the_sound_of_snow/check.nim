@@ -1,5 +1,5 @@
 ## Checks snow.nim: the bytes of a recording against the rule of a telephone line, the strengths against the definition of a Fourier transform,
-## the colour given to clicks against what is measured back, the bubble against a simpler formula, and the same answers from a backend that
+## the color given to clicks against what is measured back, the bubble against a simpler formula, and the same answers from a backend that
 ## records. Prints one line. targets.sh runs it on Nim, on JavaScript and on Nimony; the post runs it when the page is built.
 when defined(nimony): import std/syncio
 import std/math
@@ -22,18 +22,18 @@ proc checkSnow*(): string {.raises: ArrayError.} =
   # white noise given a curve, then measured, has the curve
   let rng = randomState(27)
   let slope = -6.0 * arange(bands) / 6.0
-  let x = coloured(rng.randn(16 * 16000), slope)
+  let x = colored(rng.randn(16 * 16000), slope)
   let got = curve(power(x))
   let off = got - slope
   let apart = toFloat(max(abs(off[4 .. ^4] - mean(off[4 .. ^4]))))
-  sure apart < 1.0, "the colour of the clicks"
+  sure apart < 1.0, "the color of the clicks"
   # a foot presses hardest with the heel, and not at all at the two ends
   let press = foot(1000)
   sure toInt(argmax(press)) == 250 and abs(max(press).toFloat - 1.0) < 1e-3 and press[0].toFloat + press[999].toFloat < 1e-3, "the foot"
   # few clicks or many, the same curve
-  let few = curve(power(coloured(clicks(16 * 16000, 400.0, rng), slope)))
+  let few = curve(power(colored(clicks(16 * 16000, 400.0, rng), slope)))
   sure toFloat(max(abs((few - got)[4 .. ^4]))) < 2.5, "few clicks have the pitches of many"
-  # a bubble of a millimetre rings at Minnaert's 3.26 kHz, and none of its Q is outside what is known
+  # a bubble of a millimeter rings at Minnaert's 3.26 kHz, and none of its Q is outside what is known
   let b = ring(asarray([1000.0, 31.0]))
   sure abs(b.pitch[0].toFloat - 3260.0) < 40.0, "Minnaert's bubble"
   # a ringing made with a known Q is measured with it

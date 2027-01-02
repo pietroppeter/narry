@@ -16,10 +16,10 @@ func `-`(a, b: Vec): Vec {.inline.} = Vec(x: a.x - b.x, y: a.y - b.y, z: a.z - b
 func `*`(k: float; a: Vec): Vec {.inline.} = Vec(x: k * a.x, y: k * a.y, z: k * a.z)
 func dot(a, b: Vec): float {.inline.} = a.x * b.x + a.y * b.y + a.z * b.z
 func unit(a: Vec): Vec {.inline.} = (1.0 / sqrt(dot(a, a))) * a
-func centre(b: Ball): Vec {.inline.} = vec(b.x, b.y, b.z)
+func center(b: Ball): Vec {.inline.} = vec(b.x, b.y, b.z)
 
 func distance(start, way: Vec; ball: Ball): float {.inline.} =
-  let to = centre(ball) - start
+  let to = center(ball) - start
   let along = dot(to, way)
   let miss = to - along * way
   let half = ball.radius * ball.radius - dot(miss, miss)
@@ -39,7 +39,7 @@ func sky(way: Vec; scene: Scene): Vec {.inline.} =
   for k in 1 .. 8: glow = glow * glow
   (1.0 - up) * vec(0.86, 0.90, 0.95) + up * vec(0.18, 0.38, 0.72) + glow * vec(1.0, 0.9, 0.7)
 
-func colour(start, way: Vec; scene: Scene): Vec =
+func color(start, way: Vec; scene: Scene): Vec =
   var far = never
   if way.y < -1e-4:
     far = -start.y / way.y
@@ -60,7 +60,7 @@ func colour(start, way: Vec; scene: Scene): Vec =
   else:
     let b = scene.balls[hit]
     paint = vec(b.red, b.green, b.blue)
-    normal = (1.0 / b.radius) * (point - centre(b))
+    normal = (1.0 / b.radius) * (point - center(b))
   let facing = max(dot(normal, vec(scene.sun[0], scene.sun[1], scene.sun[2])), 0.0)
   var light = 0.35
   if facing > 0.0: light += 0.75 * facing * shadow(point + tiny * normal, scene)
@@ -68,12 +68,12 @@ func colour(start, way: Vec; scene: Scene): Vec =
   (haze * light) * paint + (1.0 - haze) * vec(0.86, 0.90, 0.95)
 
 func traced*(start, way: Vec; scene: Scene): Vec =
-  ## The colour of one ray.
+  ## The color of one ray.
   let far = distance(start, way, scene.glass)
-  if far >= never: return colour(start, way, scene)
+  if far >= never: return color(start, way, scene)
   for ball in scene.balls:
-    if distance(start, way, ball) <= far: return colour(start, way, scene)
-  let c = centre(scene.glass)
+    if distance(start, way, ball) <= far: return color(start, way, scene)
+  let c = center(scene.glass)
   let r = scene.glass.radius
   let index = scene.index
   var point = start + far * way
@@ -83,14 +83,14 @@ func traced*(start, way: Vec; scene: Scene): Vec =
   let across = (cosOut - index * cosIn) / (cosOut + index * cosIn)
   let upright = (index * cosOut - cosIn) / (index * cosOut + cosIn)
   let share = (across * across + upright * upright) / 2.0
-  result = share * colour(point, way + (2.0 * cosOut) * normal, scene)
+  result = share * color(point, way + (2.0 * cosOut) * normal, scene)
   var left = 1.0 - share
   var inner = (1.0 / index) * way + (cosOut / index - cosIn) * normal
   for bounce in 0 .. scene.inside:
     point = point + (2.0 * r * cosIn) * inner
     normal = (1.0 / r) * (point - c)
     let leaves = if bounce < scene.inside: left * (1.0 - share) else: left
-    result = result + leaves * colour(point, index * inner + (cosOut - index * cosIn) * normal, scene)
+    result = result + leaves * color(point, index * inner + (cosOut - index * cosIn) * normal, scene)
     inner = inner - (2.0 * cosIn) * normal
     left = left * share
 
@@ -99,7 +99,7 @@ proc plainPicture*(camera: Camera; scene: Scene; rows, columns: int; first = 0; 
   let stop = if last < 0: rows else: last
   result = newSeq[float]((stop - first) * columns * 3)
   let origin: Vec = vec(scene.glass.x + camera.away * sin(camera.turn), camera.height, scene.glass.z - camera.away * cos(camera.turn))
-  let ahead: Vec = unit(centre(scene.glass) - origin)
+  let ahead: Vec = unit(center(scene.glass) - origin)
   let right: Vec = unit(Vec(x: ahead.z, y: 0.0, z: -ahead.x))
   let up = Vec(x: ahead.y * right.z, y: ahead.z * right.x - ahead.x * right.z, z: -(ahead.y * right.x))
   let step = camera.wide / float(columns)

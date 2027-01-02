@@ -1,4 +1,4 @@
-## The optimiser of examples/scipy/ (L-BFGS) beside SciPy's: the same steps and the same looks on functions whose
+## The optimizer of examples/scipy/ (L-BFGS) beside SciPy's: the same steps and the same looks on functions whose
 ## lowest point is known, and on the nine regressions of scikit-learn (decision 0069), on every backend. Then what SciPy
 ## does not do: go on where the function has no number (decision 0075).
 import std/assertions

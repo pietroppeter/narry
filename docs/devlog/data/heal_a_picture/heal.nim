@@ -13,7 +13,7 @@ proc around*(a: Array): Array {.raises: ArrayError.} =
   result[_, 0 .. ^2] += a[_, 1 .. _]
 
 proc close*(p: Array): Array {.raises: ArrayError.} =
-  ## One turn: every missing pixel with a neighbour that is there becomes the mean of those
+  ## One turn: every missing pixel with a neighbor that is there becomes the mean of those
   ## that are there. The others wait.
   let there = not isnan(p)
   let count = around(there)
@@ -23,8 +23,8 @@ proc close*(p: Array): Array {.raises: ArrayError.} =
   result[edge] = total[edge] / count[edge]
 
 type Places* = object
-  ## The pixels that were missing, as lists of rows and columns, and where their neighbours
-  ## are. Past the edge a pixel stands in for the neighbour it does not have.
+  ## The pixels that were missing, as lists of rows and columns, and where their neighbors
+  ## are. Past the edge a pixel stands in for the neighbor it does not have.
   r*, c*, up*, down*, left*, right*: Array
 
 proc places*(hole: Array): Places {.raises: ArrayError.} =
@@ -36,7 +36,7 @@ proc places*(hole: Array): Places {.raises: ArrayError.} =
 
 proc settle*(p: Array; at: Places): float {.raises: ArrayError.} =
   ## One turn after the holes have closed: every pixel that was missing becomes the mean of
-  ## its four neighbours, all at once. It writes into `p`, and says how far the pixel that
+  ## its four neighbors, all at once. It writes into `p`, and says how far the pixel that
   ## moved most has moved.
   let next = (p.pointsAt(at.up, at.c) + p.pointsAt(at.down, at.c) + p.pointsAt(at.r, at.left) +
     p.pointsAt(at.r, at.right)) / 4.0
@@ -65,7 +65,7 @@ proc heal*(damaged: Array; still = 1e-4): Healed {.raises: ArrayError.} =
 # ---- the same turns, written another way: the post times them, or runs them on the tape
 
 proc settleWhole*(p, hole: Array): Array {.raises: ArrayError.} =
-  ## A turn that makes the mean of the neighbours of every pixel, and keeps it in the hole.
+  ## A turn that makes the mean of the neighbors of every pixel, and keeps it in the hole.
   where(hole, around(p) / around(ones(p.shape)), p)
 
 proc aroundJoined(a: Array): Array {.raises: ArrayError.} =

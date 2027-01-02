@@ -124,8 +124,8 @@ echo toFloats(x).sorted(Descending)[0]                          # a list, for wh
 echo stack([x, onesLike(x)], axis = 1).shape                    # column_stack; hstack and vstack are concat
 echo X.pointsAt(rows, argmax(X, axis = 1))                      # X[np.arange(3), X.argmax(axis=1)]
 echo sum(X * asarray([0.25, 0.75]), axis = 1)                   # average with weights that add up to 1
-let centred = X - mean(X, axis = 0)
-echo round((centred.T ∙ centred) / 2 * 100) / 100              # cov, of three rows, to two decimals
+let centered = X - mean(X, axis = 0)
+echo round((centered.T ∙ centered) / 2 * 100) / 100              # cov, of three rows, to two decimals
 let total = cumulativeSum(x, includeInitial = true)
 echo (total[2 .. _] - total[_ .. ^3]) / 2                       # convolve with ones(2) / 2, valid
 echo reshape(X, [-1])                                           # ravel, flatten
@@ -154,7 +154,7 @@ true
 [0.0, 4.0, 1.0, 3.0, 2.0, 0.0, 0.0]
 ```
 
-SciPy's triangles and Cholesky solve are in the library (`solveTriangular`, `choSolve`). An optimiser, a logistic regression, a PCA and a root finder, written with narry
+SciPy's triangles and Cholesky solve are in the library (`solveTriangular`, `choSolve`). An optimizer, a logistic regression, a PCA and a root finder, written with narry
 and tested against SciPy and scikit-learn, are in [examples/](https://github.com/pietroppeter/narry/tree/main/examples): copy the file and what it imports.
 
 ## What stops a program

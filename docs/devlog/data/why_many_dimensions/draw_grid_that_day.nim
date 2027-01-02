@@ -1,7 +1,7 @@
 ## The rule that draws an array with any number of axes, as it was in the library, in `draw.nim`, on 24 December 2026:
 ## a copy to read, which nothing compiles.
 
-proc drawGrid(d: var Drawing; s: Strided; o: DrawOptions; lo, hi: float; x0, avail: int; centre: bool;
+proc drawGrid(d: var Drawing; s: Strided; o: DrawOptions; lo, hi: float; x0, avail: int; center: bool;
               notes: var seq[string]): int =
   ## The array as its shape says, from `x0`, in at most `avail` units. Returns the width it took.
   let n = s.shape.len
@@ -13,7 +13,7 @@ proc drawGrid(d: var Drawing; s: Strided; o: DrawOptions; lo, hi: float; x0, ava
   let axRows = p.first + g - 2
   let axGrids = p.first + g - 3
   let axLines = p.first + g - 4
-  let pixel = o.look == lkColour and n >= 1 and s.shape[n - 1] >= 3
+  let pixel = o.look == lkColor and n >= 1 and s.shape[n - 1] >= 3
   let xs = places(p.cs, p.t)
   let ys = places(p.rs, p.t)
   let colsCut = p.cs.len < p.cols
@@ -22,14 +22,14 @@ proc drawGrid(d: var Drawing; s: Strided; o: DrawOptions; lo, hi: float; x0, ava
   let gridH = p.rs.len * p.t + gaps(p.rs) * gapWidth + (if colsCut: 10 else: 0)
   let across = p.perLine * gridW + (p.perLine - 1) * gap
   var left = x0 + padLeft
-  if centre and avail - padLeft > across: left = left + (avail - padLeft - across) div 2
+  if center and avail - padLeft > across: left = left + (avail - padLeft - across) div 2
   let padTop = if arrows and g >= 1: 16 else: 0
   let caption = if g >= 3: 13 else: 0
   let heading = if g >= 4: 15 else: 0
   let gridLines = if g == 3: (p.gs.len + p.perLine - 1) div p.perLine else: p.ls.len
   let lineH = heading + caption + gridH + 8
   let top = d.height + padTop
-  # the last two axes, as arrows in the colours of their jumps, on the first grid
+  # the last two axes, as arrows in the colors of their jumps, on the first grid
   if arrows and g >= 1 and p.cs.len > 0:
     let class = "ax" & $(axCols mod 3)
     let y = top - 7                    # over the names of the grids, when there are any
@@ -99,7 +99,7 @@ proc drawGrid(d: var Drawing; s: Strided; o: DrawOptions; lo, hi: float; x0, ava
             for k in 0 ..< n:
               if s.strides[k] == 0 and index[k] > 0: ghost = true
           case o.look
-          of lkColour:
+          of lkColor:
             if pixel:
               let step = s.strides[n - 1]
               if where + 2 * step >= 0 and where + 2 * step < m:
@@ -109,7 +109,7 @@ proc drawGrid(d: var Drawing; s: Strided; o: DrawOptions; lo, hi: float; x0, ava
             else:
               let v = byte(number(s.memory, where))
               d.parts.add "<rect class=\"px\" fill=\"" & rgb(v, v, v) & "\"" & box & tap & "/>"
-          of lkGrey:
+          of lkGray:
             let v = byte(number(s.memory, where))
             let tint = if o.tintByGrid: grid else: o.tint
             d.parts.add "<rect class=\"px\" fill=\"" & tinted(v, tint) & "\"" & box & tap & "/>"
@@ -127,7 +127,7 @@ proc drawGrid(d: var Drawing; s: Strided; o: DrawOptions; lo, hi: float; x0, ava
               $(p.inner + 2) & "\" height=\"" & $(p.inner + 2) & "\"/>"
   d.height = top + gridLines * lineH - 6
   if g < 2: d.height = max(d.height, top + pitch)
-  result = padLeft + (if centre: max(across, 0) + (left - x0 - padLeft) else: across)
+  result = padLeft + (if center: max(across, 0) + (left - x0 - padLeft) else: across)
   # in words: which axis went where, and what was left out
   if g >= 2: notes.add goes(o, axRows, "down") & ", " & goes(o, axCols, "across")
   elif g == 1: notes.add goes(o, axCols, "across")
@@ -140,4 +140,4 @@ proc drawGrid(d: var Drawing; s: Strided; o: DrawOptions; lo, hi: float; x0, ava
   if p.gs.len < p.grids: notes.add axisName(o, axGrids) & ": " & runsText(p.gs) & " of " & $p.grids & " are drawn"
   if rowsCut: notes.add axisName(o, axRows) & ": " & runsText(p.rs) & " of " & $p.rows & " are drawn"
   if colsCut: notes.add axisName(o, axCols) & ": " & runsText(p.cs) & " of " & $p.cols & " are drawn"
-  if ghostly: notes.add "a tile in dashes is a ghost: it is not in memory, a stride of 0 reads its neighbour again"
+  if ghostly: notes.add "a tile in dashes is a ghost: it is not in memory, a stride of 0 reads its neighbor again"

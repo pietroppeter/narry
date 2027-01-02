@@ -1,5 +1,5 @@
 ## The picture of the post *What a first build costs*: the C files of a build laid on the four cores of the machine, each as
-## long as the C compiler takes for it. SVG text in the page's own colours (docs/theme.nim).
+## long as the C compiler takes for it. SVG text in the page's own colors (docs/theme.nim).
 import std/strutils
 
 type CFile* = object

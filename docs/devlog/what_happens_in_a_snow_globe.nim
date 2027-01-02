@@ -144,7 +144,7 @@ Their swirls slip along the walls. Water in a glass sticks to it, so we need oth
 3. **Fade without changing shape.** Thick water rubs, and swirls die. Most change shape as they do. `eigh` finds the mixtures that only shrink, and how fast. An eigenvector is just that: a thing that is only made longer or shorter.
 """
 
-nbText: "In the code, `still` holds the candidates and `free` the 50 mixtures. For each two mixtures, the table `holds` has their arrows multiplied and added up over the ball. `rubs` has the same for their slopes, because water rubs where neighbouring water moves at another speed. A mixture only shrinks when friction takes the same share of all its movement. Finding such mixtures is an eigenvalue problem with two tables, and `eigh` takes only one. So `cholesky` writes `holds` as a triangle times its own transpose, and `inv` gives `back`, which undoes that triangle. With `back` on both sides, `holds` becomes the identity and drops out, and `rubs` becomes the one matrix for `eigh`.\n\n" & codeOf("water.nim", "swirlsOf")
+nbText: "In the code, `still` holds the candidates and `free` the 50 mixtures. For each two mixtures, the table `holds` has their arrows multiplied and added up over the ball. `rubs` has the same for their slopes, because water rubs where neighboring water moves at another speed. A mixture only shrinks when friction takes the same share of all its movement. Finding such mixtures is an eigenvalue problem with two tables, and `eigh` takes only one. So `cholesky` writes `holds` as a triangle times its own transpose, and `inv` gives `back`, which undoes that triangle. With `back` on both sides, `holds` becomes the identity and drops out, and `rubs` becomes the one matrix for `eigh`.\n\n" & codeOf("water.nim", "swirlsOf")
 
 nbText: """
 This is done once, when the page opens. After it, the water has no system of equations left to solve: each step only multiplies and adds. Three of the fifty:
@@ -185,11 +185,11 @@ A step of the whole water is a few products of small matrices.
 
 ## How a flake falls
 
-A stone falls faster and faster. A flake in thick water does not: almost at once the drag is as strong as its weight, and from then on it falls at **one speed**. For a thin disc that falls flat in a very thick liquid that is
+A stone falls faster and faster. A flake in thick water does not: almost at once the drag is as strong as its weight, and from then on it falls at **one speed**. For a thin disk that falls flat in a very thick liquid that is
 
 > speed = weight in water / (16 · viscosity · radius)
 
-where viscosity says how thick a liquid is: honey has thousands of times as much as water. On its edge the disc falls one and a half times as fast. A tilted flake does both at once, so it glides to the side. Our flakes are {2.0 * glass.flake * 1000.0:.1f} mm wide and a tenth of a millimetre thick, in a globe 7 cm wide, half water and half glycerine. They fall **{falls:.1f} millimetres a second** when flat, and need some ten seconds from top to bottom.
+where viscosity says how thick a liquid is: honey has thousands of times as much as water. On its edge the disk falls one and a half times as fast. A tilted flake does both at once, so it glides to the side. Our flakes are {2.0 * glass.flake * 1000.0:.1f} mm wide and a tenth of a millimeter thick, in a globe 7 cm wide, half water and half glycerine. They fall **{falls:.1f} millimeters a second** when flat, and need some ten seconds from top to bottom.
 
 So the code of a flake has no force and no acceleration: its speed is the water's plus its fall. Three lines of arrays move all of them:
 """
@@ -201,7 +201,7 @@ let sinks = (1.5 * down - 0.5 * (pull ∙ g.faces) * g.faces) * g.falls
 let goes = u + sinks + g.small * shears * g.smooth
 ```
 
-`u` is the water at each flake, `faces` the way each flat side looks. `pull` is the pull in the glass, `down` the same three numbers as a column, and `g.falls` the speed of a flake that falls flat. `slopes` says how the water changes around the flake, and that is what turns it over: water that goes faster above than below rolls a disc along. The rule is G. B. Jeffery's, of 1922: a disc with no thickness turns as a flat patch of the water itself would turn at that place. The flakes of the globe twinkle because they turn over like this.
+`u` is the water at each flake, `faces` the way each flat side looks. `pull` is the pull in the glass, `down` the same three numbers as a column, and `g.falls` the speed of a flake that falls flat. `slopes` says how the water changes around the flake, and that is what turns it over: water that goes faster above than below rolls a disk along. The rule is G. B. Jeffery's, of 1922: a disk with no thickness turns as a flat patch of the water itself would turn at that place. The flakes of the globe twinkle because they turn over like this.
 
 The last part of the last line, `g.small * shears * g.smooth`, is a push for the swirls that are too small for our list, and the next section is about it. `small` is how large such swirls are, one number for the whole globe. `shears` is how much the speed of the water changes around each flake, and `smooth` is a random direction for each flake.
 
@@ -220,7 +220,7 @@ nbText: &"""
 
 (For the three gestures this is the mean height of all the flakes, at its highest after the hand has stopped. 0% is the bottom of the ball, 100% the top.) With the large swirls alone, shaking a globe **lifts nothing**. The water goes out and back, and the snow with it. The storm is made of the small ones.
 
-They cannot be computed here, so they are guessed, as weather models do. Joseph Smagorinsky's rule of 1963 says that small eddies are strong where neighbouring water moves at different speeds. So each flake gets a push of its own, as strong as that difference where it is, in a direction that changes little by little. And the large swirls lose a bit more, because the small ones feed on them: the program makes the water a little thicker, the more so the more its speed changes from place to place (`finish`, under the first figure, adds `g.small * g.small * g.shear`).
+They cannot be computed here, so they are guessed, as weather models do. Joseph Smagorinsky's rule of 1963 says that small eddies are strong where neighboring water moves at different speeds. So each flake gets a push of its own, as strong as that difference where it is, in a direction that changes little by little. And the large swirls lose a bit more, because the small ones feed on them: the program makes the water a little thicker, the more so the more its speed changes from place to place (`finish`, under the first figure, adds `g.small * g.small * g.shear`).
 
 This is the part of the globe that is chosen and not derived. A real one would show finer curls.
 
@@ -286,7 +286,7 @@ At sixty pictures a second, a picture has 16.7 milliseconds, and the drawing nee
 """
 
 nbNote(&"""
-- **The formula for a falling disc is for very thick liquids.** Ours is at the edge of that: a real flake would fall a little slower, and prefer to lie flat. (For those who count this way, its Reynolds number is {reynolds:.1f}, and the formula wants much less than 1.)
+- **The formula for a falling disk is for very thick liquids.** Ours is at the edge of that: a real flake would fall a little slower, and prefer to lie flat. (For those who count this way, its Reynolds number is {reynolds:.1f}, and the formula wants much less than 1.)
 - **No real globe was filmed.** The globe is held against formulas, not against a toy.
 - **The sizes are a guess** at a common globe, not measurements of one.
 - **One phone was tried, an iPhone.** Pietro held it and said it feels real. How long a step takes on it was not written down. Android was tested only with made-up movements in a browser on a computer.
@@ -296,8 +296,8 @@ nbText: """
 ## What this taught narry
 
 - **The decompositions earn their place in a toy.** Decompositions are the functions that take a table apart, and this globe does not work without them. An `svd`, a `cholesky`, an `inv` and an `eigh` turn "water in a ball" into fifty numbers, in a browser, when the page opens. None of them is there to show off.
-- **Adding into places is still missing.** Each flake pushes its neighbours, and several push the same one. As arrays that is "add these numbers at those positions", where a position may come many times. `scatter` keeps only the last, so the heap is a plain loop over floats. NumPy's `bincount` does it, and the Array API standard, which narry follows, has nothing for it. The page [Upstream debt](../../upstream/), our list of what other projects could take from narry or add, has this gap under *Counting into bins*, and that item now names this post.
-- **Views beat `take`.** Every step needs a table of the powers of *x*, *y* and *z* at the places of the 1600 flakes, a row for each power. A row is an earlier row times *x*, *y* or *z*. At first `take` copied the earlier rows out of the table by a list of their positions. Now a slice reads neighbouring rows as a view, which copies nothing. We made this change together with another: the plain loop of the heap no longer checks every index. The two together made a step in the browser about twice as fast.
+- **Adding into places is still missing.** Each flake pushes its neighbors, and several push the same one. As arrays that is "add these numbers at those positions", where a position may come many times. `scatter` keeps only the last, so the heap is a plain loop over floats. NumPy's `bincount` does it, and the Array API standard, which narry follows, has nothing for it. The page [Upstream debt](../../upstream/), our list of what other projects could take from narry or add, has this gap under *Counting into bins*, and that item now names this post.
+- **Views beat `take`.** Every step needs a table of the powers of *x*, *y* and *z* at the places of the 1600 flakes, a row for each power. A row is an earlier row times *x*, *y* or *z*. At first `take` copied the earlier rows out of the table by a list of their positions. Now a slice reads neighboring rows as a view, which copies nothing. We made this change together with another: the plain loop of the heap no longer checks every index. The two together made a step in the browser about twice as fast.
 - **Nimony wants an object whole.** A globe filled in field by field compiles on Nim 2 and not on Nimony, which does not accept an object with an array that has no value yet, even for a moment. Building it in one go is also easier to read.
 
 The globe is four small modules with no page in them, so another page can take it as it is.
@@ -318,7 +318,7 @@ Used for a result that is well known, and not read again:
 - J. Smagorinsky, *General circulation experiments with the primitive equations*, 1963.
 - G. H. Golub and J. H. Welsch, *Calculation of Gauss quadrature rules*, 1969, and G. B. Folland, *How to integrate a polynomial over a sphere*, 2001: how `water.nim` adds up over a ball without error.
 - M. Müller, B. Heidelberger, M. Hennix, J. Ratcliff, *Position based dynamics*, 2007, and M. Macklin, M. Müller, N. Chentanez, T.-Y. Kim, *Unified particle physics for real-time applications*, 2014.
-- The drag of a thin disc, 16 and 32/3 times viscosity, radius and speed, is in textbooks on slow flow.
+- The drag of a thin disk, 16 and 32/3 times viscosity, radius and speed, is in textbooks on slow flow.
 """
 
 nbAppScript("data/what_happens_in_a_snow_globe/app.nim")

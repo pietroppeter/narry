@@ -35,7 +35,7 @@ func ink(band: int): string =
   &"color-mix(in srgb, var(--{(if band < 0: \"primary\" else: \"secondary\")}) {share}%, var(--photo-light))"
 
 proc mapOf*(shape: Shape; k: float): string =
-  ## The picture without the point: every tile has the colour of its distance.
+  ## The picture without the point: every tile has the color of its distance.
   let x = (arange(columns) + 0.5) * (3.0 / columns) - 1.5
   let y = expandDims(1.0 - (arange(rows) + 0.5) * (2.0 / rows), 1)
   let bands = toFloats(floor(shape.distance(x, y, k) * 10.0))
@@ -68,7 +68,7 @@ proc pointFacts*(shape: Shape; k, x, y: float): string =
 
 func shapeNote*(shape: Shape): string =
   case shape
-  of shCircle: "The distance to the middle, less the radius. Each ring of colour is 0.1 wide."
+  of shCircle: "The distance to the middle, less the radius. Each ring of color is 0.1 wide."
   of shBox: "Along a side the rings are straight, and around a corner they are round, as the nearest thing there is a point."
   of shBoth: "The smaller of the two distances. Follow the fold in the rings, where the circle and the box are equally near."
   of shCut: "The box where the circle is not: the larger of one distance and minus the other. In the notch the number can be too small, and never too large."
@@ -115,7 +115,7 @@ proc planePanel*(shape: Shape; k: int; x, y: float): string =
 # ------------------------------------------------------------------------------------------------------- a ray walks
 
 const
-  metre = 34.4                 ## on the drawing: the picture is 10 metres wide
+  meter = 34.4                 ## on the drawing: the picture is 10 meters wide
   sideHigh* = 210.0
   floorAt = 178.0              ## where the height 0 is
   eyeX = 0.55
@@ -147,12 +147,12 @@ proc walk(angle: float; most: int): Ray2 =
     result.places.add (x, y, free)
     result.gone += free
 
-func px(x: float): string = formatFloat(x * metre, ffDecimal, 1)
-func py(y: float): string = formatFloat(floorAt - y * metre, ffDecimal, 1)
+func px(x: float): string = formatFloat(x * meter, ffDecimal, 1)
+func py(y: float): string = formatFloat(floorAt - y * meter, ffDecimal, 1)
 
 proc aimAt*(x, y: float): float =
   ## The angle from the eye to a place of the drawing, never backwards.
-  let (dx, dy) = (max(x / metre - eyeX, 0.05), (floorAt - y) / metre - eyeY)
+  let (dx, dy) = (max(x / meter - eyeX, 0.05), (floorAt - y) / meter - eyeY)
   min(max(arctan2(dy, dx), -1.35), 1.35)
 
 proc walkDrawing*(angle: float; steps: int): string =
@@ -192,9 +192,9 @@ const
   layers* = [("steps", "How many steps each ray took: dark is few, light is many. The rays that pass close by an edge need the most."),
     ("how far", "How far each ray walked. Near is light."),
     ("facing", "Which way each surface looks. It is found by asking the distance six more times, a little to each side: it grows fastest straight away from the surface."),
-    ("light", "One lamp, one grey stuff. A surface that looks at the lamp is light."),
+    ("light", "One lamp, one gray stuff. A surface that looks at the lamp is light."),
     ("shadow", "A second ray walks from each place towards the lamp. If it meets something, there is shadow. If it only just passes, there is half shadow."),
-    ("colours", "Each thing gets its colour, the sky lights the snow blue, and the lake sends a ray up again."),
+    ("colors", "Each thing gets its color, the sky lights the snow blue, and the lake sends a ray up again."),
     ("air", "Far things fade into the sky. This is the whole picture.")]
 
 func sunWords*(sun: int): string =

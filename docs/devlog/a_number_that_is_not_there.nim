@@ -174,7 +174,7 @@ and read its last 32 bits after some sums. An ordinary NaN has 0 there:
 
 const (nimC, nimRelease, nodeJs, nimony) = ("Nim 2.4.4, C", "Nim 2.4.4, C, -d:release", "Nim 2.4.4, JavaScript on Node", "Nimony 26f2211")
 nbText: &"""
-| | C | C, optimised | Nimony | JavaScript |
+| | C | C, optimized | Nimony | JavaScript |
 |---|---:|---:|---:|---:|
 | `NA` | {carried(nimC, "NA")} | {carried(nimRelease, "NA")} | {carried(nimony, "NA")} | {carried(nodeJs, "NA")} |
 | `NA + 1` | {carried(nimC, "NA + 1")} | {carried(nimRelease, "NA + 1")} | {carried(nimony, "NA + 1")} | {carried(nodeJs, "NA + 1")} |
@@ -182,7 +182,7 @@ nbText: &"""
 | `NaN + NA` | {carried(nimC, "NaN + NA")} | {carried(nimRelease, "NaN + NA")} | {carried(nimony, "NaN + NA")} | {carried(nodeJs, "NaN + NA")} |
 
 Nim and Nimony both write C, and there `NA + 1` still has its 1954. When both sides are NaN, only one of the two notes survives, 1954 or 0, and **which one changes when
-the compiler optimises**. In JavaScript an `NA` that is read back from an array has
+the compiler optimizes**. In JavaScript an `NA` that is read back from an array has
 lost its note, and yet the note turns up in one sum, `NaN + NA`: nobody promises what happens to these bits, and we did not look for the reason. R's own manual
 warns of this: which of the two comes out "may depend on the R platform". So the note is
 good for a language that controls how it is compiled. narry is compiled in three ways, by whoever uses it, and cannot promise it.
@@ -339,11 +339,11 @@ job:
 """
 
 nbSvg(barChart(@[
-  Bar(name: "nothing missing", value: nim(million, "loop", "all"), colour: 1),
-  Bar(name: "skip NaN", value: nim(million, "loop", "nan"), colour: 1),
-  Bar(name: "skip a sentinel", value: nim(million, "loop", "sentinel"), colour: 1),
-  Bar(name: "skip by a mask of bools", value: nim(million, "loop", "mask"), colour: 1),
-  Bar(name: "skip by a mask of bits", value: nim(million, "loop", "bits"), colour: 1)],
+  Bar(name: "nothing missing", value: nim(million, "loop", "all"), color: 1),
+  Bar(name: "skip NaN", value: nim(million, "loop", "nan"), color: 1),
+  Bar(name: "skip a sentinel", value: nim(million, "loop", "sentinel"), color: 1),
+  Bar(name: "skip by a mask of bools", value: nim(million, "loop", "mask"), color: 1),
+  Bar(name: "skip by a mask of bits", value: nim(million, "loop", "bits"), color: 1)],
   "nanoseconds an item, one plain loop on C",
   "Bar chart: a loop that sums a million numbers, skipping the missing ones in four ways"),
   "**In a loop, skipping what is in the number itself is almost free.** A mask is a second thing to read, and costs more here.")
@@ -351,13 +351,13 @@ nbSvg(barChart(@[
 nbText: "And the same sum with arrays, where each step is an operation of its own:"
 
 nbSvg(barChart(@[
-  Bar(name: "narry, nothing missing", value: nim(million, "narry", "all"), colour: 2),
-  Bar(name: "narry, sum(where(isnan(x), 0, x))", value: nim(million, "narry", "nan"), colour: 2),
-  Bar(name: "narry, the masked toy", value: nim(million, "narry", "mask"), colour: 2),
-  Bar(name: "narry, sum(x[not isnan(x)])", value: nim(million, "narry", "nan_brackets"), colour: 2),
-  Bar(name: "NumPy, nothing missing", value: numpy(million, "all"), colour: 0),
-  Bar(name: "NumPy, nansum(x)", value: numpy(million, "nan"), colour: 0),
-  Bar(name: "NumPy, numpy.ma", value: numpy(million, "mask"), colour: 0)],
+  Bar(name: "narry, nothing missing", value: nim(million, "narry", "all"), color: 2),
+  Bar(name: "narry, sum(where(isnan(x), 0, x))", value: nim(million, "narry", "nan"), color: 2),
+  Bar(name: "narry, the masked toy", value: nim(million, "narry", "mask"), color: 2),
+  Bar(name: "narry, sum(x[not isnan(x)])", value: nim(million, "narry", "nan_brackets"), color: 2),
+  Bar(name: "NumPy, nothing missing", value: numpy(million, "all"), color: 0),
+  Bar(name: "NumPy, nansum(x)", value: numpy(million, "nan"), color: 0),
+  Bar(name: "NumPy, numpy.ma", value: numpy(million, "mask"), color: 0)],
   "nanoseconds an item, with arrays on C",
   "Bar chart: the same sum with narry and with NumPy"),
   "**With arrays, skipping costs about ten times the sum, in both libraries**, and far more in narry when the good numbers are first taken out. NaN or a mask hardly matters: the time goes into the arrays made on the way.")
@@ -424,7 +424,7 @@ Nothing changes in `src/`. The lessons are filed:
 
 Three side quests are proposed:
 
-- **Healing a picture.** Punch holes in one, and fill each with the mean of the neighbours that are there, again and
+- **Healing a picture.** Punch holes in one, and fill each with the mean of the neighbors that are there, again and
   again, until they close.
 - **Not a number, a biography.** Where NaN comes from, who argued for it, and why it is not equal to itself.
 - **The number that was too low to believe.** In 1983 a satellite saw very little ozone over Antarctica, and its software

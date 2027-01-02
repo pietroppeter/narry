@@ -13,7 +13,7 @@
 ["side.17","A snowflake with a crank","Growing a snowflake on a Playdate","offered"],
 ["side.19","A backend in WebAssembly","numpy-ts as a backend for narry","offered"],
 ["side.22","Roots that fly","One tiny change, and ten roots fly away","offered"],
-["side.24","Name that tune","Recognising a song, the way Shazam does","offered"],
+["side.24","Name that tune","Recognizing a song, the way Shazam does","offered"],
 ["side.33","The game of life, on a GPU","The Game of Life on a GPU","offered"],
 ["side.28","A town of arrays","A 3D town made only with arrays","offered"]
 ]}

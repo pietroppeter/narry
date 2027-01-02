@@ -19,7 +19,7 @@ On 26 December 2026 narry, an array library for Nim, had both extensions of the 
 - The phase opened with 11 steps and closed with 31, with nine side quests. Two of those found mistakes in the library that no test had.
 - What went badly: `eig` gave 105 twice and eighteen zeros in place of 1 to 20, and the judge of decompositions let it through, because a wrong small value disappears beside a large number. Two changes to shared loops made `a + b` six times slower in a browser and `-a` three times slower on C. A planned step kept its text after its reason was gone. Old posts broke when the library changed. Planned side quests went from 28 to 81 in two days.
 - The clean-up of side quests left 50 of 61.
-- CI: 328 runs, 53 cancelled, 10 failed, none on `main`. The job that tests what a program can add on Nim went from a median of 111 seconds to 333 and became the slowest, so it is split in two.
+- CI: 328 runs, 53 canceled, 10 failed, none on `main`. The job that tests what a program can add on Nim went from a median of 111 seconds to 333 and became the slowest, so it is split in two.
 - New rules: a change to a shared loop runs the whole benchmark; a decision rewrites the steps it changes; a dated post reads its own copies.
 - Next: phase 5, arrays on a GPU through WebGPU; phase 6, the complete library for Nim and Python.
 

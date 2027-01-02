@@ -143,7 +143,7 @@ C4 is a way to draw software, by Simon Brown. The name counts four levels, and e
 3. **Components**: the main pieces inside one container.
 4. **Code**: the classes or modules inside one component.
 
-C4's site [says](https://c4model.com/abstractions/container) that a container is "something that needs to be running in order for the overall software system to work". A library does not run by itself: it is inside somebody else's program. The [questions and answers](https://c4model.com/faq) of the site treat this case. C4, they say, "is really designed to model a software system". For a library, a framework or an SDK (a kit for writing programs for one system), "you might be better off using something like UML", an older standard for drawing software. The other way they give is a C4 drawing of a program that *uses* the library, with colours that tell the library's parts from the program's own. So Pietro's doubt was right.
+C4's site [says](https://c4model.com/abstractions/container) that a container is "something that needs to be running in order for the overall software system to work". A library does not run by itself: it is inside somebody else's program. The [questions and answers](https://c4model.com/faq) of the site treat this case. C4, they say, "is really designed to model a software system". For a library, a framework or an SDK (a kit for writing programs for one system), "you might be better off using something like UML", an older standard for drawing software. The other way they give is a C4 drawing of a program that *uses* the library, with colors that tell the library's parts from the program's own. So Pietro's doubt was right.
 
 ## C4 drawn for the project
 
@@ -198,7 +198,7 @@ C4's drawing left the library out, so we read about five other methods. Each ans
 nbText: &"""
 ## The parts of narry
 
-We did the three steps of the reflexion model for the whole repository. Our list of parts is a small file, `parts.json`: for each part a name, what it is, the files it holds, and for the parts of the library the other parts it may import. We wrote the allowed imports with the rules of `AGENTS.md` in mind, the file with the working rules that our coding agents follow. It has rules for a few pairs of parts only, so the rest is our judgement. The agent who wrote the list had already seen the real imports, so the list is not independent of the code, and somebody else might have drawn other lines. The whole list is at the end of this page, under *Everything else this page was built with*. This is one entry, for the part called *Requests*. In `needs`, `library-c` is the part that chooses the CPU backend, compiled from source or linked from a file that is already built:
+We did the three steps of the reflexion model for the whole repository. Our list of parts is a small file, `parts.json`: for each part a name, what it is, the files it holds, and for the parts of the library the other parts it may import. We wrote the allowed imports with the rules of `AGENTS.md` in mind, the file with the working rules that our coding agents follow. It has rules for a few pairs of parts only, so the rest is our judgment. The agent who wrote the list had already seen the real imports, so the list is not independent of the code, and somebody else might have drawn other lines. The whole list is at the end of this page, under *Everything else this page was built with*. This is one entry, for the part called *Requests*. In `needs`, `library-c` is the part that chooses the CPU backend, compiled from source or linked from a file that is already built:
 
 ```json
 {{"id": "requests", "name": "Requests", "what": "what a backend is asked, and the branch to each backend",
@@ -218,10 +218,10 @@ A part stands above what it imports, so its height does not say who uses it. Sta
 
 ## The parts compared with the code
 
-The drawing shows what we allow. The next table shows what the code does, and it has room for every import, where a drawing would have too many arrows. It is a *dependency matrix*: the same parts are the rows and the columns, from the top layer to the bottom one. A coloured square says that the part of the row imports the part of the column, and the number in it says how many imports there are:
+The drawing shows what we allow. The next table shows what the code does, and it has room for every import, where a drawing would have too many arrows. It is a *dependency matrix*: the same parts are the rows and the columns, from the top layer to the bottom one. A colored square says that the part of the row imports the part of the column, and the number in it says how many imports there are:
 """
 
-nbSvg(matrix(), "Who imports whom, in the library. Columns have the numbers of the rows. Purple is an import that our list did not allow. A square to the right of the grey diagonal is an import from a higher layer to a lower one.")
+nbSvg(matrix(), "Who imports whom, in the library. Columns have the numbers of the rows. Purple is an import that our list did not allow. A square to the right of the gray diagonal is an import from a higher layer to a lower one.")
 nbHowMade &"""
 `parts.nim` (whole at the end of this page) finds the part of each file, reads the imports of the {measured["modules"].getInt} modules under `src/`, on every branch of a `when` (Nim's choice made at compile time), and writes what it found to `measured.json`. This code draws the table from that file:
 
@@ -384,7 +384,7 @@ did:
   - {{kind: rule, part: rules, what: "A call that can fail has a line of its own, never inside a constructor"}}
 ```
 
-Six kinds were enough for the {entries} entries: `added`, `fixed`, `faster`, `found`, `rule` and `open`. *Added* is what Pietro called a feature. *Found* is for what we learnt without changing anything, and *open* for what is known and not done.
+Six kinds were enough for the {entries} entries: `added`, `fixed`, `faster`, `found`, `rule` and `open`. *Added* is what Pietro called a feature. *Found* is for what we learned without changing anything, and *open* for what is known and not done.
 
 Nobody should type what a program can find out. Git knows which files were changed in the pull request that brought each post, and so which parts. We compared the parts that git gives with the ones typed in the entries, to see whether git is enough:
 
@@ -419,7 +419,7 @@ One agent wrote all these entries, in one go, and the same agent chose the six k
 nbText: """
 ## The parts of Operetta
 
-Operetta, the way of working that Pietro's projects share, is a list of parts too. Pietro's [first sketch](https://pietroppeter.github.io/claude-artifacts/a-month-with-claude/#part-two), of 7 November, sorts them in five groups with names from the theatre. A project takes the parts it needs. So a list of parts and a program work for Operetta as well, with one difference: the question is not what a part imports, but which project has it. For each part we named the files that show it, and a program looked for them in six of Pietro's projects:
+Operetta, the way of working that Pietro's projects share, is a list of parts too. Pietro's [first sketch](https://pietroppeter.github.io/claude-artifacts/a-month-with-claude/#part-two), of 7 November, sorts them in five groups with names from the theater. A project takes the parts it needs. So a list of parts and a program work for Operetta as well, with one difference: the question is not what a part imports, but which project has it. For each part we named the files that show it, and a program looked for them in six of Pietro's projects:
 """
 
 nbSvg(whoHasWhat(), "Which project has which part: a full square means that the project has it. The first five groups are the sketch's; the last holds parts that narry's work added or that came after the sketch. Parts that leave no file, such as showing a first draft on the phone, are not here.")
@@ -436,7 +436,7 @@ nbText: &"""
 
 nbNote("""
 1. **A page *Architecture*, made from one list of parts**, in arc42's order: the goals, the C4 drawing of the project, the strategy in a few lines, the parts with their layers and the table of who imports whom, two or three calls followed through the parts, and a glossary that extends the one of the user guide. What has a page already, such as the decisions, is only linked. CI compares the list with the code, and fails on an import that the list does not allow and on a file that is in no part, so neither can come in unnoticed. *The other way:* a text written by hand and read again twice a year, as Kladov advises, which is less work but does not notice when the code changes. We recommend the page.
-2. **Each summary `content.md` starts with `did`**: a kind, a part and a line for each thing the post brought. The page *Architecture* then shows, for each part, what happened to it. *The other way:* only what git knows, which costs no work but misses what was learnt without a change. We recommend `did`, in the next posts, and in the old ones while they are being rewritten.
+2. **Each summary `content.md` starts with `did`**: a kind, a part and a line for each thing the post brought. The page *Architecture* then shows, for each part, what happened to it. *The other way:* only what git knows, which costs no work but misses what was learned without a change. We recommend `did`, in the next posts, and in the old ones while they are being rewritten.
 3. **Operetta waits until the page works for narry.** Then the stage, our command that starts a new repository from this one, carries the page to the next library, with the C4 drawing and the table of which project has what. *The other way:* give Operetta a repository now, with the table as its first page. We recommend waiting.
 4. **The five goals above, in that order.** *The other way:* another order, or a goal that is missing, such as being familiar to who comes from NumPy. We have no recommendation here: only Pietro can say what matters most.
 

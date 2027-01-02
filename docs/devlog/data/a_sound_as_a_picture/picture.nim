@@ -1,6 +1,6 @@
 ## Draws an array of strengths (pieces, pitches) as a picture: time to the right, pitch up,
-## more ink where the sound is stronger. It is SVG text and names no colour but the page's own, so
-## it follows light and dark. Each step of grey is half as strong as the one before.
+## more ink where the sound is stronger. It is SVG text and names no color but the page's own, so
+## it follows light and dark. Each step of gray is half as strong as the one before.
 import std/strutils
 import narry
 
@@ -103,7 +103,7 @@ proc picture*(strength: Array; top, seconds: float; rate: int; label: string;
 proc walks*(wave: Array; cycles: seq[int]; names: seq[string]; label: string): string {.raises: ArrayError.} =
   ## For each number of turns in `cycles`: one step for every sample of `wave`, as long as the
   ## sample, in a direction that turns that many times. A panel each, a ring at the start and
-  ## a disc at the end.
+  ## a disk at the end.
   let samples = wave.shape[0]
   const panel = 165.0
   var body = ""

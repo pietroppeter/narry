@@ -135,7 +135,7 @@ names a backend except the line that makes the first array.
 
 ### The type, as it is written
 
-The code in the grey boxes from here on is copied from the library, with its doc comments
+The code in the gray boxes from here on is copied from the library, with its doc comments
 taken out to keep it short. It is all Nim, and a `*` after a name means that other modules may use it. Each box names its file. This is the array
 ([`backend.nim`](https://github.com/pietroppeter/narry/blob/main/src/narry/backend.nim)):
 
@@ -789,7 +789,7 @@ that much (`offset`). The new step reads the last step of each part. `resultDTyp
 This is the wasteful part: `t * t + t` holds the numbers of `t` three times, because each
 array carries its whole tape by value. A real tracer keeps one shared tape and hands out
 positions on it. That needs a shared, growing structure behind a reference (or a global,
-which Nimony refuses unless access to it is synchronised between threads, see below), and nothing the tape is here to
+which Nimony refuses unless access to it is synchronized between threads, see below), and nothing the tape is here to
 prove needs it. Copying keeps an array a plain value, so `b = a` and passing arrays around
 cannot go wrong.
 
@@ -908,7 +908,7 @@ failure goes through one procedure, `fail`. On Nim 2 it raised `ArrayError`, whi
 caught. On Nimony it stopped the program with the message. And every check has a twin that
 answers instead of failing, as `promote` above, for code that wants to ask first. Then Pietro
 answered the question below, and the code changed before this post was merged: a failure now
-raises on both, and a switch gives the other behaviour.
+raises on both, and a switch gives the other behavior.
 """
 
 nbText: """
@@ -964,10 +964,10 @@ What should a failure do: two shapes that do not fit, a dtype a function is not 
 1. **Raise on Nim 2, stop the program on Nimony** (what the code does today,
    [decision 0019](../../decisions/), proposed). A wrong program can recover on Nim 2 and
    stops on Nimony; code for both asks first. No function is marked on Nimony.
-2. **Raise on both.** The same behaviour everywhere, and on Nimony every function that
+2. **Raise on both.** The same behavior everywhere, and on Nimony every function that
    touches an array carries `raises`, in the library and in a user's program, or sits in a
    `try`.
-3. **Stop the program on both.** The same behaviour everywhere, nothing to mark, and nothing
+3. **Stop the program on both.** The same behavior everywhere, nothing to mark, and nothing
    to catch on Nim 2 either.
 
 A fact against the choice made here: scikit-learn's own tests check that wrong input raises an
@@ -1211,7 +1211,7 @@ code:
 | raising an error | any procedure may | the routine and all its callers are marked |
 | `quit` | in `system` | in `std/syncio` |
 | a template | may use a variable it was not given, and take a field's name | is checked when declared: give it everything |
-| a procedure that reads a global variable | accepted | refused without synchronisation between threads |
+| a procedure that reads a global variable | accepted | refused without synchronization between threads |
 | an object with a variant part | works | works |
 
 The fourth matters for a later day: a registry where backends from other packages sign up is

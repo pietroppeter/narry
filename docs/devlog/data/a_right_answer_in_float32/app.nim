@@ -12,7 +12,7 @@ proc small(x: seq[float]): Floats =
 proc pause(): Future[void] {.importjs: "new Promise(r => setTimeout(r, 0))".}
 proc copyText(s: cstring) {.importjs: "navigator.clipboard.writeText(#)".}
 
-proc distance(j: Judgement): string =
+proc distance(j: Judgment): string =
   if j.oddWrong > 0 and j.worst < 1e6: &"{j.worst:.1f}, with ∞ or NaN wrong"
   elif j.worst >= 1e6: "over a million"
   elif j.worst >= 100: insertSep($int(j.worst), ',')

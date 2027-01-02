@@ -1,5 +1,5 @@
 ## The chart of the post, as SVG text: how far lines of a proof are from the truth. It names no
-## colour: it uses the classes of the drawings of an array (`.arr`, `.ax0`, `.ax1`, in docs/theme.nim).
+## color: it uses the classes of the drawings of an array (`.arr`, `.ax0`, `.ax1`, in docs/theme.nim).
 import std/[strutils, math]
 
 const

@@ -355,7 +355,7 @@ template perPlain*(op: BinaryOp; body: untyped) =
     body
   else: discard
 
-template perFloatMaths*(op: BinaryOp; body: untyped) =
+template perFloatMath*(op: BinaryOp; body: untyped) =
   case op
   of bPow:
     const theOp {.inject.} = bPow

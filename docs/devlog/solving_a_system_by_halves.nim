@@ -98,7 +98,7 @@ Three loops, one inside the other, are enough for a small table. For a large one
 goes [a block at a time](../a-product-as-wide-as-the-processor/). So the elimination is arranged to be mostly a matrix product:
 """
 
-nbSvg halvesPicture(), """**The four steps.** Purple is what a step works out, blue is a matrix product, grey is done. The left half is made two triangles, U above and L below, by these same four steps on half as many columns. Then the block beside
+nbSvg halvesPicture(), """**The four steps.** Purple is what a step works out, blue is a matrix product, gray is done. The left half is made two triangles, U above and L below, by these same four steps on half as many columns. Then the block beside
 it is solved: that gives the part of U on the right. Then everything the left half has to take away from the rest is taken away at once: L times U. What is left is a table with half the side, and goes through the same four steps."""
 
 nbHowMade """
@@ -242,18 +242,18 @@ does not. `matrixRank` asks the question properly: above it says 2, and a table 
 
 ## A picture healed in one step
 
-[*Healing a picture*](../heal-a-picture/) filled a hole by making each missing pixel the mean of its four neighbours, again and again, until nothing moved. But "each missing pixel is the mean of its neighbours" is a system, with an equation for each missing pixel, and can be solved at once. In the code `bay` is the picture, `hole` a mask of the lost pixels, and `at` their rows and columns, which `nonzero` finds. `scene`, `disc` and `lose` come from that post: they paint the bay, make a round mask and empty the pixels under it. `pointsAt` reads the items at a list of rows and columns, a pair for each, and `setPointsAt` writes them. The loop goes to the four neighbours of every lost pixel: a neighbour that is lost too is an unknown, and goes in the table `A`; one that is `known` goes to the right side, `b`.
+[*Healing a picture*](../heal-a-picture/) filled a hole by making each missing pixel the mean of its four neighbors, again and again, until nothing moved. But "each missing pixel is the mean of its neighbors" is a system, with an equation for each missing pixel, and can be solved at once. In the code `bay` is the picture, `hole` a mask of the lost pixels, and `at` their rows and columns, which `nonzero` finds. `scene`, `disk` and `lose` come from that post: they paint the bay, make a round mask and empty the pixels under it. `pointsAt` reads the items at a list of rows and columns, a pair for each, and `setPointsAt` writes them. The loop goes to the four neighbors of every lost pixel: a neighbor that is lost too is an unknown, and goes in the table `A`; one that is `known` goes to the right side, `b`.
 """
 
 nbCode:
   let bay = scene()
-  let hole = disc(28.0, 71.0, 11.0)
+  let hole = disk(28.0, 71.0, 11.0)
   let damaged = lose(bay, hole)
   let at = nonzero(hole)
   let many = size(at[0])
   var number = full([rows, columns], -1)            # which unknown a pixel is
   number[hole] = arange(many)
-  let A = 4.0 * eye(many)                           # four times a pixel, less its neighbours, is nothing
+  let A = 4.0 * eye(many)                           # four times a pixel, less its neighbors, is nothing
   let b = zeros(many)
   for (down, right) in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
     let beside = number.pointsAt(at[0] + down, at[1] + right)
@@ -272,8 +272,8 @@ nbSvg panels([Panel(p: damaged, words: $many & " pixels lost"), Panel(p: whole, 
 was a lighthouse: a mean cannot."""
 
 nbHowMade """
-The hole is a disc, and the lines above the picture build the system and solve it. The bay is painted by the post *Healing a picture*, and drawn by its code:
-""" & codeOf("docs/devlog/data/heal_a_picture/scene.nim", "scene", "disc", "lose") & codeOf("docs/devlog/data/heal_a_picture/picture.nim", "panels") & """
+The hole is a disk, and the lines above the picture build the system and solve it. The bay is painted by the post *Healing a picture*, and drawn by its code:
+""" & codeOf("docs/devlog/data/heal_a_picture/scene.nim", "scene", "disk", "lose") & codeOf("docs/devlog/data/heal_a_picture/picture.nim", "panels") & """
 
 **References**: that filling a hole with means is a system of equations, the discrete Laplace equation, is told in [*Healing a picture*](../heal-a-picture/), with its sources.
 """

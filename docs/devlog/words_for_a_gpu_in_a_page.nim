@@ -56,7 +56,7 @@ proc main() {{.async.}} =
   echo y
 ```
 
-It matters most in a loop that draws, where the page has to stay alive between two pictures. Here `water` computes the heights of some waves on the GPU, and `paint` turns the numbers into colours, as in the figure of [A GPU in a page](../a-gpu-in-a-page/):
+It matters most in a loop that draws, where the page has to stay alive between two pictures. Here `water` computes the heights of some waves on the GPU, and `paint` turns the numbers into colors, as in the figure of [A GPU in a page](../a-gpu-in-a-page/):
 
 ```nim
 while playing:

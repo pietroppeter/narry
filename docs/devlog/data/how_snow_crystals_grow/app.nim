@@ -1,7 +1,7 @@
 ## The figures to press of the post How snow crystals grow, compiled with `nim js` when the page is built: packard.nim
 ## and gravner_griffeath.nim on real arrays, in the reader's browser. `rule` is Packard's snowflake with the six numbers
-## to choose; `grow` is Gravner and Griffeath's model with the recipes of their paper and the vapour to change;
-## `floor` is a small floor whose tiles show their neighbours; `small` is Reiter's model on a small floor, one step at a
+## to choose; `grow` is Gravner and Griffeath's model with the recipes of their paper and the vapor to change;
+## `floor` is a small floor whose tiles show their neighbors; `small` is Reiter's model on a small floor, one step at a
 ## time or playing by itself, with noise; `weather` grows the crystal of a text over the weather that the text draws. It also gives every picture of a floor its button, which shows the floor as the array it is kept in.
 import std/[dom, math, strutils]
 import narry
@@ -125,9 +125,9 @@ type RuleFigure = ref object
 proc show(g: RuleFigure) =
   g.context.paint(toFloats(astype(g.ice, dtFloat64).reshape([-1])), 2 * ruleEdge + 1, ruleEdge, leanOf(g.root))
   let name = if g.rule.name.len > 0: g.rule.name else: "nothing"
-  var text = "<span>freezes with <b>" & name & "</b> icy neighbours</span> <span>step <b>" & $g.steps & "</b></span> <span><b>" &
+  var text = "<span>freezes with <b>" & name & "</b> icy neighbors</span> <span>step <b>" & $g.steps & "</b></span> <span><b>" &
     $toInt(countNonzero(g.ice)) & "</b> tiles of ice</span>"
-  if not g.rule[1]: text.add " <span>Without 1 nothing can start: around one tile of ice, every tile has one icy neighbour.</span>"
+  if not g.rule[1]: text.add " <span>Without 1 nothing can start: around one tile of ice, every tile has one icy neighbor.</span>"
   g.facts.innerHTML = cstring(text)
 
 proc restart(g: RuleFigure) =
@@ -155,7 +155,7 @@ proc wire(g: RuleFigure; b: Element; n: int) =
 proc ruleFigure(root: Element) =
   let g = RuleFigure(root: root, rule: rule([1]), far: tilesFromMiddle(ruleEdge))
   var html = "<canvas class=\"app-sky\" role=\"img\" aria-label=\"A crystal grown by the chosen rule\"></canvas>" &
-    "<p class=\"app-note\">A tile of air freezes when the number of its neighbours that are ice is one of these. Press a number to put it in or take it out.</p>" &
+    "<p class=\"app-note\">A tile of air freezes when the number of its neighbors that are ice is one of these. Press a number to put it in or take it out.</p>" &
     "<div class=\"app-buttons\">"
   for n in 1 .. 6: html.add switchButton("data-n=\"" & $n & "\"", $n, false)
   html.add "<button type=\"button\" class=\"app-back\" data-n=\"0\">grow it again</button></div><p class=\"app-facts\" aria-live=\"off\"></p>"
@@ -171,19 +171,19 @@ proc ruleFigure(root: Element) =
 
 const
   growEdge = 48
-  tries = ["dendrite", "star", "dendrite_ends", "vapour_45", "melting_04", "primitive"]
+  tries = ["dendrite", "star", "dendrite_ends", "vapor_45", "melting_04", "primitive"]
 
 type GrowFigure = ref object
   root, facts, what: Element
   context: Context
   s: Snowfake
   place: int
-  vapour: float        ## the vapour at the start, which the reader may change
+  vapor: float        ## the vapor at the start, which the reader may change
   running: bool
 
 proc show(g: GrowFigure) =
   let side = 2 * growEdge + 1
-  let ice = toFloats(where(g.s.attached, clip(0.45 + (g.s.ice - 0.9) * 0.9, 0.45, 1.0), g.s.vapour / g.vapour * 0.22).reshape([-1]))
+  let ice = toFloats(where(g.s.attached, clip(0.45 + (g.s.ice - 0.9) * 0.9, 0.45, 1.0), g.s.vapor / g.vapor * 0.22).reshape([-1]))
   var shade = newSeq[float](ice.len)
   for i, x in ice: shade[i] = round(x * 16) / 16
   g.context.paint(shade, side, 2 * growEdge div 3 + 2, leanOf(g.root))
@@ -193,12 +193,12 @@ proc show(g: GrowFigure) =
 
 proc restart(g: GrowFigure) =
   var n = recipe(tries[g.place]).n
-  n.rho = g.vapour
+  n.rho = g.vapor
   g.s = snowfake(n, growEdge)
   g.running = true
   let r = recipe(tries[g.place])
-  g.what.innerHTML = cstring("<b>" & r.title & "</b><small>vapour " & formatFloat(g.vapour, ffDecimal, 2) &
-    (if abs(g.vapour - r.n.rho) < 0.001: ", as in the paper" else: ", the paper has " & formatFloat(r.n.rho, ffDecimal, 2)) & "</small>")
+  g.what.innerHTML = cstring("<b>" & r.title & "</b><small>vapor " & formatFloat(g.vapor, ffDecimal, 2) &
+    (if abs(g.vapor - r.n.rho) < 0.001: ", as in the paper" else: ", the paper has " & formatFloat(r.n.rho, ffDecimal, 2)) & "</small>")
   g.show()
 
 proc tick(g: GrowFigure) =
@@ -210,27 +210,27 @@ proc tick(g: GrowFigure) =
   g.show()
 
 proc wire(g: GrowFigure; b: Element; what: string) =
-  ## What a button does: another recipe, or more or less vapour, and the crystal starts again.
+  ## What a button does: another recipe, or more or less vapor, and the crystal starts again.
   b.addEventListener("click", proc (ev: Event) =
     case what
     of "before", "next":
       g.place = (g.place + (if what == "next": 1 else: tries.len - 1)) mod tries.len
-      g.vapour = recipe(tries[g.place]).n.rho
-    of "less": g.vapour = max(0.2, g.vapour - 0.02)
-    of "more": g.vapour = min(0.9, g.vapour + 0.02)
+      g.vapor = recipe(tries[g.place]).n.rho
+    of "less": g.vapor = max(0.2, g.vapor - 0.02)
+    of "more": g.vapor = min(0.9, g.vapor + 0.02)
     else: discard
     g.restart())
 
 proc growFigure(root: Element) =
-  let g = GrowFigure(root: root, place: 0, vapour: recipe(tries[0]).n.rho)
-  root.innerHTML = cstring("<canvas class=\"app-sky\" role=\"img\" aria-label=\"A crystal growing in vapour\"></canvas>" &
-    "<p class=\"app-note\">Pale is crystal, paler where it is thicker. The grey around it is vapour: it gets dark where the crystal has taken it.</p>" &
+  let g = GrowFigure(root: root, place: 0, vapor: recipe(tries[0]).n.rho)
+  root.innerHTML = cstring("<canvas class=\"app-sky\" role=\"img\" aria-label=\"A crystal growing in vapor\"></canvas>" &
+    "<p class=\"app-note\">Pale is crystal, paler where it is thicker. The gray around it is vapor: it gets dark where the crystal has taken it.</p>" &
     "<div class=\"app-axes\"><div class=\"app-axis app-buttons\"><span class=\"app-axis-name\" data-part=\"what\"></span>" &
     "<button type=\"button\" class=\"app-step\" data-do=\"before\" aria-label=\"The recipe before\">◀</button>" &
     "<button type=\"button\" class=\"app-step\" data-do=\"next\" aria-label=\"The next recipe\">▶</button></div>" &
-    "<div class=\"app-axis app-buttons\"><span class=\"app-axis-name\">vapour<small>how damp the air is at the start</small></span>" &
-    "<button type=\"button\" class=\"app-step\" data-do=\"less\" aria-label=\"Less vapour\">−</button>" &
-    "<button type=\"button\" class=\"app-step\" data-do=\"more\" aria-label=\"More vapour\">+</button></div></div>" &
+    "<div class=\"app-axis app-buttons\"><span class=\"app-axis-name\">vapor<small>how damp the air is at the start</small></span>" &
+    "<button type=\"button\" class=\"app-step\" data-do=\"less\" aria-label=\"Less vapor\">−</button>" &
+    "<button type=\"button\" class=\"app-step\" data-do=\"more\" aria-label=\"More vapor\">+</button></div></div>" &
     "<p class=\"app-facts\" aria-live=\"off\"></p>")
   g.context = canvasOf(root)
   g.facts = root.querySelector(".app-facts")
@@ -240,20 +240,20 @@ proc growFigure(root: Element) =
   painters.add (root.closest("figure"), proc () = g.show())
   discard window.setInterval(proc () = g.tick(), 60)
 
-# ---- a small floor: a tile and its six neighbours
+# ---- a small floor: a tile and its six neighbors
 
 const floorEdge = 2
 
 proc floorFigure(root: Element) =
   var (row, col) = (0, 0)
   root.innerHTML = "<div class=\"app-drawing\"></div><p class=\"app-note\">Press a tile. It turns dark, and the six tiles the code calls its " &
-    "neighbours turn pale. Each tile says where it is in the array: its row, then its column.</p><p class=\"app-facts\" aria-live=\"off\"></p>"
+    "neighbors turn pale. Each tile says where it is in the array: its row, then its column.</p><p class=\"app-facts\" aria-live=\"off\"></p>"
   let (drawing, facts) = (root.querySelector(".app-drawing"), root.querySelector(".app-facts"))
   proc show() =
-    drawing.innerHTML = cstring(floorSvg([("", neighbourTiles(floorEdge, row, col))], 44, floorEdge, "A floor of 25 tiles, one of them chosen", leanOf(root)))
+    drawing.innerHTML = cstring(floorSvg([("", neighborTiles(floorEdge, row, col))], 44, floorEdge, "A floor of 25 tiles, one of them chosen", leanOf(root)))
     let onEdge = max(abs(row), abs(col)) == floorEdge
     facts.innerHTML = cstring("<span>the tile at <b>" & $(row + floorEdge) & "," & $(col + floorEdge) & "</b></span>" &
-      (if onEdge: " <span>It is at the edge, so some of its neighbours are on the other side: the floor goes around, as <b>roll</b> does.</span>" else: ""))
+      (if onEdge: " <span>It is at the edge, so some of its neighbors are on the other side: the floor goes around, as <b>roll</b> does.</span>" else: ""))
   drawing.addEventListener("click", proc (ev: Event) =
     let tile = ev.targetOf.closest("g.tile")
     if tile.isNil: return
@@ -273,7 +273,7 @@ type SmallFigure = ref object
   began: float                                   ## when the water of this step began to move
   giving: seq[tuple[row, col: int; water: float]]  ## the tiles of free air, which give water away
 
-const six = [(0, 1), (0, -1), (1, 0), (-1, 0), (1, -1), (-1, 1)]     ## the neighbours of a tile
+const six = [(0, 1), (0, -1), (1, 0), (-1, 0), (1, -1), (-1, 1)]     ## the neighbors of a tile
 
 proc show(g: SmallFigure) =
   let tiles = waterTiles(g.r)
@@ -293,17 +293,17 @@ proc full(g: SmallFigure): bool = reach(g.r.ice, g.r.far) >= g.r.edge - 1 or g.r
   ## Whether there is hardly any air left to watch.
 
 proc dropsAt(g: SmallFigure; part: float): string =
-  ## The water on its way: from each tile of free air a drop goes to each of its six neighbours. A drop is a small square on its tip.
+  ## The water on its way: from each tile of free air a drop goes to each of its six neighbors. A drop is a small square on its tip.
   let (pitch, lean) = (36.0, leanOf(g.root))
   let way = part * part * (3.0 - 2.0 * part)
   let grown = pow(sin(PI * part), 0.4)
   for t in g.giving:
-    let a = centre(t.row, t.col, pitch, lean)
+    let a = center(t.row, t.col, pitch, lean)
     let r = 4.0 * sqrt(t.water / g.r.beta) * grown
     for (down, right) in six:
       let (row, col) = (t.row + down, t.col + right)
       if max([abs(row), abs(col), abs(row + col)]) > g.r.edge: continue
-      let b = centre(row, col, pitch, lean)
+      let b = center(row, col, pitch, lean)
       result.add "M" & formatFloat(a.x + (b.x - a.x) * way, ffDecimal, 1) & " " & formatFloat(a.y + (b.y - a.y) * way - r, ffDecimal, 1)
       let s = formatFloat(r, ffDecimal, 1)
       result.add "l" & s & " " & s & "l-" & s & " " & s & "l-" & s & " -" & s & "z"
@@ -322,7 +322,7 @@ proc play(g: SmallFigure) =
   g.playButton.innerHTML = cstring(playName(true))
   if not calm(): g.drawing.classList.add("app-flowing")
   g.began = now()
-  var arrived = false                            # whether the water of this step has reached the neighbours
+  var arrived = false                            # whether the water of this step has reached the neighbors
   proc frame(time: float) =
     if not g.playing: return
     let part = (now() - g.began) / (if g.r.steps < 5: 1500.0 else: 650.0)
@@ -370,7 +370,7 @@ proc wire(g: SmallFigure; b: Element; what: string) =
 proc smallFigure(root: Element) =
   let g = SmallFigure(root: root, noise: 0, coins: 1)
   var html = "<div class=\"app-drawing\"></div><p class=\"app-note\">Every tile shows its water. Dark is ice (1 or more), pale are the tiles that touch ice " &
-    "and keep their water, the rest is free air. The drops are the half of its water that it gives to its neighbours.</p><div class=\"app-buttons\">" &
+    "and keep their water, the rest is free air. The drops are the half of its water that it gives to its neighbors.</p><div class=\"app-buttons\">" &
     "<button type=\"button\" data-do=\"play\">" & playName(false) & "</button><button type=\"button\" data-do=\"step\">one step</button>" &
     "<button type=\"button\" class=\"app-back\" data-do=\"again\">start again</button></div>"
   var names: seq[(string, string)]

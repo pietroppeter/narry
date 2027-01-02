@@ -8,7 +8,7 @@ when defined(nimony): import std/syncio
 const marbles* = @[5.0, 2, 7, 1, 6, 3, 8, 4]
 
 proc sortedByLess*(v: seq[float]): seq[float] =
-  ## The sort one learns first: each number moves left while it is smaller than its neighbour.
+  ## The sort one learns first: each number moves left while it is smaller than its neighbor.
   result = v
   for i in 1 ..< result.len:
     let x = result[i]

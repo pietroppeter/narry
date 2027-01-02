@@ -1,5 +1,5 @@
 ## The pictures of the post *Recreating the sound of a walk in the snow*, as SVG text: one step and its cracks, how strong each pitch is, and how far the walks are.
-## They name no colour but the page's own, so they follow light and dark.
+## They name no color but the page's own, so they follow light and dark.
 import std/[strutils, math]
 
 const
@@ -59,8 +59,8 @@ func howFar*(rows: seq[(string, float, bool)]): string =
     body.add words(far / most * 296.0 + 6, y + 27, "start", formatFloat(far, ffDecimal, 1))
   svg(38.0 * float(rows.len), "How far each sound is from the real walk, in decibels", body)
 
-func colours*(names: openArray[string]; pitch: seq[float]; strength: openArray[seq[float]]): string =
-  ## Decibels under the loudest against pitch, a line for each name: the first grey, the others in the page's two colours.
+func colors*(names: openArray[string]; pitch: seq[float]; strength: openArray[seq[float]]): string =
+  ## Decibels under the loudest against pitch, a line for each name: the first gray, the others in the page's two colors.
   const (low, high, lowest) = (100.0, 10500.0, -45.0)
   func px(f: float): float = left + ln(f / low) / ln(high / low) * (right - left)
   func py(d: float): float = above + d / lowest * tall

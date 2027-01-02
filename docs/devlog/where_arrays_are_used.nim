@@ -210,9 +210,9 @@ const areaText = {
 The field narry started from. Here an array is mostly a table of numbers, (samples,
 features), or a vector. This is the two-dimensional world, and it is one field among many.""",
   "Images": """
-A grey picture is a 2-D array of brightness. A colour picture has a third axis of length 3
+A gray picture is a 2-D array of brightness. A color picture has a third axis of length 3
 (red, green, blue) or 4 (with alpha, the transparency). The numbers are usually `uint8`, one
-byte from 0 to 255 per colour. Microscopes and medical scanners add depth and time, and the
+byte from 0 to 255 per color. Microscopes and medical scanners add depth and time, and the
 same libraries then work on five axes.""",
   "Audio": """
 A sound is a long list of samples: 44,100 numbers for each second of a CD, as `int16` in the
@@ -230,14 +230,14 @@ arrays fit worst: text, dates and missing values are not numbers, and both panda
 now keep such columns in Arrow's memory format instead.""",
   "Plotting": """
 A plot starts from arrays: every list or column given to Matplotlib is turned into one.
-Drawing a picture is drawing an array, and the shape decides how: 2-D through a colour map,
-(rows, columns, 3) as colours.""",
+Drawing a picture is drawing an array, and the shape decides how: 2-D through a color map,
+(rows, columns, 3) as colors.""",
   "Weather and climate": """
 The field with the most axes. A temperature forecast has a value for each time, each height
 in the atmosphere, each latitude and each longitude, and often for each of fifty runs of the
 model. The arrays are far bigger than memory, so they live in files (NetCDF, HDF5, Zarr) and
 are read in pieces. The [next section](#xarray-and-zarr-from-the-ground-up) explains the two
-libraries at the centre.""",
+libraries at the center.""",
   "Maps": """
 Two kinds of data. A raster is a picture of the ground from above, with one layer per band
 of light the satellite measures: (bands, rows, columns). Rasterio's documentation points out
@@ -247,7 +247,7 @@ Shapely 2.0 an array holds the shapes themselves.""",
   "Astronomy": """
 Images from a telescope are 2-D arrays, and a spectral cube adds wavelength as a third axis.
 Astropy's contribution to the idea of an array is the unit: a `Quantity` is a NumPy array
-that knows it is in metres or seconds.""",
+that knows it is in meters or seconds.""",
   "Biology and medicine": """
 Very different arrays under one roof: a matrix of cells by genes that is mostly zeros, a
 brain scan in three dimensions and a fourth for time, electrical signals from a hundred
@@ -289,8 +289,8 @@ The same list read the other way: for each number of dimensions, what it is some
 | Dimensions | What it is, and where |
 | --- | --- |
 | 1 | The samples of a mono sound. A column of a table. A time series. |
-| 2 | A table (samples, features). A grey image. A stereo sound (frames, channels). A spectrogram (frequency, time). A matrix (cells, genes). |
-| 3 | A colour image (height, width, 3). A satellite image (bands, rows, columns). A brain scan (x, y, z). An experiment (epochs, channels, times). |
+| 2 | A table (samples, features). A gray image. A stereo sound (frames, channels). A spectrogram (frequency, time). A matrix (cells, genes). |
+| 3 | A color image (height, width, 3). A satellite image (bands, rows, columns). A brain scan (x, y, z). An experiment (epochs, channels, times). |
 | 4 | A video (frames, height, width, 3). A batch of images (batch, channels, height, width). A forecast (time, level, latitude, longitude). A brain scan over time. |
 | 5 and more | Microscopy (time, plane, row, column, channel). A forecast run fifty times (member, time, level, latitude, longitude). |
 
@@ -321,12 +321,12 @@ version fits on the page. This is not xarray's code, only its idea:
 """
 
 nbCode:
-  type Labelled = object
+  type Labeled = object
     dims: seq[string]           # a name for each axis
     coords: seq[seq[string]]    # the labels along each axis
     data: seq[float]            # the plain array underneath, row by row
 
-  func at(a: Labelled, where: openArray[(string, string)]): float =
+  func at(a: Labeled, where: openArray[(string, string)]): float =
     ## One value, found by the names. The order of `where` does not matter.
     var index = 0
     for i, dim in a.dims:
@@ -337,7 +337,7 @@ nbCode:
       index = index * a.coords[i].len + pos
     a.data[index]
 
-  func mean(a: Labelled, dim: string): Labelled =
+  func mean(a: Labeled, dim: string): Labeled =
     ## The mean along the axis with this name, whichever position it has.
     let k = a.dims.find(dim)
     for i in 0 ..< a.dims.len:
@@ -356,7 +356,7 @@ nbCode:
         if i != k: target = target * a.coords[i].len + pos[i]
       result.data[target] += value / a.coords[k].len.float
 
-  let t = Labelled(dims: @["time", "city"],
+  let t = Labeled(dims: @["time", "city"],
                    coords: @[@["Mon", "Tue"], @["Trento", "Roma", "Palermo"]],
                    data: @[2.0, 9.0, 14.0,
                            4.0, 11.0, 15.0])
@@ -520,7 +520,7 @@ underscore in its name that an object may have:
 NumPy at all ({notRequired.join(", ")}). Some of them go through a protocol of this table: Pillow
 through the first row, Polars and SymPy through the second (their objects have an `__array__` method), Pint through the third. The others convert to and from an array, or take
 the arrays they are given. The third row is how Astropy's quantities and
-xarray's labelled arrays go through NumPy's own functions and come out still themselves; it
+xarray's labeled arrays go through NumPy's own functions and come out still themselves; it
 is NumPy-only, and it is the mechanism the standard's `__array_namespace__` is meant to
 replace with something simpler.
 
@@ -768,7 +768,7 @@ nbText: &"""
 3. **Many dimensions from the first day.** Four axes or more are everyday in five of the twelve
    fields here: images, video, weather, medicine and deep learning. narry's arrays are already designed for any number of axes; the examples and the tests should show it, not
    only matrices.
-4. **Names for axes stay out of the array.** xarray shows that labelled dimensions are a
+4. **Names for axes stay out of the array.** xarray shows that labeled dimensions are a
    layer that wraps an array, and that the layer can be written against the standard. If
    narry wants them one day, they are a second library on top.
 5. **The memory layout is an interface too.** {withCApi.len} of {users.len} libraries read
@@ -776,7 +776,7 @@ nbText: &"""
    through a memory protocol alone. For a Nim array to be a common currency, other Nim code
    and C code must be able to read its bytes without copying. The roadmap has a step on the C
    ABI, the way a compiled backend is called from outside. This count says that the *array's* layout should be
-   documented and stable there too: where the numbers start, their type, the shape, and the strides (how far apart in memory two neighbours along each axis are).
+   documented and stable there too: where the numbers start, their type, the shape, and the strides (how far apart in memory two neighbors along each axis are).
    Python libraries could then read a narry array through DLPack, the protocol behind `__dlpack__` in the table above, which works for GPUs too.
 6. **Outside the standard, a short list earns a place**: comparing with a tolerance
    (`allclose`, `isclose`, `array_equal`), the `nan` reductions, `frombuffer`, `pad`,

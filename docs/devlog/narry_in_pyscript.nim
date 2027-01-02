@@ -12,9 +12,9 @@ nb.builtWith("python/library/door.nim", "The door: what a call from Python does 
 let here = docsDir / "devlog" / "data" / "narry_in_pyscript"
 let page = parseFile(here / "speed_in_a_page.json")
 let native = parseFile(here / "speed_native.json")
-let learnt = parseFile(here / "learnt.json")
+let learned = parseFile(here / "learned.json")
 let checks = parseFile(here / "checks.json")
-for a in learnt["answers"]: doAssert a["apart"].getFloat < 1e-15
+for a in learned["answers"]: doAssert a["apart"].getFloat < 1e-15
 doAssert execShellCmd("cd " & quoteShell(docsDir.parentDir) & " && sh docs/devlog/data/narry_in_pyscript/fetch.sh") == 0, "Pyodide could not be fetched"
 
 proc short(us: float): string =
@@ -138,7 +138,7 @@ These were measured under Node, which runs WebAssembly with the same engine as C
 
 ## scikit-learn, in a page
 
-Pyodide has scikit-learn {learnt["scikit-learn"].getStr}. We gave it 178 wines (a dataset that comes with it), once as NumPy's arrays and once as narry's. A PCA and a ridge regression learned the same from both, to 15 decimals. scikit-learn asks an array which library it belongs to, and calls the functions of that library. The arrays that came back were narry's, so the work was done in Nim, called by scikit-learn, in Python, in WebAssembly.
+Pyodide has scikit-learn {learned["scikit-learn"].getStr}. We gave it 178 wines (a dataset that comes with it), once as NumPy's arrays and once as narry's. A PCA and a ridge regression learned the same from both, to 15 decimals. scikit-learn asks an array which library it belongs to, and calls the functions of that library. The arrays that came back were narry's, so the work was done in Nim, called by scikit-learn, in Python, in WebAssembly.
 
 ## Can it be released?
 

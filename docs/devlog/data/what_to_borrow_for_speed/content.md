@@ -31,7 +31,7 @@ Milliseconds, `float64`, random tables, one thread of one Intel server; lower is
 - BLAS: small jobs, such as a product of two tables. LAPACK: large jobs (systems, eigenvalues), built on BLAS.
 - OpenBLAS: a fast BLAS with a LAPACK inside.
 - Kernel: the inner loop, written for one family of processors.
-- Mirror: a reflection. Turn: a mix of two neighbouring rows.
+- Mirror: a reflection. Turn: a mix of two neighboring rows.
 
 ## Not known
 

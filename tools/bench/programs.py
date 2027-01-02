@@ -39,11 +39,11 @@ def planets(x, v):
 def bell(x): return xp.mean(xp.exp(-0.5 * xp.square((x - 0.1) / 0.7)) / 1.7546)
 
 
-def standardise(t): return xp.sum(xp.abs((t - xp.mean(t, axis=0)) / xp.std(t, axis=0)))
+def standardize(t): return xp.sum(xp.abs((t - xp.mean(t, axis=0)) / xp.std(t, axis=0)))
 
 
-def clusters(points, centres):
-    far = xp.sum(points * points, axis=1, keepdims=True) - 2.0 * (points @ centres.T) + xp.sum(centres * centres, axis=1)
+def clusters(points, centers):
+    far = xp.sum(points * points, axis=1, keepdims=True) - 2.0 * (points @ centers.T) + xp.sum(centers * centers, axis=1)
     return xp.sum(xp.argmin(far, axis=1))
 
 
@@ -85,12 +85,12 @@ def job():
     if name in ("bell", "over"):
         x = table(1_000_000, 1, 3 if name == "bell" else 10)[:, 0]
         return (lambda: bell(x)) if name == "bell" else (lambda: over(x, 0.2))
-    if name == "standardise":
+    if name == "standardize":
         t = table(100_000, 20, 4)
-        return lambda: standardise(t)
+        return lambda: standardize(t)
     if name == "clusters":
-        points, centres = table(100_000, 10, 5), table(16, 10, 6)
-        return lambda: clusters(points, centres)
+        points, centers = table(100_000, 10, 5), table(16, 10, 6)
+        return lambda: clusters(points, centers)
     if name == "life":
         board = place(np.random.RandomState(7).randint(0, 2, 512 * 512).astype("int32").reshape(512, 512))
         return lambda: life(board)

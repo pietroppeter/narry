@@ -57,7 +57,7 @@ block drums:
 
 
 proc around(x: Array): Array =
-  ## The sum of the six neighbours. The film does not show it.
+  ## The sum of the six neighbors. The film does not show it.
   result = zeros(shape(x))
   for (i, j) in [(0, 1), (0, -1), (1, 0), (-1, 0), (1, -1), (-1, 1)]:
     result = result + roll(roll(x, i, 0), j, 1)

@@ -5,7 +5,7 @@
 did:
   - {kind: added, part: requests, what: "A backend says which dtypes it holds, and a dtype nobody named is the backend's own"}
   - {kind: added, part: tests, what: "half, a test backend with no number of 64 bits"}
-  - {kind: fixed, part: examples, what: "The logistic regression and the optimiser compute in the dtype of their data"}
+  - {kind: fixed, part: examples, what: "The logistic regression and the optimizer compute in the dtype of their data"}
 ```
 
 ## Point
@@ -20,7 +20,7 @@ Most graphics cards have no `float64`, and WebGPU has no number of 64 bits. Now 
 - narry chose 64 bits in many places: new arrays, `arange`, whole numbers divided, sums of bools, positions (`argsort`, masks), `int32` with `float32`, random numbers.
 - `fitted` gives a backend's own dtype for one that narry chose; `checkHeld` fails for one that was named.
 - `linspace`, `arange`, `eye` and the random whole numbers have two forms now, with and without `dtype`. With a default of `dtFloat64` a procedure could not tell whether the program had named it.
-- The logistic regression and the optimiser now compute in the dtype of their data, as scikit-learn does. In `float32` eight of nine fits take as many steps as scikit-learn in `float64`.
+- The logistic regression and the optimizer now compute in the dtype of their data, as scikit-learn does. In `float32` eight of nine fits take as many steps as scikit-learn in `float64`.
 - The ninth, with columns of very different sizes, stops after 26 steps and not 45: a step lowers the loss from 0.44603097 to 0.44603095, which `float32` cannot tell apart. Its probabilities are off by about 1 in 2,000. The remedy is to bring the columns to one scale.
 - Cost on the CPU backend: at most about 35 ns on a call with three numbers.
 

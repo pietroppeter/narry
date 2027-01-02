@@ -1,5 +1,5 @@
 ## Draws where a search looked, as SVG text: a curve for each problem, and a dot for each question. It
-## names no colour: it uses the classes of the drawings of an array (`.arr`, `.ax0`, `.ax1`, in docs/theme.nim).
+## names no color: it uses the classes of the drawings of an array (`.arr`, `.ax0`, `.ax1`, in docs/theme.nim).
 import std/math
 
 type Hunt* = object
@@ -44,6 +44,6 @@ proc huntChart*(hunts: seq[Hunt]; across, up: (float, float); label: string): st
       parts.add "</g>"
   let bottom = float(top + height + 18)
   for x in countup(int(across[0]), int(across[1]), 30): parts.add text(px(x.float), bottom, "lab", "middle", $x & "°")
-  parts.add text(float(left), float(top - 12), "lab", "start", "metres")
+  parts.add text(float(left), float(top - 12), "lab", "start", "meters")
   "<svg class=\"arr\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 " & $width & " " & $int(bottom + 8) & "\" width=\"" & $width &
     "\" height=\"" & $int(bottom + 8) & "\" role=\"img\" aria-label=\"" & label & "\">" & parts & "</svg>"

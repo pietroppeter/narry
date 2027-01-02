@@ -1,6 +1,6 @@
-## How readable a look is. The pages mix their colours in the browser, in the Oklab colour
+## How readable a look is. The pages mix their colors in the browser, in the Oklab color
 ## space (`color-mix(in oklab, ...)`, see docs/theme.nim); this module makes the same mixes and
-## measures the contrast of a text colour on its paper as WCAG 2 defines it: 4.5 to 1 is level
+## measures the contrast of a text color on its paper as WCAG 2 defines it: 4.5 to 1 is level
 ## AA for text, 7 to 1 is level AAA.
 ##
 ## Oklab's two matrices are Björn Ottosson's (https://bottosson.github.io/posts/oklab/); the
@@ -64,6 +64,6 @@ func luminance(c: Rgb): float =
   0.2126 * linear(c[0]) + 0.7152 * linear(c[1]) + 0.0722 * linear(c[2])
 
 func contrast*(a, b: Rgb): float =
-  ## The WCAG contrast ratio of two colours, from 1 (the same) to 21 (black on white).
+  ## The WCAG contrast ratio of two colors, from 1 (the same) to 21 (black on white).
   let (x, y) = (luminance(a), luminance(b))
   (max(x, y) + 0.05) / (min(x, y) + 0.05)

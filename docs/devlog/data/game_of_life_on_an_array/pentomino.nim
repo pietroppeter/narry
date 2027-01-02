@@ -13,7 +13,7 @@ proc main() {.raises: ArrayError.} =
   let start = getMonoTime()
   for generation in 1 .. 1103: b = step(b)
   let seconds = float((getMonoTime() - start).inMilliseconds) / 1000.0
-  # nothing may have touched the border's neighbours: the world was wide enough
+  # nothing may have touched the border's neighbors: the world was wide enough
   let edge = toInt(sum(b[1, _])) + toInt(sum(b[^2, _])) + toInt(sum(b[_, 1])) + toInt(sum(b[_, ^2]))
   echo "{\"side\": ", side, ", \"generations\": 1103, \"alive\": ", population(b), ", \"on_the_edge\": ", edge,
     ", \"seconds\": ", seconds, "}"

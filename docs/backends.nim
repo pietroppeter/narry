@@ -90,14 +90,14 @@ the same function:
 
 ```nim
 # the first plan: any type that fits
-proc centred[A: Elementwise](x: A): A
+proc centered[A: Elementwise](x: A): A
 
 # what narry does: one type
-proc centred(x: Array): Array
+proc centered(x: Array): Array
 ```
 
 A concept exists only while the program is compiled. So in the first way the compiler has to know the backend of every array, and it makes a
-copy of `centred` for each backend it is used with. Once we wanted the backend to be chosen while the program runs, the
+copy of `centered` for each backend it is used with. Once we wanted the backend to be chosen while the program runs, the
 concept could not be what a user's function asks for.
 
 The concepts stayed, inside the library. Each backend still has an array type of its own, such as `CpuArray`, and the concepts say which
@@ -458,7 +458,7 @@ What to know before choosing it:
 - Item by item operations, sums, the largest and the smallest, the matrix product, `concat`, every view and every write are done by the GPU. `sort`, `argsort`, `take`, `argmax`, `cumulativeSum` and a few more
   go back to the processor, and `gpuCounts().byProcessor` counts them. After `gpuStrict(true)` each of them fails instead and says which it was, so that you find the slow line.
 - The matrix product is made in blocks, and a long one with a small answer in pieces ([decision 0123](../decisions/#0123-on-a-gpu-a-product-is-made-in-blocks-and-a-long-one-in-pieces); the post [A matrix product in blocks](../devlog/a-product-in-blocks/)). `gpuPlainProducts(true)` gives each number of the answer a worker of its own again.
-- A program that looks at a number after every step waits after every step. The logistic regression of `examples/` keeps its rows on the GPU and its optimiser on `bkCpu`, and waits once for each step (the post [A model that learns on a GPU](../devlog/a-model-that-learns-on-a-gpu/)).
+- A program that looks at a number after every step waits after every step. The logistic regression of `examples/` keeps its rows on the GPU and its optimizer on `bkCpu`, and waits once for each step (the post [A model that learns on a GPU](../devlog/a-model-that-learns-on-a-gpu/)).
 - A long sum, or a long product, may differ from NumPy's in its last digit, because the GPU adds in another order.
 - Windows is written for (DirectX), and only its functions were tried there.
 

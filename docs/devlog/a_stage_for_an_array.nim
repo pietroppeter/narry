@@ -67,7 +67,7 @@ benchmarks, that there is code that computes. It has no repository of its own ye
 | `AGENTS.md`, also a page | the working rules that the agents follow, nearly as they were | a section on writing for two compilers; no port map, nimaki's list of which file is a port of which |
 | `tools/setup.sh` | installs Nim (a nightly build), PCRE and the libraries of the pages, at the commits of `deps.lock` | builds the pinned Nimony too; Nim 2.4 instead of 2.2 |
 | `reference/PIN` | Pele's version and commit | the standard, NumPy, Nim and Nimony |
-| Pages built by CI | `docs/all.nim`, a check of the links, and one that no page holds HTML or colours of its own | a job per compiler for the tests |
+| Pages built by CI | `docs/all.nim`, a check of the links, and one that no page holds HTML or colors of its own | a job per compiler for the tests |
 | Devlog, with a letter for each post of a day | unchanged | a post about writing code is of kind `build`, not `port` |
 | Roadmap with owners | unchanged | |
 | Decision records | the format | eight new records |
@@ -80,7 +80,7 @@ benchmarks (with the first backend, the code that computes), a Python package, a
 """
 
 nbNote """
-tabelline, and nanuq, Pietro's library for data frames, write every behaviour as a requirement
+tabelline, and nanuq, Pietro's library for data frames, write every behavior as a requirement
 with an example that runs, in the format of OpenSpec. Pietro chose not to start with OpenSpec here: the Array
 API standard already says what most functions must do
 ([decision 0004](../../decisions/#0004-the-array-api-standard-says-what-exists-numpy-says-the-values-no-openspec-for-now)).
@@ -183,7 +183,7 @@ is an element.
 
 Three beads on a rod mark a heading, a rod with beads is a rule, and a step of the roadmap is a
 bead. The button at the top switches between light and dark. The fonts are the ones nimaki
-uses; only the colours and the marks are new.
+uses; only the colors and the marks are new.
 
 The rest of this section shows every part a page can be made of, each with an example. The pages are written in Nim with nimib, a library that turns a program into a page, and names such as `nbSvg` and `nkInfo` below are what one types in such a program. Pietro asked for all these examples when he
 reviewed this post, to see all of the look in one place.
@@ -197,9 +197,9 @@ there is blue. Abaco is still shown, as it was, in that post.
 """, nkInfo, "Since then"
 
 nbText: """
-### The six colours
+### The six colors
 
-Every colour of the site is one of six values per mode, called *tokens*, or a mix of them made by the browser.
+Every color of the site is one of six values per mode, called *tokens*, or a mix of them made by the browser.
 This table is built from the values of the look, so it shows what the pages really used:
 """
 
@@ -231,7 +231,7 @@ are a Markdown table instead, as the one about nimaki's parts above.
 ### The mark, drawn by the page
 
 A page can draw with code. This abacus is SVG text written by a few lines of Nim when the page
-is built, and it takes its colours from the tokens, so it changes with the mode. Each rod shows
+is built, and it takes its colors from the tokens, so it changes with the mode. Each rod shows
 a digit of the year, as a soroban, the Japanese abacus, does: a bead above the bar counts five, each bead below counts
 one, and a bead counts when it touches the bar.
 """
@@ -252,10 +252,10 @@ proc soroban(digits: openArray[int]): string =
       result.add &"""<ellipse cx="{x}" cy="{y}" rx="17" ry="9" fill="var(--secondary)"/>"""
   result.add "</svg>"
 
-nbSvg soroban([2, 0, 2, 6]), "`nbSvg`: a soroban showing 2026. Pink beads count five and indigo beads count one: in this drawing the two colours mean nothing else."
+nbSvg soroban([2, 0, 2, 6]), "`nbSvg`: a soroban showing 2026. Pink beads count five and indigo beads count one: in this drawing the two colors mean nothing else."
 
 nbHowMade """
-A frame, a bar, and for each digit a rod with five beads. The upper bead moves down to the bar when the digit is five or more, and as many lower beads as are left over move up to it. Everything is SVG text, and the colours are names of the look, so the drawing changes with the mode:
+A frame, a bar, and for each digit a rod with five beads. The upper bead moves down to the bar when the digit is five or more, and as many lower beads as are left over move up to it. Everything is SVG text, and the colors are names of the look, so the drawing changes with the mode:
 """ & codeOf("", "soroban") & """
 
 **References**
@@ -268,7 +268,7 @@ nbText: """
 ### A diagram
 
 A diagram is written as text in the language of [Mermaid](https://mermaid.js.org/), and drawn by [nimaki](https://github.com/pietroppeter/nimaki) when the
-page is built, in the colours of the look. A table and a diagram often say what a paragraph
+page is built, in the colors of the look. A table and a diagram often say what a paragraph
 cannot.
 """
 
@@ -283,7 +283,7 @@ nbMermaid """flowchart LR
 nbText: """
 ### Notes
 
-A note is a sheet set apart. Its colour says what it is about. These are all seven kinds:
+A note is a sheet set apart. Its color says what it is about. These are all seven kinds:
 """
 
 nbNote "An aside, with no kind: `nkPlain`.", nkPlain, "Plain"
@@ -353,7 +353,7 @@ sh tools/nimonytest.sh
 {"id": "stage", "status": "started"}
 ```
 
-Inside a sentence, code looks like `a.sum(axis = 0)`, and a colour written as code gets a
+Inside a sentence, code looks like `a.sum(axis = 0)`, and a color written as code gets a
 dot of itself, a swatch.
 
 ### Folds
@@ -400,9 +400,9 @@ The look was made in one sitting, without Pietro. Is Abaco the right name and th
 palette, or should narry look like something else? The step `look` of the roadmap is an
 article that tries variations side by side, to choose from.
 
-**Pietro's answer**, 23 December 2026, on the palette: the primary colour, then a red lacquer,
+**Pietro's answer**, 23 December 2026, on the palette: the primary color, then a red lacquer,
 read as a warning or an error; "a pink or a purple?". It is now a peony pink (a purple would
-sit too close to the indigo), in [the six colours](#the-six-colours) above. The name and the
+sit too close to the indigo), in [the six colors](#the-six-colors) above. The name and the
 rest of the look stay open for the article.
 
 **Pietro's answer**, 24 December 2026, on the name and the rest: neither. Among the four looks

@@ -8,7 +8,7 @@ date: 2026-12-23
 ## Context
 
 Pietro's other libraries say what the code must do in two ways. nanuq and tabelline write every
-behaviour as an OpenSpec requirement with an example that runs. gleam-in-nim and nimaki follow a
+behavior as an OpenSpec requirement with an example that runs. gleam-in-nim and nimaki follow a
 pinned reference, and a referee compares the Nim with it. narry designs its own interface,
 but most of what its functions must do is already written: the Array API standard lists about
 180 functions and their rules, and NumPy returns the values that SciPy and scikit-learn expect.
@@ -28,5 +28,5 @@ Asked on 23 December 2026, Pietro chose the second way, without OpenSpec.
 - A referee compares narry's values with NumPy's on both compilers (step `reference`), and a
   coverage map shows each function of the standard and where it stands.
 - NumPy's values are written to files by a Python script and committed; CI does not run Python.
-- OpenSpec and a backlog can come later, when behaviour that neither reference covers is agreed
+- OpenSpec and a backlog can come later, when behavior that neither reference covers is agreed
   twice in words.

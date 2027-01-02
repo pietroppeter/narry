@@ -1,5 +1,5 @@
-## The pictures of the post *Recognising a song, the way Shazam does*, as SVG text: stars, a star and its pairs, the votes, how often the song is right. They name no
-## colour but the page's own, so they follow light and dark. The boards to press (app.nim) draw with them too.
+## The pictures of the post *Recognizing a song, the way Shazam does*, as SVG text: stars, a star and its pairs, the votes, how often the song is right. They name no
+## color but the page's own, so they follow light and dark. The boards to press (app.nim) draw with them too.
 import std/strutils
 import narry
 import shazam
@@ -20,7 +20,7 @@ func words(x, y: float; anchor, s: string; more = ""): string =
   "<text class=\"lab\" x=\"" & n(x) & "\" y=\"" & n(y) & "\" text-anchor=\"" & anchor & "\"" & more & ">" & s & "</text>"
 func line(x1, y1, x2, y2: float; more = "stroke=\"currentColor\" stroke-opacity=\".14\""): string =
   "<line x1=\"" & n(x1) & "\" y1=\"" & n(y1) & "\" x2=\"" & n(x2) & "\" y2=\"" & n(y2) & "\" " & more & "/>"
-func disc(x, y, r: float; more: string): string =
+func disk(x, y, r: float; more: string): string =
   "<circle cx=\"" & n(x) & "\" cy=\"" & n(y) & "\" r=\"" & n(r) & "\" " & more & "/>"
 func svg(high: float; label, inside: string): string =
   "<svg class=\"arr\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 " & n(wide) & " " & n(high) & "\" width=\"" & n(wide) &
@@ -49,15 +49,15 @@ func sheet(s: Sky): string =
     result.add words(x, above + s.tall + 16, (if i == 0: "start" elif i == 4: "end" else: "middle"), n(s.start + s.seconds * float(i) / 4.0) & (if i == 4: " s" else: ""))
 
 proc dots*(s: Sky; stars: Stars; same: seq[bool]): string {.raises: ArrayError.} =
-  ## A disc for a star that agrees with the song, a ring for one that does not.
+  ## A disk for a star that agrees with the song, a ring for one that does not.
   let (t, p) = (toInts(stars.time), toInts(stars.pitch))
   for i in 0 ..< t.len:
     let (x, y) = (s.skyX(float(t[i]) + 2.0), s.skyY(float(p[i])))
     if y >= above and x <= right + 1 and x >= left:
-      result.add disc(x, y, (if same[i]: 3.4 else: 2.4), (if same[i]: agrees else: alone))
+      result.add disk(x, y, (if same[i]: 3.4 else: 2.4), (if same[i]: agrees else: alone))
 
 func key(y: float; first, second: string): string =
-  disc(left + 4, y - 4, 3.4, agrees) & words(left + 13, y, "start", first) & disc(left + 4, y + 11, 2.4, alone) & words(left + 13, y + 15, "start", second)
+  disk(left + 4, y - 4, 3.4, agrees) & words(left + 13, y, "start", first) & disk(left + 4, y + 11, 2.4, alone) & words(left + 13, y + 15, "start", second)
 
 proc starSheet*(s: Sky; stars: Stars; same: seq[bool]; label, first, second: string; head = -1.0): string {.raises: ArrayError.} =
   ## `head`: a line at this column, where the listening is.
@@ -72,7 +72,7 @@ proc over*(spectrogram: string; stars: Stars; seconds, top: float; same: seq[boo
   var rings = ""
   for i in 0 ..< t.len:
     let (x, y) = (s.skyX(float(t[i]) + 0.5), s.skyY(float(p[i])))
-    if y >= above: rings.add disc(x, y, 4.0, (if same[i]: "fill=\"var(--primary)\" stroke=\"var(--paper)\" stroke-width=\"1.2\"" else: "fill=\"var(--paper)\" stroke=\"currentColor\" stroke-width=\"1.2\""))
+    if y >= above: rings.add disk(x, y, 4.0, (if same[i]: "fill=\"var(--primary)\" stroke=\"var(--paper)\" stroke-width=\"1.2\"" else: "fill=\"var(--paper)\" stroke=\"currentColor\" stroke-width=\"1.2\""))
   spectrogram.replace(" seconds</text>", " s</text>").replace("</svg>", rings & "</svg>")
 
 # ---- a star and its pairs
@@ -91,10 +91,10 @@ proc zone*(s: Sky; stars: Stars; first: int; label: string): string {.raises: Ar
       body.add line(x, y, s.skyX(float(t[i]) + 2.0), s.skyY(float(p[i])), "stroke=\"var(--secondary)\" stroke-opacity=\".55\"")
   for i in 0 ..< t.len:
     let (a, b) = (s.skyX(float(t[i]) + 2.0), s.skyY(float(p[i])))
-    if b >= above and a <= right: body.add disc(a, b, 2.4, "fill=\"currentColor\"")
-  body.add disc(x, y, 5.0, agrees)
+    if b >= above and a <= right: body.add disk(a, b, 2.4, "fill=\"currentColor\"")
+  body.add disk(x, y, 5.0, agrees)
   let k = above + s.tall + 34
-  body.add disc(left + 4, k - 4, 5.0, agrees) & words(left + 15, k, "start", "one star")
+  body.add disk(left + 4, k - 4, 5.0, agrees) & words(left + 15, k, "start", "one star")
   body.add line(left + 78, k - 4, left + 98, k - 4, "stroke=\"var(--secondary)\"") & words(left + 103, k, "start", "its pairs, inside the dashed box")
   svg(k + 6, label, body)
 
@@ -148,7 +148,7 @@ type Curve* = object
   name*: string
   y*: seq[float]                 ## from 0 to 1
   at*: int                       ## the point where the name is written
-  colour*: string                ## a token of the page
+  color*: string                ## a token of the page
   dashed*: bool
 
 proc curves*(x: seq[float]; all: seq[Curve]; label, across, up: string): string =
@@ -166,7 +166,7 @@ proc curves*(x: seq[float]; all: seq[Curve]; label, across, up: string): string 
   for c in all:
     var points = ""
     for i, v in c.y: points.add n(px(x[i])) & "," & n(py(v)) & " "
-    body.add "<polyline points=\"" & points.strip & "\" fill=\"none\" stroke=\"var(--" & c.colour & ")\" stroke-width=\"2.5\"" & (if c.dashed: " stroke-dasharray=\"5 4\"" else: "") & "/>"
+    body.add "<polyline points=\"" & points.strip & "\" fill=\"none\" stroke=\"var(--" & c.color & ")\" stroke-width=\"2.5\"" & (if c.dashed: " stroke-dasharray=\"5 4\"" else: "") & "/>"
   for c in all:
     body.add words(px(x[c.at]) + 6, py(c.y[c.at]) - 5, "start", c.name, " stroke=\"var(--paper)\" stroke-width=\"4\" paint-order=\"stroke\"")
   svg(py(0) + 38, label, body)

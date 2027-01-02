@@ -19,7 +19,7 @@
   phase: 7
   about: look
   context: "The squares of the roadmap had sharp corners. The logo's tiles are rounded by a little less than the site's other small tiles."
-  decision: "The squares of the roadmap are rounded too, and the small tiles are like those of the logo. He also saw that a tile stays coloured when a phase is open."
+  decision: "The squares of the roadmap are rounded too, and the small tiles are like those of the logo. He also saw that a tile stays colored when a phase is open."
   kind: design
   weight: own
   source: VCK3iMdXpFtY9XxC2AwtVG
@@ -51,7 +51,7 @@
   phase: 7
   about: look
   context: "Steps and posts about tools were green, which on this site also marks what is done or right. A teal had been tried for the kind look, and not chosen."
-  decision: "He proposes teal for tools, so that no kind of work has green or red, the usual colours of success and failure."
+  decision: "He proposes teal for tools, so that no kind of work has green or red, the usual colors of success and failure."
   kind: design
   weight: own
   record: "0144"
@@ -69,14 +69,14 @@
   phase: 7
   about: look
   context: "The legend of the kinds of work began with research, plan, build and tooling, the first four there were. Each later kind was added after them."
-  decision: "Research and build come first, because their colours are in the logo, then side quests and tooling. Plan goes near the end, before release."
+  decision: "Research and build come first, because their colors are in the logo, then side quests and tooling. Plan goes near the end, before release."
   kind: design
   weight: own
   source: W78Wrj78eK2o353QPB4ypt
 - at: 2027-01-01 20:25
   phase: 7
   about: look
-  context: "A minute after asking for green again, he asked for a colour that would complete the palette. Green, lime, indigo and dark brown were shown on the roadmap, then lime on the tags and the cards."
+  context: "A minute after asking for green again, he asked for a color that would complete the palette. Green, lime, indigo and dark brown were shown on the roadmap, then lime on the tags and the cards."
   decision: "Lime for tools, and not brown. The new order of the kinds goes online with it."
   kind: design
   weight: chose

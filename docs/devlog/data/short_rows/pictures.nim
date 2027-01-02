@@ -1,5 +1,5 @@
 ## The picture of the post *Short rows*: the order in which the numbers of a table are met, one row after the other and many
-## rows at once. SVG text in the page's own colours (docs/theme.nim).
+## rows at once. SVG text in the page's own colors (docs/theme.nim).
 import std/strutils
 
 const

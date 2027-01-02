@@ -20,7 +20,7 @@ M6 is reached: narry's test suite passes with its arrays on a GPU, on Linux and 
 - The phase: 55 merges in about twelve hours on 26 December, 12 steps besides this post, 7 side quests.
 - Went well: obstacles were removed first; a slow and right version checked the fast ones; every push was tried on a real GPU; one program ran everywhere through WebGPU.
 - Went badly: the first timings measured the wait; Chrome's compiler on a Mac spoiled `exp`; a cache of ten million lines was nearly merged; old posts stopped building when an example changed; one step took three hours, part of them waiting for an answer.
-- CI: 174 runs, 35 cancelled, 8 failed, all on pull requests. A push waits about five minutes.
+- CI: 174 runs, 35 canceled, 8 failed, all on pull requests. A push waits about five minutes.
 - New rules: read `git diff --stat` before a push; try the GPU's functions in Chrome on a Mac; a dated post keeps its own copy of the examples' code; proposed decisions go to Pietro as a numbered list.
 - Phase 6 has 16 planned steps, too many for its goal.
 - Pietro decided: reading numbers in a page works both ways, `values(y)` at once and `await fetch(y)` later (decision 0125).

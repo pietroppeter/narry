@@ -28,8 +28,8 @@ def grown(name):
         ring = min(RINGS - 1, reach * RINGS // (RADIUS - 6))
         ice = water >= 1.0
         touched = ice | (around(ice.astype(float)) > 0.0)
-        vapour = np.where(touched, 0.0, water)
-        water = (vapour + around(vapour) / 6.0) / 2.0 + np.where(touched, water + extra[ring], 0.0)
+        vapor = np.where(touched, 0.0, water)
+        water = (vapor + around(vapor) / 6.0) / 2.0 + np.where(touched, water + extra[ring], 0.0)
         water = np.where(far >= RADIUS - 1, damp[ring], water)
         steps += 1
         if steps % 5 == 0:

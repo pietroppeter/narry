@@ -33,7 +33,7 @@ finished:
 nbMermaid("""
 flowchart TD
   b(["what to borrow"]) --> p["products, solve"] --> f["svd, eigh"] --> q["fft"] --> v["fast versions"] --> u["use it"]
-  r["reference fits"] --> o["an optimiser"] --> l["a regression"] --> c["a piece of SciPy"] --> w["what was missing"] --> a["linear algebra"]
+  r["reference fits"] --> o["an optimizer"] --> l["a regression"] --> c["a piece of SciPy"] --> w["what was missing"] --> a["linear algebra"]
 """, "On the left, linear algebra first: the library is used at the end. On the right, use it first: linear algebra is built at the end, with a list of what was called and what was slow. The round box is research.")
 
 nbText: """
@@ -108,7 +108,7 @@ block:
 Yes. Our [collection of formulas](../how-array-formulas-are-written/), taken from scikit-learn, SciPy and textbooks, has 57, and 55 of them run with NumPy's values. Of the two left,
 one needs `solve` and the other a median.
 
-Speed is good enough to start. We timed one step of a logistic regression, the work that an optimiser asks for again and again: the loss for the present coefficients, and its gradient. In Nim with narry it is this, where `∙` is the matrix product, NumPy's `@`:
+Speed is good enough to start. We timed one step of a logistic regression, the work that an optimizer asks for again and again: the loss for the present coefficients, and its gradient. In Nim with narry it is this, where `∙` is the matrix product, NumPy's `@`:
 
 ```nim
 let p = 1 / (1 + exp(-(X ∙ w)))
@@ -122,7 +122,7 @@ part of the step: it is a product of two large tables, which is slow today.
 {table}
 A step takes {ratio:.1f} times as long as NumPy's. That is slow enough for a profile to show where the time goes, and fast enough to work with: a step takes a few thousandths of a second.
 
-One fact goes against our proposal: even a logistic regression may need a small piece of the linear algebra that we would put off. scikit-learn's logistic regression calls SciPy's optimiser L-BFGS-B, which walks to the lowest point of
+One fact goes against our proposal: even a logistic regression may need a small piece of the linear algebra that we would put off. scikit-learn's logistic regression calls SciPy's optimizer L-BFGS-B, which walks to the lowest point of
 a function and remembers its last few steps to choose the next one. SciPy's version of it, in C, solves small systems with a **Cholesky decomposition** and triangular solves.
 These systems have ten or twenty rows, because their size follows the number of steps it remembers. We would either write a small Cholesky beside the example, or write the textbook form of
 the algorithm without bounds (limits on each coefficient, which this regression does not have), and that form needs only products of vectors. Either way the answer to compare is the same: the coefficients of
@@ -191,7 +191,7 @@ single loop, in JavaScript. *A matrix product that fits the cache* multiplies in
 
 ### Stretch 1: Know what to compare with
 
-- **How an optimiser walks, and when it stops.** Two correct optimisers end at different digits, because each stops when it
+- **How an optimizer walks, and when it stops.** Two correct optimizers end at different digits, because each stops when it
   is near enough. Before we write one we need to know how near scikit-learn asks for, how much SciPy's own answer moves, and
   which form of L-BFGS to write: SciPy's, with its small Cholesky, or the textbook's.
 - **Which piece of SciPy.** Two or three candidates, each tried as a formula first: a distribution with the gamma function under it, an
@@ -205,7 +205,7 @@ reader puts points on the page and sees the line move. That one needs only what 
 
 ### Stretch 2: Build the two pieces
 
-The optimiser and the piece of SciPy share nothing but the way to compare, so they are built side by side. The optimiser is tried first
+The optimizer and the piece of SciPy share nothing but the way to compare, so they are built side by side. The optimizer is tried first
 on functions whose lowest point is known.
 
 ### Stretch 3: A fit, and what it costs

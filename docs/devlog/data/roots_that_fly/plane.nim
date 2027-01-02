@@ -1,4 +1,4 @@
-## The plane the roots fly on, as SVG text, for the figures of the post *One tiny change, and ten roots fly away*. No colour is named but the tokens.
+## The plane the roots fly on, as SVG text, for the figures of the post *One tiny change, and ten roots fly away*. No color is named but the tokens.
 import std/[strutils, math]
 
 type View* = object
@@ -30,7 +30,7 @@ func ground*(v: View): string =
   result.add "<text class=\"lab\" x=\"334\" y=\"127\" text-anchor=\"end\" font-size=\"11\">real →</text>"
 
 func marks*(v: View; places: seq[float]; kind: string): string =
-  ## A mark for each root: a hollow square where it started (`start`), a speck where it passed (`trail`), a disc where it is (`now`).
+  ## A mark for each root: a hollow square where it started (`start`), a speck where it passed (`trail`), a disk where it is (`now`).
   result = ""
   for i in 0 ..< places.len div 2:
     let (x, y) = (v.across(places[2 * i]), v.upward(places[2 * i + 1]))
@@ -46,7 +46,7 @@ func plane*(inside, title: string): string =
     title & "\">" & inside & "</svg>"
 
 func speedPicture*(ones, middles: seq[float]): string =
-  ## How fast each of the twenty roots starts to move, each line of the scale a million times the one below: discs for the roots
+  ## How fast each of the twenty roots starts to move, each line of the scale a million times the one below: disks for the roots
   ## from 1 to 20, squares for the same roots around zero.
   const (top, low, high) = (30.0, -20.0, 12.0)
   func height(x: float): float = top + (high - log10(abs(x))) / (high - low) * 260.0

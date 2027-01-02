@@ -19,7 +19,7 @@ proc draw*(r: var Lehmer; n: int): Array {.raises: ArrayError.} =
   asarray(numbers, dtFloat32).reshape(@[n, n, n])
 
 proc chances*(p4, p5, p6: float): Array {.raises: ArrayError.} =
-  ## The chance to flip, for each number of neighbours that agree, from 0 to 6.
+  ## The chance to flip, for each number of neighbors that agree, from 0 to 6.
   asarray(@[1.0, 1.0, 1.0, 1.0, p4, p5, p6], dtFloat32)
 
 proc flips*(ising, chances, random: Array): Array {.raises: ArrayError.} =
@@ -42,6 +42,6 @@ proc transitionInHalves*(ising, chances, random, white: Array): Array {.raises: 
   half xor (flips(half, chances, random) and not white)
 
 proc alikePairs*(ising: Array): int {.raises: ArrayError.} =
-  ## How many of the 3 n³ pairs of neighbours agree.
+  ## How many of the 3 n³ pairs of neighbors agree.
   result = 0
   for axis in 0 .. 2: result += toInt(countNonzero(ising == roll(ising, -1, axis)))

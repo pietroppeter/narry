@@ -16,7 +16,7 @@ Pietro, 31 December 2026: "So now we will use this bubble star in narry directly
 
 - The repository is a dependency of the pages, as nimib is: `deps.lock` has its commit. narry has no copy in its own history, and nothing of Bubble Star is changed here.
 - When the pages are built, the script is written to `docs/assets/bubble-star.js`, which every page shares and git ignores. So the site still loads nothing from elsewhere.
-- Its colours are narry's. Pietro also asked that the bubble in the header has the grey of the icons beside it, and that an open review shows in the colours of the site, not as a black square. Bubble Star has settings for that now, and ours are in `docs/theme.nim`.
+- Its colors are narry's. Pietro also asked that the bubble in the header has the gray of the icons beside it, and that an open review shows in the colors of the site, not as a black square. Bubble Star has settings for that now, and ours are in `docs/theme.nim`.
 - Comments that a reader wrote before and never copied are kept: the first visit brings them along.
 - A new repository written by `tools/stage.nim` gets the same dependency.
 

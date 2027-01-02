@@ -15,7 +15,7 @@ A small ray tracer written with narry keeps all the rays of a picture in tables,
 
 - The tracer is about 150 lines. It runs on Nim 2, JavaScript and Nimony, and on four backends.
 - A ball bends light on the way in and on the way out. Top and foot change places behind it, so the picture is upside down.
-- Rays near the axis meet `n / (2 (n - 1))` radii from the centre; the tracer agrees.
+- Rays near the axis meet `n / (2 (n - 1))` radii from the center; the tracer agrees.
 - Straight on, glass mirrors 4% of the light; at the rim, all.
 - A second program with loops agreed to the thirteenth digit and had the same two mistakes: the glass was drawn over what stood before it, and the haze started again behind the glass.
 - With index 1, Schlick's short formula still mirrors more than half of the light near the rim. Fresnel's gives 0, so we use it.

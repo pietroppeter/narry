@@ -5,7 +5,7 @@ import nimib
 import ../blocks
 import narry
 import data/rays_through_a_glass_ball/[tracer, photo]
-import data/a_rainbow_from_one_drop/[rainbow, colours, check, app]
+import data/a_rainbow_from_one_drop/[rainbow, colors, check, app]
 
 nbInit
 nb.usePost()
@@ -20,10 +20,10 @@ let red = waterIndex(asarray([660.0])).item([0]).toFloat
 let blue = waterIndex(asarray([440.0])).item([0]).toFloat
 let (red1, blue1, red2, blue2) = (bow(red, 1), bow(blue, 1), bow(red, 2), bow(blue, 2))
 let table = skyTable({offTheDrop, oneBounce, twoBounces}, zeros([1]), rays = 20000)
-let grey = bright(table)
-let secondToFirst = toFloat(max(grey[480 ..< 580])) / toFloat(max(grey[380 ..< 440]))
+let gray = bright(table)
+let secondToFirst = toFloat(max(gray[480 ..< 580])) / toFloat(max(gray[380 ..< 440]))
 let (edge1, edge2) = block:        # where each bow is half as bright as at its best, on the side of the dark band
-  let g = toFloats(grey)
+  let g = toFloats(gray)
   var (a, b) = (380, 480)
   for i in 380 ..< 440: (if g[i] > g[a]: a = i)
   for i in 480 ..< 580: (if g[i] > g[b]: b = i)
@@ -34,7 +34,7 @@ let (edge1, edge2) = block:        # where each bow is half as bright as at its 
 doAssert abs(edge1 - 42.0) < 0.5 and abs(edge2 - edge1 - 8.5) < 0.5, "Newton's measures"
 let (newton1, newton2) = (bow(4.0 / 3.0, 1), bow(4.0 / 3.0, 2))
 doAssert int(newton1) == 42 and int(newton2) == 50
-let insideToBand = toFloat(mean(grey[350 ..< 390])) / toFloat(mean(grey[440 ..< 490]))
+let insideToBand = toFloat(mean(gray[350 ..< 390])) / toFloat(mean(gray[440 ..< 490]))
 let heights = evenly(100000, zeros([1]))
 let kept = toFloat(mean(share(heights, red, 1)))
 let places = reshape(seenAt(heights, red, 1), [-1])
@@ -57,10 +57,10 @@ let meanFirst = block:             # the same share, had the mean of the two bee
 nbText: """
 To see a rainbow, stand with the sun behind you and rain in front. Each drop sends some sunlight back, and that light is brightest at one angle: about 42 degrees from the way it came. All the drops that you see at that angle make a circle in the sky.
 
-This figure is computed in your browser, by bending sunlight in one drop of water. **Move the sun** and see how much of the circle stands above the ground. The program is Nim, compiled to JavaScript, and narry, our array library for Nim, does its arithmetic. At your first touch it bends 1,500 rays in each of 36 colours. Until then you see a picture that the same program painted before, with 20,000 rays in each colour:
+This figure is computed in your browser, by bending sunlight in one drop of water. **Move the sun** and see how much of the circle stands above the ground. The program is Nim, compiled to JavaScript, and narry, our array library for Nim, does its arithmetic. At your first touch it bends 1,500 rays in each of 36 colors. Until then you see a picture that the same program painted before, with 20,000 rays in each color:
 """
 
-nbInteractive("sky", skyPanel(15, photoOf("sky.jpg", "A green field under a grey sky, with a bright rainbow and a fainter one above it, its colours turned round", 720, 480)), """
+nbInteractive("sky", skyPanel(15, photoOf("sky.jpg", "A green field under a gray sky, with a bright rainbow and a fainter one above it, its colors turned round", 720, 480)), """
 **The slider** raises the sun behind your back. The middle of the rainbow is always the shadow of your head, so when the sun goes up, the bow goes down. The dashes are the rest of its circle, which the ground hides. **The buttons** leave in the sky only the light that bounced once in the drops, or only the light that bounced twice.
 """)
 
@@ -68,23 +68,23 @@ nbHowMade """
 **1.** The light of the sun is a table of rays that go side by side into a drop of radius 1. `evenly` puts more of them near the rim, where a ring of the drop is larger. `meet`, from the post on the glass ball, bends them all:
 """ & codeOf("rainbow.nim", "sunlight", "evenly", "seenAt") & """
 
-**2.** For 36 colours of light, `skyTable` counts where the rays land, which gives a table with a row for each tenth of a degree:
+**2.** For 36 colors of light, `skyTable` counts where the rays land, which gives a table with a row for each tenth of a degree:
 """ & codeOf("rainbow.nim", "skyTable") & """
 
 **3.** `paint` asks of every pixel how far it is from the shadow of your head, and takes that row of the table:
 """ & codeOf("rainbow.nim", "view", "paint") & """
 
-**What is computed, and what is chosen.** The angles, the colours and how bright one part of the rainbow is beside another are computed. The cloud, the hills and the field are three formulas made up to look pleasant, and how strongly the rainbow shows against the cloud is our choice: in nature it depends on how much rain there is.
+**What is computed, and what is chosen.** The angles, the colors and how bright one part of the rainbow is beside another are computed. The cloud, the hills and the field are three formulas made up to look pleasant, and how strongly the rainbow shows against the cloud is our choice: in nature it depends on how much rain there is.
 
-**References.** The picture is a stereographic projection, which draws every circle of the sky as a circle. The index of water is a formula of the International Association for the Properties of Water and Steam (1997). How an eye sees each colour is the table of the CIE (1931), read by `colours.py`.
+**References.** The picture is a stereographic projection, which draws every circle of the sky as a circle. The index of water is a formula of the International Association for the Properties of Water and Steam (1997). How an eye sees each color is the table of the CIE (1931), read by `colors.py`.
 """
 
 nbText: &"""
 What came out of it:
 
 - **The rainbow is where many rays leave the drop at nearly the same angle.** After one bounce, red light comes back from a drop at every angle up to {one(red1)} degrees, but {wholeNumber(nearBow * 100)}% of it within five degrees of that largest angle, so the sky is bright there.
-- **Each colour has its own circle.** Blue bends a little more than red, so its circle is smaller: {one(blue1)} degrees against {one(red1)}.
-- **The second bow comes from two bounces.** It stands at {one(red2)} degrees for red and {one(blue2)} for blue, so its colours are turned round, and between the two bows the sky is darker.
+- **Each color has its own circle.** Blue bends a little more than red, so its circle is smaller: {one(blue1)} degrees against {one(red1)}.
+- **The second bow comes from two bounces.** It stands at {one(red2)} degrees for red and {one(blue2)} for blue, so its colors are turned round, and between the two bows the sky is darker.
 - **It is one short program of formulas on whole tables**, the same on Nim, in the browser and on Nimony, a new compiler for Nim. It needed nothing that narry does not have.
 
 ## One drop
@@ -93,7 +93,7 @@ Here is a drop cut in half. Light comes from the sun on the left, goes in, bounc
 """
 
 nbInteractive("drop", dropPanel(500, 1), """
-Above, one ray of white light, of which the red and the blue part are drawn. The thin grey lines are where 25 rays, side by side, come out of the drop: they crowd together at the edge of the fan. Below, the angle at which each ray is seen. The dots are the ray you chose. Where the curve is flat is the rainbow.
+Above, one ray of white light, of which the red and the blue part are drawn. The thin gray lines are where 25 rays, side by side, come out of the drop: they crowd together at the edge of the fan. Below, the angle at which each ray is seen. The dots are the ray you chose. Where the curve is flat is the rainbow.
 """)
 
 nbText: &"""
@@ -116,11 +116,11 @@ There is a formula for the edge, too. With *k* bounces, the ray at the turning p
 nbMath("h = \\sqrt{1 - \\frac{n^2 - 1}{k\\,(k + 2)}}", "*n* is the index and *k* the number of bounces. For water and one bounce, *h* is 0.86.")
 
 nbText: """
-Our tracer does not use this formula. It is `meet`, the function from the post on the glass ball that bends a ray where it goes into a ball and where it comes out, and `seenAt` above calls it. It takes each ray through three steps, for all the rays at once. Going in, the ray bends by Snell's law: the sine of the angle between the ray and the perpendicular to the surface becomes *n* times smaller. At each bounce it turns as in a mirror. Coming out, the sine becomes *n* times larger again. `seenAt` then turns the direction in which the ray comes out into an angle from the shadow of your head. So `meet` only follows the rays. Still, for all 36 colours and both bows, its angle and the formula's agree to a ten-thousandth of a degree.
+Our tracer does not use this formula. It is `meet`, the function from the post on the glass ball that bends a ray where it goes into a ball and where it comes out, and `seenAt` above calls it. It takes each ray through three steps, for all the rays at once. Going in, the ray bends by Snell's law: the sine of the angle between the ray and the perpendicular to the surface becomes *n* times smaller. At each bounce it turns as in a mirror. Coming out, the sine becomes *n* times larger again. `seenAt` then turns the direction in which the ray comes out into an angle from the shadow of your head. So `meet` only follows the rays. Still, for all 36 colors and both bows, its angle and the formula's agree to a ten-thousandth of a degree.
 
 ## Counting where the light lands
 
-An angle for each colour gives thin lines. A real rainbow is soft, with white light inside it. To get that, ask how much light lands in each tenth of a degree of the sky.
+An angle for each color gives thin lines. A real rainbow is soft, with white light inside it. To get that, ask how much light lands in each tenth of a degree of the sky.
 
 That is a histogram: cut the sky into narrow cells, and add up the light that lands in each. NumPy has a function for it, `histogram`, but the Array API standard, which narry follows, has none. It can be built from four functions that the standard does have, one for each step:
 
@@ -132,13 +132,13 @@ That is a histogram: cut the sky into narrow cells, and add up the light that la
 In the code:
 """ & codeOf("rainbow.nim", "brightness") & """
 
-The loop in the middle is the sun. It is not a point but a disc half a degree wide, so each ray is spread over nine slices of it. Each cell is a ring around the shadow of your head, and a ring further out covers more sky. The difference of two cosines in the last line is the size of that piece of sky, and dividing by it gives the brightness. `sunRadius` is 0.265 degrees, and `degree` is one degree in radians.
+The loop in the middle is the sun. It is not a point but a disk half a degree wide, so each ray is spread over nine slices of it. Each cell is a ring around the shadow of your head, and a ring further out covers more sky. The difference of two cosines in the last line is the size of that piece of sky, and dividing by it gives the brightness. `sunRadius` is 0.265 degrees, and `degree` is one degree in radians.
 
 One more thing goes in: at each meeting with the surface, some light is mirrored and the rest goes through. Light also swings as it travels, across or upright, and a surface mirrors the two differently. `share` says how much of a ray takes each way. Its two fractions are Fresnel's formulas for a mirror, one for each swing, and `heights` is where the rays enter:
 """ & codeOf("rainbow.nim", "share")
 
 nbText: """
-All this is done for each of 36 colours of light, from violet to deep red. A screen has only red, green and blue, so the brightness of each colour is multiplied by three numbers, which say how much red, green and blue an eye sees in that colour of daylight, and the 36 answers are added. The result is a table with a red, a green and a blue for each tenth of a degree. The sky at the top of the page is painted from it: every point of the picture takes the row for its angle from the shadow of your head.
+All this is done for each of 36 colors of light, from violet to deep red. A screen has only red, green and blue, so the brightness of each color is multiplied by three numbers, which say how much red, green and blue an eye sees in that color of daylight, and the 36 answers are added. The result is a table with a red, a green and a blue for each tenth of a degree. The sky at the top of the page is painted from it: every point of the picture takes the row for its angle from the shadow of your head.
 """
 
 nbText: "And these are the two bows, straightened, from the inside of the first to the outside of the second:"
@@ -151,13 +151,13 @@ Several things that can be seen in the sky are in this strip:
 - **The sky inside the first bow is lighter.** The rays that did not come out close to the largest angle came out at a smaller one, and that is inside the bow. It is about {wholeNumber(insideToBand)} times as bright as the band outside it, counting only light from the drops.
 - **The dark band** between the bows gets no light from one bounce or from two, and little else than what is mirrored on the outside of the drops. It is called Alexander's band, after Alexander of Aphrodisias, who described it about 1,800 years ago.
 - **The second bow is fainter**, {wholeNumber(secondToFirst * 100)}% as bright as the first at its best, because light is lost at each bounce, and wider.
-- **Only red is pure.** At the edge of the first bow there is red alone. Further in, each colour lies on top of the light of the ones before it, so blue is pale and the inside is white.
+- **Only red is pure.** At the edge of the first bow there is red alone. Further in, each color lies on top of the light of the ones before it, so blue is pale and the inside is white.
 
 Little of the light does all this. Of the red light that meets a drop, {one(kept * 100)}% bounces once and comes out.
 
 ## Beside a real one, measured by Newton
 
-Isaac Newton did more than explain the colours. In the *Opticks* he tells how he went out and measured:
+Isaac Newton did more than explain the colors. In the *Opticks* he tells how he went out and measured:
 
 > For once, by such means as I then had, I measured the greatest Semi-diameter of the interior Iris about 42 Degrees [...] The least distance between this Iris and the exterior Iris was about 8 Degrees and 30 Minutes.
 
@@ -177,11 +177,11 @@ sides with the rays: it gives 50°{wholeNumber((formulaBow(4.0 / 3.0, 2) - 50.0)
 
 A drop that does not bend light at all, with index 1, must leave the sky empty. It does, to the last digit.
 
-The other is a better test. Take water that bends every colour alike. There must still be a bow, because the crowd is still there. But it must have no colour. This is the rainbow Descartes could explain: he had the place of the bow, and the reason for its colours had to wait for Isaac Newton.
+The other is a better test. Take water that bends every color alike. There must still be a bow, because the crowd is still there. But it must have no color. This is the rainbow Descartes could explain: he had the place of the bow, and the reason for its colors had to wait for Isaac Newton.
 """
 
 nbSvg(photoOf("white.jpg", "Two pictures of the same field. On the left a white bow, on the right a rainbow", 1292, 427), """
-Left, water that bends every colour alike: a white bow. Right, real water. The sun is 5 degrees above the ground.
+Left, water that bends every color alike: a white bow. Right, real water. The sun is 5 degrees above the ground.
 """)
 
 nbText: """
@@ -199,7 +199,7 @@ They passed the same way in JavaScript and on Nimony.
 `meet` also gives one number for the light that is mirrored. That is the mean of the two shares, for the light that swings across and for the light that swings upright. For the picture of a glass ball the mean is fine. For a rainbow it is not, because light that has met the surface once is no longer an even mix. Taking the mean at the
 first surface would have made the first bow {wholeNumber(meanFirst * 100)}% too bright. So we wrote `share`, which follows the two apart and takes the mean at the end.
 
-This can be seen. In the first bow {wholeNumber(mixed * 100)}% of the light swings the same way, along the arc: at the slant at which the light of the bow meets the back of the drop, water mirrors very little of the light that swings the other way. Polarised sunglasses let through only one of the two, so if you tilt your head while you look at a rainbow, parts of it fade away.
+This can be seen. In the first bow {wholeNumber(mixed * 100)}% of the light swings the same way, along the arc: at the slant at which the light of the bow meets the back of the drop, water mirrors very little of the light that swings the other way. Polarized sunglasses let through only one of the two, so if you tilt your head while you look at a rainbow, parts of it fade away.
 """
 
 nbNote("""
@@ -213,10 +213,10 @@ We did not go out and measure a rainbow ourselves. Large drops are flattened by 
 nbText: """
 ## What this taught narry
 
-- **Nothing was missing.** The standard has no histogram, but `argsort`, `cumulativeSum`, `searchsorted` and `diff` make one, with weights, and it can blur by the sun's disc on the way.
-- **A number that every ray shares may become a table one day.** `meet` takes the index as one number, so the 36 colours are a loop around it. Had it taken an array, all the colours would have bent in one call. A program for others to use should take an array there.
+- **Nothing was missing.** The standard has no histogram, but `argsort`, `cumulativeSum`, `searchsorted` and `diff` make one, with weights, and it can blur by the sun's disk on the way.
+- **A number that every ray shares may become a table one day.** `meet` takes the index as one number, so the 36 colors are a loop around it. Had it taken an array, all the colors would have bent in one call. A program for others to use should take an array there.
 - **A mean taken too early is a quiet mistake.** The picture looked right with it. The question that finds it is: will this number be multiplied by another one that depends on the same thing? Here both are shares of light, and both depend on how the light swings.
-- **A case whose answer is nothing can be made on purpose**: switch off the one cause of an effect, and the effect must go. Here the cause is that water bends each colour by its own amount. When every colour bends alike, the rainbow must come out white, and it does. Side quests to come, posts beside the main work that, like this one, use narry for something playful, can test themselves in the same way, so this advice is now in the [guidelines for side quests](../../about-side-quests/#guidelines), in the point called *It runs*.
+- **A case whose answer is nothing can be made on purpose**: switch off the one cause of an effect, and the effect must go. Here the cause is that water bends each color by its own amount. When every color bends alike, the rainbow must come out white, and it does. Side quests to come, posts beside the main work that, like this one, use narry for something playful, can test themselves in the same way, so this advice is now in the [guidelines for side quests](../../about-side-quests/#guidelines), in the point called *It runs*.
 
 This side quest proposes no new one: the list is long enough.
 
@@ -226,7 +226,7 @@ This side quest proposes no new one: the list is long enough.
 - Isaac Newton, [*Opticks*](https://www.gutenberg.org/ebooks/33504), first book, second part, proposition IX: the angles, the measurements, and a glass globe full of water hung in the sun.
 - [*Rainbow formation: from Descartes to Venus*](https://arxiv.org/abs/2603.15629), which works through Descartes' and Newton's numbers.
 - The International Association for the Properties of Water and Steam, *Release on the Refractive Index of Ordinary Water Substance* (1997), as the Python package [iapws](https://github.com/jjgomera/iapws) has it.
-- The CIE's table of how an eye sees colour (1931) and its daylight D65, from the Python package [colour-science](https://github.com/colour-science/colour).
+- The CIE's table of how an eye sees color (1931) and its daylight D65, from the Python package [colour-science](https://github.com/colour-science/colour).
 - [Rays through a glass ball](../rays-through-a-glass-ball/), whose tracer bends the light here.
 """
 

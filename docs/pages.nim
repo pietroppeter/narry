@@ -7,7 +7,7 @@ type
     ## line in `llms.txt`, so the two cannot disagree.
     group*: string      ## the question a reader brings: Play with it, Use it, Follow the work, How it is made
     title*, href*, what*: string
-    kind*: NoteKind     ## the colour of its card
+    kind*: NoteKind     ## the color of its card
 
 const sitePages* = [
   SitePage(group: "Play with it", title: "Side quests", href: "side-quests/", kind: nkWarning,
@@ -45,7 +45,7 @@ const sitePages* = [
   SitePage(group: "How it is made", title: "Architecture", href: "architecture/", kind: nkMade,
            what: "How narry is built up: its goals in order, its parts and what each may use, a few calls followed through them, and our own words explained."),
   SitePage(group: "How it is made", title: "The look", href: "look/", kind: nkMade,
-           what: "The colours, the typefaces and every piece the pages are made of, each at work: notes, tables, pictures, and the sliders and buttons of the figures."),
+           what: "The colors, the typefaces and every piece the pages are made of, each at work: notes, tables, pictures, and the sliders and buttons of the figures."),
   SitePage(group: "How it is made", title: "Upstream debt", href: "upstream/", kind: nkMade,
            what: "Fixes and small pieces of code written for narry that would be more useful inside another project, such as Nim, nimib or Arraymancer."),
   SitePage(group: "How it is made", title: "Decisions", href: "decisions/", kind: nkMade,

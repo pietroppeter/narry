@@ -309,13 +309,13 @@ proc formulas(n: int) {.canFail.} =
   let y = sign(rng.uniform(-1.0, 1.0, n))
   # two rows more, so that a column of the smallest table is not one number
   let t = reshape(rng.uniform(0.5, 2.0, n + 20), @[-1, 10])
-  let centres = reshape(rng.uniform(0.5, 2.0, 50), @[5, 10])
+  let centers = reshape(rng.uniform(0.5, 2.0, 50), @[5, 10])
   put "a + b * c", n, a + b * c
-  put "standardise", n, (t - mean(t, axis = 0)) / std(t, axis = 0)
+  put "standardize", n, (t - mean(t, axis = 0)) / std(t, axis = 0)
   put "softmax", n, exp(t) / sum(exp(t), axis = 1, keepdims = true)
   put "logistic loss", n, sum(logaddexp(asarray(0.0), -y * s)) / float(n)
   put "gaussian", n, exp(-0.5 * square((s - 0.1) / 0.7)) / 1.7546
-  put "distances", n, sqrt(sum(square(expandDims(t, 1) - centres), axis = 2))
+  put "distances", n, sqrt(sum(square(expandDims(t, 1) - centers), axis = 2))
 
 proc product(n: int) {.canFail.} =
   ## Here the size is a side, and an item is one multiplication and one addition.

@@ -1,9 +1,9 @@
 ## Clifford Reiter's model (2005), with his three numbers: every tile holds an amount of water, a tile with 1 or more is
 ## ice, and the tiles that are ice or touch ice are receptive. Receptive tiles keep their water and get `gamma` more at
-## every step; the water of the other tiles spreads to their neighbours, as fast as `alpha` says. The air starts with
+## every step; the water of the other tiles spreads to their neighbors, as fast as `alpha` says. The air starts with
 ## `beta` everywhere, and a circle around the floor is kept at `beta`.
 ## With `sigma` above 0 the air is also noisy, which is not in his model: at every step the water of each tile of free
-## air is nudged up or down by that share, on the toss of a coin, as Gravner and Griffeath do with the vapour of theirs.
+## air is nudged up or down by that share, on the toss of a coin, as Gravner and Griffeath do with the vapor of theirs.
 import narry
 import hexgrid
 
@@ -33,7 +33,7 @@ proc reiter*(beta, gamma: float; alpha = 1.0; edge = 60; backend = defaultBacken
 proc grow*(r: var Reiter) {.raises: ArrayError.} =
   ## One step of the model.
   let frozen = r.ice
-  let receptive = frozen or neighbours(frozen) > 0
+  let receptive = frozen or neighbors(frozen) > 0
   let kept = where(receptive, r.water + r.gamma, 0.0)        # what does not move, with the water from outside the plane
   var moving = where(receptive, 0.0, r.water)                 # what spreads
   if r.sigma > 0:                                             # the noise: a coin for every tile, a little more or a little less

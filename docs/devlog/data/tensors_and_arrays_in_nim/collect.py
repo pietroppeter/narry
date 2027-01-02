@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Collects the facts of the post *Tensors and arrays in Nim* from the git history of each
-library: first and last commit, commits, people, tags, licence, lines of Nim.
+library: first and last commit, commits, people, tags, license, lines of Nim.
 
     python3 collect.py DIR OUT.json
 
@@ -90,7 +90,7 @@ def facts(root, repo):
         "top": [{"name": n, "commits": c} for n, c in names.most_common(5)],
         "years": dict(sorted(years.items())),
         "lastTag": tags[0] if tags[0] else "", "tags": len([t for t in tags if t]),
-        "nimble": version, "licence": lic, "nimFiles": files, "nimLines": lines,
+        "nimble": version, "license": lic, "nimFiles": files, "nimLines": lines,
     }
 
 if __name__ == "__main__":
@@ -101,4 +101,4 @@ if __name__ == "__main__":
     json.dump(data, open(out, "w"), indent=1, ensure_ascii=False)
     for r in data["repos"]:
         print(f'{r["repo"]:32} {r["first"]} .. {r["last"]} {r["commits"]:5} commits {r["people"]:3} people '
-              f'{r["nimLines"]:7} lines {r["licence"]:10} {r["nimble"]:8} {r["lastTag"]}  ' + ", ".join(f'{t["name"]} {t["commits"]}' for t in r["top"][:3]))
+              f'{r["nimLines"]:7} lines {r["license"]:10} {r["nimble"]:8} {r["lastTag"]}  ' + ", ".join(f'{t["name"]} {t["commits"]}' for t in r["top"][:3]))

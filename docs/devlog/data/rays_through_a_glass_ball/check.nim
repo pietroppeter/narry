@@ -26,7 +26,7 @@ proc focus*(index: float; height = 1e-4): float {.raises: ArrayError.} =
   toFloat(item(part(out0.start, 2) - part(out0.start, 1) * part(out0.way, 2) / part(out0.way, 1), [0, 0]))
 
 proc sine(way, start, c: Array): Array {.raises: ArrayError.} =
-  ## Of the angle between a ray and the line from the centre `c` of the ball to where the ray starts.
+  ## Of the angle between a ray and the line from the center `c` of the ball to where the ray starts.
   let cosine = dot(way, start - c)
   sqrt(maximum(1.0 - cosine * cosine, 0.0))
 
@@ -80,7 +80,7 @@ proc checkTracer*(): seq[string] {.raises: ArrayError.} =
   let clear = scene(index = 1.0)
   for turn in [0.0, 0.7, -0.9, 2.5]:
     let eyes = eye(camera(turn), clear, rows, columns, zeros([1]), 0, rows)
-    sure largest(trace(eyes, clear) - colours(eyes, clear)) < 1e-9, "glass with index 1"
+    sure largest(trace(eyes, clear) - colors(eyes, clear)) < 1e-9, "glass with index 1"
   result.add "glass that bends nothing (index 1) cannot be seen"
   # the focus of a ball: n / (2 (n - 1)) radii behind its middle, for rays near the axis
   for index in [1.33, 1.5, 1.8]:

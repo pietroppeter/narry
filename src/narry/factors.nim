@@ -673,7 +673,7 @@ proc smallestOfTwo(f, g, h: float): float =
     result = 2.0 * (small / (sqrt(1.0 + s * s) + sqrt(1.0 + t * t))) * u
 
 proc gone(d, e: seq[float]; k: int; nothing: float): bool {.inline.} =
-  ## Whether the number beside the diagonal after place `k` is nothing: beside the whole table, or beside its two neighbours.
+  ## Whether the number beside the diagonal after place `k` is nothing: beside the whole table, or beside its two neighbors.
   abs(e[k]) <= nothing or abs(e[k]) <= 2.0 * eps * (abs(d[k]) + abs(d[k + 1]))
 
 proc walkSingularValues(d, e: var seq[float]; ut, vh: var Grid; vectors: bool) {.canFail.} =

@@ -12,7 +12,7 @@ proc escaped(s: string): string = s.multiReplace(("&", "&amp;"), ("<", "&lt;"))
 
 const allowed = 1.0e-3         ## as in tests/test_half_the_digits.nim
 
-proc said(l: Learnt): string =
+proc said(l: Learned): string =
   ## How far apart, in words of a thousandth.
   if l.apart <= allowed: &"{l.apart * 1000.0:.3f}" else: &"<b>{l.apart * 1000.0:.3f}</b>"
 
@@ -24,7 +24,7 @@ proc run(root: Element) {.async.} =
     root.innerHTML = cstring("<p class=\"app-note\">" & head & "</p>" & (if body == "": "" else:
       "<table><thead><tr><th>Model</th><th>Rows</th><th>Steps</th><th>Apart, in 1,000</th></tr></thead><tbody>" & body & "</tbody></table>") &
       (if over: "<div class=\"app-buttons\"><button type=\"button\" data-copy>Copy the results</button></div>" else: ""))
-  proc add(model: string; l: Learnt) =
+  proc add(model: string; l: Learned) =
     inc all
     if l.apart <= allowed: inc good
     let steps = (if l.steps == 0: "–" elif l.steps == l.stepsHere: $l.steps else: &"{l.steps}, {l.stepsHere} here")

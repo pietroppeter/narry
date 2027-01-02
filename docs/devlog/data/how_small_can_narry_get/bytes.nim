@@ -2,7 +2,7 @@
 import std/[json, strformat, strutils]
 
 const groups = {
-  "arithmetic": "+ - * / and the rest", "C's libraries": "C's maths and memory", "cpu": "choosing, picking, joining", "casts": "from dtype to dtype",
+  "arithmetic": "+ - * / and the rest", "C's libraries": "C's math and memory", "cpu": "choosing, picking, joining", "casts": "from dtype to dtype",
   "folds": "sums and other folds", "comparisons": "comparisons and bits", "functions": "sqrt, exp, sin, ...", "sorting": "sorting",
   "complexkernels": "complex numbers", "tape": "the backend that records", "product": "the matrix product"}
 
@@ -19,10 +19,10 @@ proc bytesPicture*(measured: JsonNode; left, right: string): string =
   for i, (key, label) in groups:
     let y = top + line * float(i)
     result.add &"""<text x="{zero - 8}" y="{int(y + 15)}" font-size="11" text-anchor="end" fill="var(--ink)">{label.replace("<", "&lt;")}</text>"""
-    for k, (parts, colour) in [(a, "--primary"), (b, "--secondary")]:
+    for k, (parts, color) in [(a, "--primary"), (b, "--secondary")]:
       let bytes = parts{key}.getFloat
       let w = max(1.0, bytes / most * width)
       let at = y + 12 * float(k)
-      result.add &"""<rect x="{zero}" y="{int(at)}" width="{w:.1f}" height="10" fill="var({colour})"/>"""
+      result.add &"""<rect x="{zero}" y="{int(at)}" width="{w:.1f}" height="10" fill="var({color})"/>"""
       result.add &"""<text x="{zero + w + 4:.1f}" y="{int(at + 9)}" font-size="10" fill="var(--neutral-8)">{bytes / 1000:.1f}</text>"""
   result.add "</svg>"

@@ -119,11 +119,11 @@ nbCode:
          "  shares with a: ", sharesMemory(a, v)
 
 nbSvg picture(t, numbers), "`t`, the transposition: the two strides swap places. A step down now jumps 1, a step right jumps 4. The buffer is the one above."
-nbSvg picture(odd, numbers), "`odd`, every second column from column 1: the offset moves to 1 and the stride along a row doubles. Numbers the array does not read stay in the buffer, greyed."
+nbSvg picture(odd, numbers), "`odd`, every second column from column 1: the offset moves to 1 and the stride along a row doubles. Numbers the array does not read stay in the buffer, grayed."
 nbSvg picture(back, numbers), "`back`, the rows in reverse: the offset moves to the start of the last row and the stride down is negative."
 
 nbHowMade """
-Nothing in these pictures is typed: the library's `draw` reads the shape, the strides, the offset and the memory from the array itself. An arrow is as long as the stride, and a tile the array does not read is greyed.
+Nothing in these pictures is typed: the library's `draw` reads the shape, the strides, the offset and the memory from the array itself. An arrow is as long as the stride, and a tile the array does not read is grayed.
 """ & codeOf("", "picture") & """
 
 **References**
@@ -615,7 +615,7 @@ template may not use a name that another template injects, such as `xget`, which
 filled in first, so their names are there when the loop is checked. That is why the loops are written in procedures.
 
 **Why many small procedures.** The first version had every loop of `binary` in one
-procedure. On C that is fine. On JavaScript it was ten times slower: V8, the JavaScript engine of Node and Chrome, did not optimise a
+procedure. On C that is fine. On JavaScript it was ten times slower: V8, the JavaScript engine of Node and Chrome, did not optimize a
 function of thousands of lines. One small procedure per family fixed it (numbers below).
 
 And `binary` itself, which chooses the family and plans the walk. `newBuffer` makes a buffer of a dtype, with a seq of the right length:
@@ -879,7 +879,7 @@ Four things to read in it.
    thousand elements up ({d1(js("add_10000", "cpu"))} against {d1(js("add_10000", "hand"))}). The
    first version, with every loop of an operation in one procedure, took
    {once["first_version_on_node"]["add_10000_ns_per_element"].getInt} ns per element at ten thousand: V8 did not
-   optimise a function that large.
+   optimize a function that large.
 3. **On C it does not, yet**: {d1(c("add_10000", "cpu"))} against {d1(c("add_10000", "hand"))} at ten
    thousand, {times(c("add_10000", "cpu"), c("add_10000", "hand"))} times. Most of that is Nim's own
    run-time checks, which the loop by hand needs fewer of: each read of a variant's field

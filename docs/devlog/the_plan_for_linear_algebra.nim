@@ -96,7 +96,7 @@ A **triangle** is a table with zeros on one side of the diagonal. It is worth th
 How far does a plain version go? The [plan of the last phase](../two-ways-from-here/) could only ask. So we wrote `eigh` twice, in Nim with no library, not even narry, and timed both beside NumPy on one thread. The times were taken once, before this page was built, on a shared machine whose processor was not written down, so read the ratios. The code of the second solver is in the fold under the picture above, and both are whole in `eigen.nim`, in the fold at the end of the page.
 
 - **Jacobi's turns**, of 1846. Pick a number off the diagonal and turn two axes until it is zero. Others come back, but smaller. Go round until nothing is left. It is thirty lines, and easy to believe.
-- **Householder's mirrors**, of 1958, then QL. A mirror is a table too. Multiplied with ours on both sides, it makes zeros in one column and one row. After about one mirror for each column, numbers are left only on the diagonal and beside it. What is left is quick to finish: QL goes round and round, as Jacobi's method does, turning two neighbouring axes at a time, until the numbers beside the diagonal are zero too. LAPACK starts the same way.
+- **Householder's mirrors**, of 1958, then QL. A mirror is a table too. Multiplied with ours on both sides, it makes zeros in one column and one row. After about one mirror for each column, numbers are left only on the diagonal and beside it. What is left is quick to finish: QL goes round and round, as Jacobi's method does, turning two neighboring axes at a time, until the numbers beside the diagonal are zero too. LAPACK starts the same way.
 """
 
 block:

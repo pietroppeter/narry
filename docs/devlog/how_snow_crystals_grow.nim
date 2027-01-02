@@ -24,7 +24,7 @@ proc frozenAt(tiles: int): int =
 let firstRing = frozenAt(7)
 
 # the seed that the page shows is the one the weather is drawn from
-doAssert toFloats(randomState(seedOf("narry")).uniform(0.36, 0.6, [kinds])) == weatherOf("narry").vapour
+doAssert toFloats(randomState(seedOf("narry")).uniform(0.36, 0.6, [kinds])) == weatherOf("narry").vapor
 
 proc crystal(name: string): Stored =
   ## A crystal that grow.nim grew, read from its file.
@@ -61,7 +61,7 @@ proc reiterTable(): string =
 
 proc twoFloors(): string =
   ## The same 25 tiles twice: as the array keeps them, and as the floor they stand for.
-  let tiles = neighbourTiles(2, 0, 0)
+  let tiles = neighborTiles(2, 0, 0)
   floorSvg([("The array: 5 rows and 5 columns", tiles), ("The same 25 tiles as a floor of hexagons", tiles)], 44, 2,
            "A square array of 25 tiles, and the same tiles as a floor of hexagons", leans = [0.0, 1.0])
 
@@ -109,19 +109,19 @@ nbText: """
 ## The short version
 
 - **Why six corners** was asked in writing by Johannes Kepler in 1611. The answer needed atoms, and waited three
-  centuries. **Why branches**, and why no two alike, is newer: a crystal that grows fast eats the water vapour around
+  centuries. **Why branches**, and why no two alike, is newer: a crystal that grows fast eats the water vapor around
   it, a corner reaches a little further into fresh air than a flat side, so a corner grows faster, and gets further
   still.
 - Models on a grid of hexagons have grown convincing crystals since the 1980s. This post writes four of them with
-  narry, an array library for Nim, each in a screen of code: **Packard's rule** (a tile freezes if the right number of neighbours is ice),
+  narry, an array library for Nim, each in a screen of code: **Packard's rule** (a tile freezes if the right number of neighbors is ice),
   **sticking particles** (a wandering particle freezes where it touches), **Reiter's model** (2005: water moves
-  through the air and piles up at the edge) and **Gravner and Griffeath's** (2008: vapour, a thin wet film and ice,
+  through the air and piles up at the edge) and **Gravner and Griffeath's** (2008: vapor, a thin wet film and ice,
   with seven numbers to set).
-- **In Packard's model, one line of narry is the whole step.** In `freezes(r)[neighbours(ice)]`, `neighbours(ice)` counts the icy neighbours of every tile at once. `freezes(r)` is a small table, made from the rule `r`, that says for each count whether the tile freezes. The counts between the
+- **In Packard's model, one line of narry is the whole step.** In `freezes(r)[neighbors(ice)]`, `neighbors(ice)` counts the icy neighbors of every tile at once. `freezes(r)` is a small table, made from the rule `r`, that says for each count whether the tile freezes. The counts between the
   brackets look up the answer for every tile.
 - Every crystal in this page was grown by narry. Five figures answer when pressed. In the first you see which tiles are
-  neighbours. In the others you can pick Packard's rule, watch the water move in Reiter's model, with noise in the air if you like, grow
-  the crystal of a text, and grow Gravner and Griffeath's crystals with more or less vapour.
+  neighbors. In the others you can pick Packard's rule, watch the water move in Reiter's model, with noise in the air if you like, grow
+  the crystal of a text, and grow Gravner and Griffeath's crystals with more or less vapor.
 - **The crystal that [grows from your text](#from-a-text-to-a-crystal)** on the home page is Reiter's model. The text becomes a seed, the seed draws twelve kinds of weather, and the crystal
   meets them one after the other.
 - None of these models explains a real snowflake yet. Gravner and Griffeath say so of theirs, and the last sections say
@@ -183,22 +183,22 @@ and does not copy one, because Commons did not answer from where the page is bui
 
 ## What the weather decides
 
-Nakaya grew crystals at chosen temperatures and with a chosen amount of water vapour, and drew a map of what came
+Nakaya grew crystals at chosen temperatures and with a chosen amount of water vapor, and drew a map of what came
 out. It is the single most useful picture of the subject, and the strangest: the shape flips from flat to long and
 back as the air gets colder.
 
-The curve in the picture is computed with narry: how much more vapour there is in a cloud of droplets, where the
+The curve in the picture is computed with narry: how much more vapor there is in a cloud of droplets, where the
 air is saturated over liquid water, than in air that is saturated over ice, at each temperature. Ice in such a cloud grows, because the air
-holds more vapour than the ice needs to stay as it is. The code:
+holds more vapor than the ice needs to stay as it is. The code:
 """ & codeOf("nakaya.nim", "excessOverWater")
 
-nbSvg nakayaDiagram(), "The Nakaya diagram, redrawn in outline. Across: colder to the right. Up: more water vapour, counted from the amount at which ice neither grows nor shrinks. Thin plates near −2 °C, columns and needles near −5 °C, plates and branching stars near −15 °C, columns and plates again in deep cold. More vapour means more elaborate shapes."
+nbSvg nakayaDiagram(), "The Nakaya diagram, redrawn in outline. Across: colder to the right. Up: more water vapor, counted from the amount at which ice neither grows nor shrinks. Thin plates near −2 °C, columns and needles near −5 °C, plates and branching stars near −15 °C, columns and plates again in deep cold. More vapor means more elaborate shapes."
 
 nbHowMade """
 The bands and the names follow the diagram as Libbrecht redraws it in *The physics of snow crystals* (2005, figure
 2) and in *Snow Crystals* (2019): the borders are approximate, as they are there, and the little icons are ours. The
-dashed curve is not copied: it is the difference between two textbook formulas for the pressure of saturated vapour,
-over water and over ice (Magnus's form), in grams of water a cubic metre:
+dashed curve is not copied: it is the difference between two textbook formulas for the pressure of saturated vapor,
+over water and over ice (Magnus's form), in grams of water a cubic meter:
 """ & codeOf("nakaya.nim", "excessOverWater", "nakayaDiagram") & """
 
 **References**: U. Nakaya, *Snow Crystals: Natural and Artificial*, 1954 (not read: known through Libbrecht).
@@ -210,7 +210,7 @@ Quantifying the Nakaya Diagram*, 2023.
 nbNote("""
 Nakaya called a snow crystal *a letter sent from the sky*: its shape says what weather it fell through. That is also
 the usual answer to two famous puzzles, why the arms of one crystal are alike and why no two crystals are. The six arms of one crystal are alike because they are a fraction of a
-millimetre apart and meet the same air at the same time; two crystals differ because no two take the same path
+millimeter apart and meet the same air at the same time; two crystals differ because no two take the same path
 through a cloud. No model below proves it, but the last figure lets you change the air and watch the shape follow.
 """, nkReference, "A letter from the sky")
 
@@ -218,22 +218,22 @@ nbText: """
 ## Why a crystal grows branches
 
 A flat side of a crystal should stay flat: ice likes flat sides. What breaks it is the air. A growing crystal takes
-vapour out of the air next to it, faster than new vapour arrives, so it sits in a bubble of air that it has dried.
-A corner sticks out of that bubble a little more than the middle of a side, finds more vapour, and grows faster.
+vapor out of the air next to it, faster than new vapor arrives, so it sits in a bubble of air that it has dried.
+A corner sticks out of that bubble a little more than the middle of a side, finds more vapor, and grows faster.
 Now it sticks out more. The same thing then happens to the sides of the new arm, and gives side branches. For a
 flat front of any growing solid this runaway was worked out by William Mullins and Robert Sekerka in the 1960s, and
 has their names.
 
-You can see the bubble. This is a crystal of the last model of the post, with the vapour left in the air drawn too.
+You can see the bubble. This is a crystal of the last model of the post, with the vapor left in the air drawn too.
 The code below is `gallery`, which later draws several stored crystals side by side. This picture has one crystal, so it
 calls `storedDrawing` itself, with `air = true`:
 """ & codeOf("", "gallery")
 
-nbSvg frame(storedDrawing(crystal("dendrite"), air = true), "A crystal and the vapour around it"), "A branching crystal and its air. The air is darkest where the least vapour is left: between the arms, where the crystal has eaten it. The tips reach into lighter air, which is why they keep winning."
+nbSvg frame(storedDrawing(crystal("dendrite"), air = true), "A crystal and the vapor around it"), "A branching crystal and its air. The air is darkest where the least vapor is left: between the arms, where the crystal has eaten it. The tips reach into lighter air, which is why they keep winning."
 
 nbHowMade """
-The crystal is `dendrite` of the recipes below, grown by `grow.nim`, which kept a sixth of its ice and of the vapour
-around it. The vapour is cut into four levels between none and what the air started with, and each level is drawn
+The crystal is `dendrite` of the recipes below, grown by `grow.nim`, which kept a sixth of its ice and of the vapor
+around it. The vapor is cut into four levels between none and what the air started with, and each level is drawn
 as dashes of its own shade:
 """ & codeOf("picture.nim", "storedDrawing") & """
 
@@ -247,24 +247,24 @@ nbText: """
 All four models live on a floor of hexagonal tiles, because ice has six directions. An array has rows and columns,
 not hexagons. So the floor is kept in an ordinary square array, and the hexagons are only a way to look at it: draw
 each row half a tile to the right of the one above, and let every tile take the shape of a hexagon. Nothing in the
-array changes. Here are the same 25 tiles both ways, with the middle one dark and its six neighbours pale:
+array changes. Here are the same 25 tiles both ways, with the middle one dark and its six neighbors pale:
 """ & codeOf("", "twoFloors")
 
 nbSvg twoFloors(), "Above, the array. Each tile says its row and its column. Below, the same tiles with every row pushed half a tile further right than the one above. The dark tile touches six tiles on the floor. In the array those six are the two beside it, the one over it, the one under it, and two of the four at its corners: over it to the right, under it to the left."
 
 nbText: """
-In the array the six neighbours look lopsided: two corners count and two do not. On the floor they are a ring.
+In the array the six neighbors look lopsided: two corners count and two do not. On the floor they are a ring.
 The next figure moves between the two, and lets you choose the tile:
 """
 
-nbInteractive("floor", floorSvg([("", neighbourTiles(2, 0, 0))], 44, 2, "A floor of 25 tiles, the middle one chosen"), "Press a tile to see its six neighbours, and the button to slide the rows back into a square array, or out again into hexagons. **From here on, every picture of a floor in this page has that button**: a crystal seen as the array looks stretched along one diagonal, and it is the same crystal, tile for tile.")
+nbInteractive("floor", floorSvg([("", neighborTiles(2, 0, 0))], 44, 2, "A floor of 25 tiles, the middle one chosen"), "Press a tile to see its six neighbors, and the button to slide the rows back into a square array, or out again into hexagons. **From here on, every picture of a floor in this page has that button**: a crystal seen as the array looks stretched along one diagonal, and it is the same crystal, tile for tile.")
 
 nbHowMade """
 Both drawings are made by `floors.nim`. A tile is drawn at a place that depends on one number, `lean`: at 0 the
 tiles stand as rows and columns, at 1 every row is half a tile to the right of the one above and a little closer
 to it. The shape of a tile has six corners in both: a square counts the middles of its top and bottom sides, and
 they rise to a point as the floor leans.
-""" & codeOf("floors.nim", "centre", "corners", "neighbourTiles") & """
+""" & codeOf("floors.nim", "center", "corners", "neighborTiles") & """
 
 The button moves `lean` from 1 to 0 in two thirds of a second, and every tile follows. A big crystal is not moved
 tile by tile: its whole drawing is leaned at once, which gives the same places. The code is in `app.nim`, compiled
@@ -273,40 +273,40 @@ with `nim js`:
 
 **References**: the way to keep hexagons in a square array is usually called *axial coordinates*; Amit Patel's
 [*Hexagonal grids*](https://www.redblobgames.com/grids/hexagons/) is the guide most people learn it from (not read
-for this post: the six neighbours here were worked out from the drawing above).
+for this post: the six neighbors here were worked out from the drawing above).
 """
 
 nbText: """
-In code, the six neighbours are six moves of the whole array:
-""" & codeOf("hexgrid.nim", "around", "neighbours", "tilesFromMiddle") & """
+In code, the six neighbors are six moves of the whole array:
+""" & codeOf("hexgrid.nim", "around", "neighbors", "tilesFromMiddle") & """
 
-`roll` moves the whole floor one tile over. Four neighbours take one roll each, and the two at the corners take two, one
+`roll` moves the whole floor one tile over. Four neighbors take one roll each, and the two at the corners take two, one
 along the rows and one along the columns. So eight rolls and five additions give every tile the sum of its
-neighbours at once. A tile at the edge gets neighbours from the other side, because `roll` goes around: the
+neighbors at once. A tile at the edge gets neighbors from the other side, because `roll` goes around: the
 big crystals of this page stop growing before they reach the edge. All four models below use this sum.
 
 ## Model one: Packard's rule
 
 In 1984 Norman Packard, then at the Institute for Advanced Study, proposed the simplest thing that could grow a
-snowflake. Ice never melts. A tile of air looks at how many of its six neighbours are ice, and a rule says for
-which counts it freezes. Stephen Wolfram put the rule *freeze with exactly one icy neighbour* in *Scientific
+snowflake. Ice never melts. A tile of air looks at how many of its six neighbors are ice, and a rule says for
+which counts it freezes. Stephen Wolfram put the rule *freeze with exactly one icy neighbor* in *Scientific
 American* that year and later in *A New Kind of Science*, which is how most people met it.
 
 There are six counts, so a rule is six yes or no answers, and there are 64 rules. With narry a rule is an array
-of seven bools, one for each count from 0 to 6 (with no icy neighbour a tile never freezes), and a step is to look up every tile's count in it:
+of seven bools, one for each count from 0 to 6 (with no icy neighbor a tile never freezes), and a step is to look up every tile's count in it:
 """ & codeOf("packard.nim", "Rule", "freezes", "grow") & """
 
-`freezes(r)[neighbours(ice)]` is the whole model: an array of positions between the brackets picks from the table,
+`freezes(r)[neighbors(ice)]` is the whole model: an array of positions between the brackets picks from the table,
 and the answer has the shape of the positions. Six rules, each from one tile:
 """ & codeOf("", "packardRules")
 
-nbSvg packardRules(), "Six of the 64 rules, each named by the counts of icy neighbours that make a tile freeze. *With 1* is the famous one. With 1 or 2 the crystal is a solid hexagon. Rules 1 or 3 and 1, 3 or 5 give the same crystal from one tile, which Gravner and Griffeath proved."
+nbSvg packardRules(), "Six of the 64 rules, each named by the counts of icy neighbors that make a tile freeze. *With 1* is the famous one. With 1 or 2 the crystal is a solid hexagon. Rules 1 or 3 and 1, 3 or 5 give the same crystal from one tile, which Gravner and Griffeath proved."
 
 nbText: """
 Pick a rule yourself. The six buttons are the six counts:
 """
 
-nbInteractive("rule", frame(iceDrawing(packard.grown(rule([1]), 44)), "A crystal of Packard's rule"), "Press a number to make a tile freeze, or not, when it has that many icy neighbours, and the crystal starts again from one tile. The same narry code as above, compiled to JavaScript, runs in your browser.")
+nbInteractive("rule", frame(iceDrawing(packard.grown(rule([1]), 44)), "A crystal of Packard's rule"), "Press a number to make a tile freeze, or not, when it has that many icy neighbors, and the crystal starts again from one tile. The same narry code as above, compiled to JavaScript, runs in your browser.")
 
 nbHowMade """
 The figure is a small program, `app.nim`, compiled with `nim js` when the page is built. It calls `grow` of
@@ -333,7 +333,7 @@ the middle as it took steps, as the paper says, or the page does not build.
 
 ## Model two: particles that stick
 
-Packard's rule knows nothing about vapour. The opposite extreme is from 1981, when Thomas Witten and Leonard
+Packard's rule knows nothing about vapor. The opposite extreme is from 1981, when Thomas Witten and Leonard
 Sander described *diffusion-limited aggregation*: let a particle wander at random until it touches the crystal,
 freeze it there, send the next. A wandering particle is far more likely to hit a tip than to find its way down
 between two arms, which is the runaway of the section *Why a crystal grows branches*, with nothing else.
@@ -369,8 +369,8 @@ Clifford Reiter, a mathematician at Lafayette College, published *A local cellul
 in 2005. An earlier post of this site, [Growing a snowflake on a Playdate](../a-snowflake-with-a-crank/), grows its crystal with this model. A tile now holds an amount of water, a real number, and is ice once it holds 1 or more.
 
 A tile is *receptive* if it is ice or touches ice. Each step has two halves. The water of the receptive tiles
-stays where it is and gets a constant `gamma` on top: vapour arriving from above the floor. The water of all the
-other tiles spreads: each tile moves towards the average of its neighbours. Far away, the air is kept at a level
+stays where it is and gets a constant `gamma` on top: vapor arriving from above the floor. The water of all the
+other tiles spreads: each tile moves towards the average of its neighbors. Far away, the air is kept at a level
 `beta`. As formulas, with *s* the water of a tile, split in what stays (*v*) and what moves (*u*):
 """
 
@@ -380,7 +380,7 @@ v' &= v + \gamma \\
 u' &= u + \frac{\alpha}{2}\,(\bar{u} - u) \\
 s' &= u' + v'
 \end{aligned}
-""", "One step of Reiter's model. On a receptive tile *v* is *s* and *u* is 0; elsewhere the other way round, and nothing is added to *v*. *ū* is the mean of *u* on the six neighbours, and a dash marks the value after the step. A tile is ice when *s* is 1 or more.")
+""", "One step of Reiter's model. On a receptive tile *v* is *s* and *u* is 0; elsewhere the other way round, and nothing is added to *v*. *ū* is the mean of *u* on the six neighbors, and a dash marks the value after the step. A tile is ice when *s* is 1 or more.")
 
 nbText: """
 That is all. *α* says how fast the water spreads, and is 1 for every crystal here. In the code, `if r.sigma > 0` and the
@@ -417,7 +417,7 @@ nbSvg firstSteps(), "Every tile shows its water. Dark is ice: 1 or more. Pale ar
 
 nbText: &"""
 At the first step the six tiles around the ice are receptive. Each keeps its water, gets a little from outside
-the plane (γ), and receives a twelfth of the water of each neighbour in free air (a tile of air gives away half of its water, shared among six). So they fill, all six
+the plane (γ), and receives a twelfth of the water of each neighbor in free air (a tile of air gives away half of its water, shared among six). So they fill, all six
 by the same amount, and at step {firstRing} all six pass 1 together and freeze. Then the twelve tiles around them
 are receptive, and it starts again. Without anything else, the model is perfectly even: the six directions always
 hold the same numbers, and the crystal has the same six sides for ever.
@@ -435,12 +435,12 @@ The same small floor {later} steps after the start, without noise and with σ = 
 nbSvg withNoise(), "Above, without noise: the numbers are the same in the six directions, and the tiles of a ring freeze together. Below, with noise: every tile of air is a little luckier or unluckier than its twins, so some tiles of a ring freeze before the others. The crystal is no longer the same on its six sides."
 
 nbText: """
-A tile that freezes early is not a small difference that stays small. It makes its own neighbours receptive
+A tile that freezes early is not a small difference that stays small. It makes its own neighbors receptive
 early, they take water from the air around them, and the air beside its slower twins has less left. So a lucky
 tile grows into a longer arm. Try it: let it play, or go a step at a time, with more or less noise and with other coins.
 """
 
-nbInteractive("small", floorSvg([("", waterTiles(after(0)))], 36, 4, "A small floor of Reiter's model at the start"), "**Reiter's model at work.** Press *play*, and at each step every tile of free air keeps half of its water and gives the other half to its six neighbours, a twelfth of the whole to each. The pale tiles beside the ice only receive, so they fill up, and freeze at 1. Choose the noise, and toss other coins to see another crystal with the same noise. The same narry code as above runs in your browser.")
+nbInteractive("small", floorSvg([("", waterTiles(after(0)))], 36, 4, "A small floor of Reiter's model at the start"), "**Reiter's model at work.** Press *play*, and at each step every tile of free air keeps half of its water and gives the other half to its six neighbors, a twelfth of the whole to each. The pale tiles beside the ice only receive, so they fill up, and freeze at 1. Choose the noise, and toss other coins to see another crystal with the same noise. The same narry code as above runs in your browser.")
 
 nbText: """
 On a big floor the same thing happens to whole arms. Six crystals with the numbers of the first picture of this
@@ -459,7 +459,7 @@ of Reiter's model. The coins are narry's `randomSample`, NumPy's old generator, 
 page shows the same noisy crystals every time it is built.
 
 **References**: the noise is step (iv) of J. Gravner and D. Griffeath, *Modeling snow crystal growth II*, Physica D
-237, 2008: the vapour of every site becomes (1 + σ) or (1 − σ) times what it was, each with probability one half.
+237, 2008: the vapor of every site becomes (1 + σ) or (1 − σ) times what it was, each with probability one half.
 """
 
 nbText: &"""
@@ -476,7 +476,7 @@ The text has no other part in it than to choose these {2 * kinds} numbers:
 """ & codeOf("../narry_0_1/flake.nim", "weatherOf")
 
 nbInteractive("weather", weatherDrawing(grown("narry"), "The crystal of the text narry, over the twelve rings of its weather, and the numbers of each"), &"""
-**The weather of a text.** Each ring is one kind of weather, and its colour is stronger when the air is damper. The crystal meets it when its tips are in that ring, which has a yellow outline while the crystal grows. Under the crystal are the {2 * kinds} numbers, from the middle ring to the outermost. *Change one letter* takes the next letter of the alphabet for the last one.
+**The weather of a text.** Each ring is one kind of weather, and its color is stronger when the air is damper. The crystal meets it when its tips are in that ring, which has a yellow outline while the crystal grows. Under the crystal are the {2 * kinds} numbers, from the middle ring to the outermost. *Change one letter* takes the next letter of the alphabet for the last one.
 """)
 
 nbText: """
@@ -505,21 +505,21 @@ anybody can measure in a cloud.
 The two authors of the theorem above then wrote the model that set the standard, in 2008. They call its crystals
 *snowfakes*. David Griffeath kept a website of cellular automata, the Primordial Soup Kitchen, where the snowfakes have a page.
 
-A tile now holds three things: vapour in the air, a thin film of almost-liquid water on the crystal's surface, and
+A tile now holds three things: vapor in the air, a thin film of almost-liquid water on the crystal's surface, and
 ice. Nothing is created: the total mass is the same after every step. A step has four parts, each a few `where`s:
 
-1. **Diffusion.** Vapour spreads among the tiles of air, and bounces off the crystal.
-2. **Freezing.** At a tile on the crystal's edge, a share `kappa` of the vapour turns straight to ice, and the
+1. **Diffusion.** Vapor spreads among the tiles of air, and bounces off the crystal.
+2. **Freezing.** At a tile on the crystal's edge, a share `kappa` of the vapor turns straight to ice, and the
    rest joins the film.
 3. **Attachment.** An edge tile becomes part of the crystal when its film is thick enough. How thick depends on
-   how many neighbours are already crystal: a tile with four or more always joins, a tile in a hollow (three) needs
+   how many neighbors are already crystal: a tile with four or more always joins, a tile in a hollow (three) needs
    a film of 1, or only `alpha` if the air nearby is drier than `theta`, and a tile at a tip or on a flat side (one
    or two) needs `beta`. In these recipes `beta` is above 1, so hollows fill first, and this is where flat sides come from: a dent in a side
    fills more easily than a new layer starts on top of it.
-4. **Melting.** A little film and ice turn back to vapour, in shares `mu` and `gamma`.
+4. **Melting.** A little film and ice turn back to vapor, in shares `mu` and `gamma`.
 
-With `rho`, the vapour the air starts with, that makes seven numbers. Three of the four parts as formulas, for the
-vapour *d*, the film *b* and the ice *c* of a tile (attachment is the list of cases above):
+With `rho`, the vapor the air starts with, that makes seven numbers. Three of the four parts as formulas, for the
+vapor *d*, the film *b* and the ice *c* of a tile (attachment is the list of cases above):
 """
 
 nbMath(r"""
@@ -532,18 +532,18 @@ b' &= (1-\mu)\,b \\
 c' &= (1-\gamma)\,c \\
 d' &= d + \mu\,b + \gamma\,c
 \end{aligned}
-""", "Top: diffusion, where a neighbour that is crystal counts as the tile's own *d*. Middle: freezing. Bottom: melting. The last two happen only on the crystal's edge. No group makes mass. Diffusion moves vapour from tile to tile, so the sum over the whole floor stays. The other two move mass between the *d*, *b* and *c* of one tile: add their right-hand sides and the total is what it was.")
+""", "Top: diffusion, where a neighbor that is crystal counts as the tile's own *d*. Middle: freezing. Bottom: melting. The last two happen only on the crystal's edge. No group makes mass. Diffusion moves vapor from tile to tile, so the sum over the whole floor stays. The other two move mass between the *d*, *b* and *c* of one tile: add their right-hand sides and the total is what it was.")
 
 nbText: """
 The whole step in narry. A `Snowfake` holds the floor as four arrays: `attached` (which tiles are crystal), `film`,
-`ice` and `vapour`.
+`ice` and `vapor`.
 """ & codeOf("gravner_griffeath.nim", "Numbers", "grow") & """
 
 The paper's appendix gives the numbers of every crystal in its figures. `grow.nim` grew eleven of them on a floor
 of 301 by 301 tiles and kept them; the page draws them. First, what attachment can do:
 """ & codeOf("recipes.nim", "allRecipes")
 
-nbSvg gallery(["dendrite", "star", "plate_ends", "dendrite_ends", "ribs", "primitive"], 2, "Six crystals of Gravner and Griffeath's model"), "Six recipes from the paper. Paler ice is thicker. Ridges along the arms, plates at the ends of branches, branches on the corners of a plate, ribs: the kinds of detail that Bentley photographed. The last one, *one threshold only*, has every number at 0 but the vapour and `beta`."
+nbSvg gallery(["dendrite", "star", "plate_ends", "dendrite_ends", "ribs", "primitive"], 2, "Six crystals of Gravner and Griffeath's model"), "Six recipes from the paper. Paler ice is thicker. Ridges along the arms, plates at the ends of branches, branches on the corners of a plate, ribs: the kinds of detail that Bentley photographed. The last one, *one threshold only*, has every number at 0 but the vapor and `beta`."
 
 nbHowMade """
 `grow.nim` grows each recipe until the crystal is two thirds of the way to the edge of the floor, checks at the end
@@ -557,20 +557,20 @@ crystals are 400 to 600 tiles across and ours 200, so ours stop earlier in the s
 """
 
 nbText: """
-Then the weather. Here only `rho` changes, the vapour in the air, and then only `mu`, the melting:
+Then the weather. Here only `rho` changes, the vapor in the air, and then only `mu`, the melting:
 """
 
-nbSvg gallery(["vapour_40", "vapour_45", "vapour_50", "melting_04", "melting_09"], 3, "Crystals with more vapour, and with more melting"), "Top row: the same recipe with more and more vapour, from a plate with sectors to a star that branches. The Nakaya diagram goes the same way from bottom to top: more vapour, more elaborate shapes. Bottom row: the same recipe with little and with much melting."
+nbSvg gallery(["vapor_40", "vapor_45", "vapor_50", "melting_04", "melting_09"], 3, "Crystals with more vapor, and with more melting"), "Top row: the same recipe with more and more vapor, from a plate with sectors to a star that branches. The Nakaya diagram goes the same way from bottom to top: more vapor, more elaborate shapes. Bottom row: the same recipe with little and with much melting."
 
 nbText: """
 And one to play with. It is the same procedure `grow` as above, on a small floor so that a phone keeps up:
 """
 
-nbInteractive("grow", frame(storedDrawing(crystal("dendrite"), air = true), "A crystal of Gravner and Griffeath's model"), "The arrows change the recipe, and − and + take vapour out of the air or put more in; the crystal starts again. Under it: the steps so far, the tiles of crystal, and whether all the mass is still there.")
+nbInteractive("grow", frame(storedDrawing(crystal("dendrite"), air = true), "A crystal of Gravner and Griffeath's model"), "The arrows change the recipe, and − and + take vapor out of the air or put more in; the crystal starts again. Under it: the steps so far, the tiles of crystal, and whether all the mass is still there.")
 
 nbHowMade """
 The same `app.nim` as the figure of Packard's rule. It keeps a `Snowfake` on a floor of 97 by 97 tiles, calls `grow` a few
-times for each frame, and paints the ice by how much there is and the air by how much vapour is left, with the
+times for each frame, and paints the ice by how much there is and the air by how much vapor is left, with the
 `paint` of that figure:
 """ & codeOf("app.nim", "GrowFigure", "growFigure") & """
 
@@ -585,10 +585,10 @@ What `grow.nim` wrote about the eleven:
 
 The last column deserves a word. The model is perfectly symmetric, and the *shape* of every crystal is: the same
 tiles are crystal after a sixth of a turn, exactly. But the *masses* of a tile and its turned twin differ in their
-last digits, because `around` adds the six neighbours in a fixed order, and a sum of floats depends on the order.
+last digits, because `around` adds the six neighbors in a fixed order, and a sum of floats depends on the order.
 The twin sees the same six numbers in another order. A difference of a few parts in a million billion never grew
 into a different shape in these runs, but nothing promises that. Real crystals are a little lopsided too, and the
-paper has an optional random nudge of the vapour to imitate it; here rounding plays that part, far more quietly.
+paper has an optional random nudge of the vapor to imitate it; here rounding plays that part, far more quietly.
 (The section *What noise does*, above, tries that nudge on Reiter's model.)
 
 ## What came after
@@ -601,7 +601,7 @@ the field. The table has the four models of this post and four that came after t
 | Packard's rule | 1984 | hexagons, ice or air | six corners from a rule of one line | any physics |
 | Sticking particles (Witten and Sander) | 1981 | any | branches from wandering alone | flat sides, symmetry |
 | Reiter | 2005 | hexagons, water | both at once, three numbers | water is not conserved |
-| Gravner and Griffeath II | 2008 | hexagons, vapour, film, ice | mass is conserved, a surface that prefers notches | flat: no thickness; seven numbers with no units |
+| Gravner and Griffeath II | 2008 | hexagons, vapor, film, ice | mass is conserved, a surface that prefers notches | flat: no thickness; seven numbers with no units |
 | Gravner and Griffeath III | 2009 | hexagonal prisms, three dimensions | plates and columns, ridges and hollows | slow; numbers still not measured |
 | Kelly and Boyer | 2014 | three dimensions | rules derived from the physics of attachment | still fitted by eye |
 | Barrett, Garcke and Nürnberg | 2012 | no grid: a moving surface | the equations of diffusion solved directly | very slow; flat sides are hard |
@@ -660,7 +660,7 @@ The people of the models, since a field is its people:
   and that backend does not write in place.
 - **Not checked**: our crystals against the papers' pictures, tile by tile. Reiter's and Gravner and Griffeath's are
   bigger than ours and neither paper prints numbers to compare, so the likeness is by eye. Gravner and Griffeath's
-  model has an optional random nudge of the vapour, which we left out of their model. Reiter's has it here, in
+  model has an optional random nudge of the vapor, which we left out of their model. Reiter's has it here, in
   the section on noise, as our own addition: no paper has those crystals to compare with.
 - **Not read**: Packard's own paper, Witten and Sander's, Mullins and Sekerka's, Nakaya's book and Demange's
   article. What is said of them comes from the sources that were read, named beside each.
@@ -669,7 +669,7 @@ The people of the models, since a field is its people:
 
 ## What this taught narry
 
-**A table looked up with an array is a whole model.** `freezes(r)[neighbours(ice)]` was the pleasant surprise: the
+**A table looked up with an array is a whole model.** `freezes(r)[neighbors(ice)]` was the pleasant surprise: the
 model needed no function of its own. The brackets took the whole floor of counts, an array of two axes, and gave back a
 floor of answers, on the three targets and on the recording backend. Nothing to change.
 
@@ -684,7 +684,7 @@ model on {tiles} tiles takes {wholeNumber(micro("c", "step"))} microseconds (on 
 step costs what {wholeNumber(micro("c", "step") / micro("c", "add"))} additions cost. Each is fast; a loop written by hand
 could do it in a few passes over the floor (we did not write one). `oneLoop()`, which on Nimony turns a formula of arrays into one loop, cannot
 join them, because `roll` and `where` are not elementwise
-arithmetic. Filed: the side quest *Neighbours in one walk*, below.
+arithmetic. Filed: the side quest *Neighbors in one walk*, below.
 
 **JavaScript had become six times slower, and a side quest found it.** The same step took
 {micro("js", "step") / 1000:.1f} milliseconds on Node, {wholeNumber(micro("js", "step") / micro("c", "step"))} times C, where
@@ -714,10 +714,10 @@ being strict about what we wrote. Nothing to add.
 Next side quests, added to the roadmap as planned:
 
 - **Snow in three dimensions.** Gravner and Griffeath's third paper adds thickness: plates, columns, hollow
-  prisms. Three axes, a sum of eight neighbours (six around, one above and one below), and the first real picture of an array with depth.
-- **A crystal that falls.** Change the vapour and the melting while one crystal grows, as a path through a cloud
+  prisms. Three axes, a sum of eight neighbors (six around, one above and one below), and the first real picture of an array with depth.
+- **A crystal that falls.** Change the vapor and the melting while one crystal grows, as a path through a cloud
   would, and test Nakaya's sentence: do six arms stay alike, and do two paths give two crystals?
-- **Neighbours in one walk.** The sum of the neighbours as rolls, as slices of a padded array, and as one
+- **Neighbors in one walk.** The sum of the neighbors as rolls, as slices of a padded array, and as one
   request, an operation that each backend of narry has to supply: what each way costs on the three targets, and whether
   a request for it would earn its place.
 

@@ -1,5 +1,5 @@
 // The landscape of the post "Drawing with distances": one function that says how far a point is from everything there is, `land`,
-// and a ray that walks by it. Written for the post, from what is common knowledge of this craft. Lengths are in metres, y is up,
+// and a ray that walks by it. Written for the post, from what is common knowledge of this craft. Lengths are in meters, y is up,
 // and the snowman stands at the origin.
 struct Frame {
   size: vec2f,      // the picture's width and height, in pixels
@@ -93,8 +93,8 @@ fn roof(q: vec3f) -> f32 {
   return min(slab, box(q - vec3f(1.2, 3.4, 0.5), vec3f(0.22, 0.7, 0.22)));
 }
 
-// One tree in every square of 6 by 6 metres. The tree of this square is measured, and the others are at least as far as the
-// border of the square and 0.7 metres more, because no tree comes nearer than that to its border.
+// One tree in every square of 6 by 6 meters. The tree of this square is measured, and the others are at least as far as the
+// border of the square and 0.7 meters more, because no tree comes nearer than that to its border.
 // Two numbers: the tree of this square, and how far any other is at least.
 fn trees(p: vec3f) -> vec2f {
   let square = floor(p.xz / 6.0 + 0.5);
@@ -175,7 +175,7 @@ fn openness(p: vec3f, n: vec3f) -> f32 {
   return clamp(0.25 + 0.4 * near + 0.45 * more, 0.0, 1.0);
 }
 
-// ---- light and colour
+// ---- light and color
 
 fn sunWay() -> vec3f {
   let up = radians(frame.sun);
@@ -188,7 +188,7 @@ fn sunLight() -> vec3f {
 }
 fn moonLight() -> vec3f { return (1.0 - smoothstep(-8.0, -1.0, frame.sun)) * vec3f(0.13, 0.17, 0.27); }
 
-// `lamps` is 1 to see the sun, the moon and the stars too, and 0 for the colour of the air.
+// `lamps` is 1 to see the sun, the moon and the stars too, and 0 for the color of the air.
 fn sky(way: vec3f, lamps: f32) -> vec3f {
   let up = max(way.y, 0.0);
   let night = mix(vec3f(0.045, 0.06, 0.12), vec3f(0.008, 0.014, 0.045), sqrt(up));
@@ -212,7 +212,7 @@ fn sky(way: vec3f, lamps: f32) -> vec3f {
   return c;
 }
 
-// What stands at p, by asking each thing again: the nearest one gives its colour. The fourth number is light of its own.
+// What stands at p, by asking each thing again: the nearest one gives its color. The fourth number is light of its own.
 fn stuff(p: vec3f, n: vec3f) -> vec4f {
   let q = atCabin(p);
   let snow = vec4f(0.86, 0.89, 0.94, 0.0);
@@ -236,7 +236,7 @@ fn stuff(p: vec3f, n: vec3f) -> vec4f {
   return c;
 }
 
-// The light that comes from a point p that a ray met, `gone` metres away.
+// The light that comes from a point p that a ray met, `gone` meters away.
 fn lit(p: vec3f, way: vec3f, gone: f32, layer: f32) -> vec3f {
   let n = facing(p, 0.0006 * gone + 0.001);
   if (layer == 3.0) { return 0.5 + 0.5 * n; }
@@ -244,7 +244,7 @@ fn lit(p: vec3f, way: vec3f, gone: f32, layer: f32) -> vec3f {
   if (layer >= 6.0) { c = stuff(p, n); }
   let bySun = frame.sun > -2.0;
   var lamp = select(moonWay, sunWay(), bySun);
-  if (layer < 6.0) { lamp = vec3f(-0.55, 0.55, -0.63); }      // the grey stages have a lamp of their own, behind the eye
+  if (layer < 6.0) { lamp = vec3f(-0.55, 0.55, -0.63); }      // the gray stages have a lamp of their own, behind the eye
   let strong = select(moonLight(), sunLight(), bySun);
   var direct = max(dot(n, lamp), 0.0);
   if (layer >= 5.0 && direct > 0.0) { direct *= shadow(p + 0.02 * n, lamp); }
@@ -258,7 +258,7 @@ fn lit(p: vec3f, way: vec3f, gone: f32, layer: f32) -> vec3f {
   return c.rgb * light + c.a * (0.15 + dark) * vec3f(1.5, 0.85, 0.32);
 }
 
-// Far things fade into the colour of the sky behind them.
+// Far things fade into the color of the sky behind them.
 fn air(c: vec3f, way: vec3f, gone: f32) -> vec3f {
   let left = exp(-pow(gone / 190.0, 1.5));
   return mix(sky(normalize(vec3f(way.x, max(way.y, 0.0) * 0.3 + 0.02, way.z)), 0.0), c, left);

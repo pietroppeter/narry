@@ -1,7 +1,7 @@
-// The painter: colours for what the kernel saw. A picture that is older than the view is moved and stretched to where it belongs.
+// The painter: colors for what the kernel saw. A picture that is older than the view is moved and stretched to where it belongs.
 struct Sheet {
   canvas: vec2f, seen: vec2f,          // pixels of the canvas and of the picture
-  shift: vec2f, ratio: f32, colours: f32,
+  shift: vec2f, ratio: f32, colors: f32,
 }
 @group(0) @binding(0) var<uniform> sheet: Sheet;
 @group(0) @binding(1) var<storage, read> seen: array<vec4f>;
@@ -11,11 +11,11 @@ fn corner(@builtin(vertex_index) i: u32) -> @builtin(position) vec4f {
   return vec4f(f32(i & 1u) * 4.0 - 1.0, f32(i >> 1u) * 4.0 - 1.0, 0.0, 1.0);
 }
 
-// The palettes: four colours in a ring for the bands, and one for the points that stay.
+// The palettes: four colors in a ring for the bands, and one for the points that stay.
 const rings = array<vec3f, 15>(RINGS);
 
-fn colour(p: vec4f) -> vec3f {
-  let which = u32(sheet.colours);
+fn color(p: vec4f) -> vec3f {
+  let which = u32(sheet.colors);
   if (p.x < 0.0) { return rings[5u * which + 4u]; }
   let place = fract(BANDS) * 4.0;
   let i = u32(place);
@@ -30,13 +30,13 @@ fn colour(p: vec4f) -> vec3f {
 
 fn at(x: i32, y: i32) -> vec3f {
   let w = i32(sheet.seen.x); let h = i32(sheet.seen.y);
-  return colour(seen[clamp(y, 0, h - 1) * w + clamp(x, 0, w - 1)]);
+  return color(seen[clamp(y, 0, h - 1) * w + clamp(x, 0, w - 1)]);
 }
 
 @fragment
 fn pixel(@builtin(position) place: vec4f) -> @location(0) vec4f {
   let p = (place.xy - 0.5 * sheet.canvas) * sheet.ratio + sheet.shift + 0.5 * sheet.seen;
-  if (any(p < vec2f(0.0)) || any(p > sheet.seen)) { return vec4f(rings[5u * u32(sheet.colours) + 4u], 1.0); }
+  if (any(p < vec2f(0.0)) || any(p > sheet.seen)) { return vec4f(rings[5u * u32(sheet.colors) + 4u], 1.0); }
   if (sheet.ratio == 1.0) { return vec4f(at(i32(floor(p.x)), i32(floor(p.y))), 1.0); }
   let q = p - 0.5;
   let i = vec2i(floor(q));

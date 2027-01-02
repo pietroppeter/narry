@@ -12,13 +12,13 @@ Snow has six corners because the water molecules of ice sit in a lattice of hexa
 
 ## Facts
 
-- Nakaya grew the first snow crystal in a laboratory in 1936. His diagram gives the shape by temperature and vapour: plates near −2 °C, columns and needles near −5, plates and stars near −15, columns and plates in deep cold. More vapour gives more elaborate shapes.
-- The hexagonal floor is a square array where each row is seen half a tile further right. The sum of the six neighbours is eight `roll`s and five additions.
-- **Packard, 1984**: a tile freezes when its number of icy neighbours is in a list, so there are 64 rules. The shares of ice in our crystals are close to the limits proved by Gravner and Griffeath (0.6353 for rule 1, 5/6 for rule 1 or 3).
+- Nakaya grew the first snow crystal in a laboratory in 1936. His diagram gives the shape by temperature and vapor: plates near −2 °C, columns and needles near −5, plates and stars near −15, columns and plates in deep cold. More vapor gives more elaborate shapes.
+- The hexagonal floor is a square array where each row is seen half a tile further right. The sum of the six neighbors is eight `roll`s and five additions.
+- **Packard, 1984**: a tile freezes when its number of icy neighbors is in a list, so there are 64 rules. The shares of ice in our crystals are close to the limits proved by Gravner and Griffeath (0.6353 for rule 1, 5/6 for rule 1 or 3).
 - **Sticking particles, 1981** (Witten and Sander): branches, but no flat sides and no symmetry.
 - **Reiter, 2005**: water spreads in the air; tiles that are ice or touch ice keep theirs and gain `gamma`. Water is not conserved. Noise in the air, our addition, makes the six arms differ.
 - **From a text to a crystal**: the app on the home page and in the post narry 0.1 is Reiter's model with a weather that changes, our addition. The letters become one whole number, a seed; the seed draws twelve kinds of weather (how damp the air is, and the extra water the ice gets); the crystal meets them one after the other as its tips grow.
-- **Gravner and Griffeath, 2008**: vapour, film and ice, seven numbers, mass conserved. Eleven recipes of the paper were grown on 301 by 301 tiles.
+- **Gravner and Griffeath, 2008**: vapor, film and ice, seven numbers, mass conserved. Eleven recipes of the paper were grown on 301 by 301 tiles.
 - Their crystals keep the same shape after a sixth of a turn, but the masses differ by a few parts in a million billion, because a sum of floats depends on its order.
 - A step of the last model on 9,409 tiles cost as much as 111 additions of arrays: 245 microseconds in C.
 - The timing found that narry's loops in JavaScript had become about six times slower (`a + b` from 2.6 to 17 nanoseconds an item), because every new array was copied once more. Fixed the same evening, in pull request 225. The step went from 13.2 to 4.6 milliseconds on Node.

@@ -18,7 +18,7 @@ NAMES = {ast.Add: "+", ast.Sub: "-", ast.Mult: "*", ast.Div: "/", ast.FloorDiv: 
          ast.BitXor: "^", ast.LShift: "<<", ast.RShift: ">>"}
 
 
-def parenthesised(node, lines):
+def parenthesized(node, lines):
     """True when the expression is written between its own parentheses."""
     line = lines[node.lineno - 1]
     before = line[:node.col_offset].rstrip()
@@ -72,9 +72,9 @@ def survey(root):
                     if op != "@":
                         continue
                     parent = parents.get(node)
-                    outside = isinstance(parent, OPERATORS) and not parenthesised(node, lines)
+                    outside = isinstance(parent, OPERATORS) and not parenthesized(node, lines)
                     chain = outside and isinstance(parent, ast.BinOp) and isinstance(parent.op, ast.MatMult)
-                    inside = any(isinstance(side, OPERATORS) and not parenthesised(side, lines)
+                    inside = any(isinstance(side, OPERATORS) and not parenthesized(side, lines)
                                  and not (isinstance(side, ast.BinOp) and isinstance(side.op, ast.MatMult))
                                  for side in (node.left, node.right))
                     if chain and not inside:

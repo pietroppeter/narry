@@ -38,7 +38,7 @@ const browser = "browser"
 
 proc bars(target, what: string): seq[Bar] =
   for i, way in ["pairs", "split", "objects"]:
-    result.add Bar(name: ["pairs", "two buffers", "objects"][i], value: at(target, what & "_" & way), colour: i)
+    result.add Bar(name: ["pairs", "two buffers", "objects"][i], value: at(target, what & "_" & way), color: i)
 
 proc timingTable(): string =
   result = "| | pairs | two buffers | objects |\n|---|--:|--:|--:|\n"
@@ -283,7 +283,7 @@ NumPy is not perfect either: it cannot divide 1e308 + 1e308i by itself. We copy 
 C has a rule that NumPy does not follow. In Annex G of its standard, a number with one infinite part "is regarded
 as an infinity (even if its other part is a NaN)", and an infinity times any number but zero (or nan) must be an
 infinity. So when a product comes out as nan + nan i, C looks at the operands again and repairs
-it; the annex prints the code, some thirty lines more than the textbook's. The Array API standard, which says what functions narry has and their rules, allows both, and says that behaviour is "unlikely to be consistent
+it; the annex prints the code, some thirty lines more than the textbook's. The Array API standard, which says what functions narry has and their rules, allows both, and says that behavior is "unlikely to be consistent
 across implementations". We follow NumPy, which is also the shorter code.
 
 ### Two sides of a line
@@ -312,7 +312,7 @@ One of Nim 2's is only a last digit, in `sqrt(1e308 + 1e308i)`, where Nimony ove
 nbNote("""
 NumPy's own versions of these functions are in one file, `npy_math_complex.c.src`: 18 functions, most of them taken
 from FreeBSD's library, used where the system's C library is missing one or gets a cut wrong. They call only real functions
-(`exp`, `sin`, `hypot` and so on), which narry has on the three targets. So the build step ports that file, licence notice included, instead of
+(`exp`, `sin`, `hypot` and so on), which narry has on the three targets. So the build step ports that file, license notice included, instead of
 writing formulas of its own.
 """, nkReference, "Where to take them from")
 

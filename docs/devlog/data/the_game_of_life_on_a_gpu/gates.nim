@@ -32,7 +32,7 @@ proc put*(b: var Board; pattern: openArray[string]; row, column: int; what: uint
       if x == 'O': b[(row + r) * columns + column + c] = what
 
 proc next*(b: Board): Board =
-  ## A generation. A cell that is born takes the colour that most of its three parents have. The edge of the board stays dead.
+  ## A generation. A cell that is born takes the color that most of its three parents have. The edge of the board stays dead.
   for r in 1 ..< rows - 1:
     for c in 1 ..< columns - 1:
       let i = r * columns + c

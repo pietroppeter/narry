@@ -2,7 +2,7 @@
 ## `lean` says how the floor is seen. At 1 it is the floor of hexagons, each row half a tile to the right of the one
 ## above; at 0 it is the array, rows and columns of squares; between the two it is on its way. The page draws the
 ## floors with this when it is built, and app.nim moves them with the same procedures in the reader's browser.
-## No colours here: classes, and docs/theme.nim has their rules (`.floor`).
+## No colors here: classes, and docs/theme.nim has their rules (`.floor`).
 import std/[math, strutils]
 import narry
 import hexgrid, reiter
@@ -10,7 +10,7 @@ import hexgrid, reiter
 type
   Tile* = object
     row*, col*: int        ## counted from the middle tile of the floor
-    class*: string         ## what the tile is, for its colour
+    class*: string         ## what the tile is, for its color
     words*: string         ## what is written in it
     ghost*: bool           ## a tile that is shown only when the floor is seen as the array
 
@@ -18,7 +18,7 @@ const squash = 1.0 - sqrt(3.0) / 2.0     ## how much lower a row of hexagons is 
 
 func d1(x: float): string = formatFloat(x, ffDecimal, 1)
 
-func centre*(row, col: int; pitch, lean: float): tuple[x, y: float] =
+func center*(row, col: int; pitch, lean: float): tuple[x, y: float] =
   ## Where the middle of a tile is: the column, plus half a tile for every row when the rows lean.
   ((float(col) + lean * float(row) / 2.0) * pitch, float(row) * pitch * (1.0 - lean * squash))
 
@@ -31,7 +31,7 @@ func corners*(pitch, lean: float): string =
     result.add d1(x) & "," & d1(y) & " "
 
 func place*(row, col: int; pitch, lean: float): string =
-  let (x, y) = centre(row, col, pitch, lean)
+  let (x, y) = center(row, col, pitch, lean)
   "translate(" & d1(x) & " " & d1(y) & ")"
 
 func tilesSvg*(tiles: openArray[Tile]; pitch, lean: float): string =
@@ -54,15 +54,15 @@ func floorSvg*(parts: openArray[(string, seq[Tile])]; pitch: float; edge: int; l
     result.add "<g transform=\"translate(170 " & d1(top + 22 + (tall - 30) / 2) & ")\">" & tilesSvg(tiles, pitch, if leans.len > 0: leans[i] else: lean) & "</g>"
   result.add "</svg>"
 
-# ---- a tile and its six neighbours
+# ---- a tile and its six neighbors
 
 func wrapped(x, edge: int): int =
   ## A row or a column that left the floor comes back on the other side, as `roll` does.
   let side = 2 * edge + 1
   ((x + edge) mod side + side) mod side - edge
 
-func neighbourTiles*(edge, row, col: int): seq[Tile] =
-  ## A whole floor, with the tile at (row, col) and its six neighbours marked. A tile says where it is in the array:
+func neighborTiles*(edge, row, col: int): seq[Tile] =
+  ## A whole floor, with the tile at (row, col) and its six neighbors marked. A tile says where it is in the array:
   ## its row and its column, counted from 0 as an array counts.
   const six = [(0, 1), (0, -1), (1, 0), (-1, 0), (1, -1), (-1, 1)]
   for r in -edge .. edge:
@@ -85,7 +85,7 @@ proc waterTiles*(r: Reiter): seq[Tile] {.raises: ArrayError.} =
   let side = 2 * r.edge + 1
   let water = toFloats(r.water.reshape([-1]))
   let frozen = r.ice
-  let touching = toInts(astype(neighbours(frozen) > 0, dtInt64).reshape([-1]))
+  let touching = toInts(astype(neighbors(frozen) > 0, dtInt64).reshape([-1]))
   let far = toInts(r.far.reshape([-1]))
   for i in 0 ..< side * side:
     let class = if water[i] >= 1.0: "tile-ice" elif touching[i] > 0: "tile-near" else: "tile-air"

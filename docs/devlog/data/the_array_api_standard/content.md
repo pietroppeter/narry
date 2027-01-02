@@ -18,7 +18,7 @@ narry takes its list of functions from the Python array API standard, version 20
 - One version a year since 2021.12. The last two added 6 and 4 functions.
 - NumPy first had a separate module (1.22), good for testing and bad for real use. NumPy 2.0 (16 June 2024) became a superset of the standard.
 - scikit-learn since 1.2 (experimental; 97 entries on its main branch) and SciPy since 1.12 accept other libraries' arrays, where the code is not compiled for NumPy's memory.
-- Left out on purpose: `out=`, view or copy, integer mixed with float, accuracy of 22 functions such as `sin`, behaviour on wrong input, a C API. Libraries disagree, a compiler or a GPU cannot do it, or there are too many cases. It has no random numbers.
+- Left out on purpose: `out=`, view or copy, integer mixed with float, accuracy of 22 functions such as `sin`, behavior on wrong input, a C API. Libraries disagree, a compiler or a GPU cannot do it, or there are too many cases. It has no random numbers.
 - Correct rounding is asked only for `+ - * / %`, `sqrt`, `reciprocal`.
 - Functions whose output shape depends on the values (`nonzero`, `unique_values`, boolean indexing) may be missing.
 - For narry: generate the coverage map from the stubs; compare to the last bit only where the standard is exact; make extensions and value-dependent functions optional; no `out=`; DLPack as the bridge to Python; standard names in camelCase.

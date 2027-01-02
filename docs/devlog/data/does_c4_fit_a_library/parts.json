@@ -49,6 +49,6 @@
     {"id": "ci", "name": "Setup and CI", "group": "way", "what": "the pinned tools, and what runs on GitHub", "files": [".github/", "tools/setup.sh", "deps.lock", "nim.cfg", "config.nims", ".gitignore"]},
     {"id": "checks", "name": "Checks of the site and the repository", "group": "way", "what": "links, drift, big files, counts", "files": ["tools/"]},
     {"id": "site", "name": "Site", "group": "way", "what": "blocks, look, living pages, review mode", "files": ["docs/"]},
-    {"id": "licence", "name": "Licence", "group": "way", "what": "whose code this is", "files": ["LICENSE", "NOTICE"]}
+    {"id": "license", "name": "License", "group": "way", "what": "whose code this is", "files": ["LICENSE", "NOTICE"]}
   ]
 }

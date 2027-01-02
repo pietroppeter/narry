@@ -1,7 +1,7 @@
 ## Draws the memory of memory.nim as SVG text: one long street of cells, twelve to a line,
 ## every block where it sits. The cells a question read are framed, and each pointer it
 ## followed is an arc to the block it led to. The same code draws the figure when the page is
-## built and redraws it in the browser (app.nim). It names no colour: its classes are styled
+## built and redraws it in the browser (app.nim). It names no color: its classes are styled
 ## in docs/theme.nim (`.arr`), from the tokens of the look.
 import memory
 

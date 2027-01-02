@@ -123,7 +123,7 @@ proc unary*(op: UnaryOp; a: WatchArray): WatchArray =
 
 The regression does not change. Its rows are put on the backend `watch`, and at the end there is a list: this request, so many calls, so many nanoseconds. It works the same on C and in JavaScript, and it can time any program written with narry.
 
-The picture sorts the requests into groups. The *loss* is the number that a fit makes as small as it can: [how surprised the model is](../a-logistic-regression-like-scikit-learns/) by the classes of the rows, plus a penalty on large coefficients. The *optimiser* is the code that chooses, step by step, which coefficients to try next. In the picture, the loss includes its slope, and outside it are the optimiser, the preparation of the rows and classes, and what lies between the loops.
+The picture sorts the requests into groups. The *loss* is the number that a fit makes as small as it can: [how surprised the model is](../a-logistic-regression-like-scikit-learns/) by the classes of the rows, plus a penalty on large coefficients. The *optimizer* is the code that chooses, step by step, which coefficients to try next. In the picture, the loss includes its slope, and outside it are the optimizer, the preparation of the rows and classes, and what lies between the loops.
 """
 
 proc fitOf(program, which: string): Fit =
@@ -138,7 +138,7 @@ nbSvg(sharesPicture(@[
              fitOf("c_after", "10 64 100"), fitOf("c_after", digits), fitOf("c_after", "10 64 100000")]),
   ("In JavaScript, version 0.1.0", @[fitOf("js_before", digits)]),
   ("In JavaScript, now", @[fitOf("js_after", digits)])]),
-  "**Every bar is one whole fit; its colours are where the time went.** The more rows and classes, the more of it is the matrix product. On a hundred rows much of it is outside the loss, in the optimiser and between the loops.")
+  "**Every bar is one whole fit; its colors are where the time went.** The more rows and classes, the more of it is the matrix product. On a hundred rows much of it is outside the loss, in the optimizer and between the loops.")
 
 nbHowMade """
 1. Each bar is the sum of the requests of one fit, in four groups, over the time of the whole fit. The time that no request accounts for is in the last group.
@@ -265,7 +265,7 @@ nbText: &"""
 ## What else the stopwatch saw
 
 - **The largest of a short row is slow on C.** `max(z, axis = 1)` over rows of ten is {percent(shortMax)} of the digits' fit, though it only compares numbers. The loop is narry's own, so no borrowed code would help. To make it faster is now on the [roadmap](../../roadmap/).
-- **On a hundred rows with two classes, the optimiser and the work between the loops are most of the fit.** The optimiser's arrays have 21 numbers there. [The price of a small array](../the-price-of-a-small-array/) is what one pays there.
+- **On a hundred rows with two classes, the optimizer and the work between the loops are most of the fit.** The optimizer's arrays have 21 numbers there. [The price of a small array](../the-price-of-a-small-array/) is what one pays there.
 - **`float32` and whole numbers in JavaScript** still go through the calls to `plain`. Their products were not measured here.
 
 ## What was checked, and what was not

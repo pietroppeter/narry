@@ -19,11 +19,11 @@ proc main() {.raises: ArrayError.} =
   const edge = 48                       # the floor of the figure to press: 97 tiles a side
   var s = snowfake(recipe("dendrite").n, edge)
   for i in 1 .. 200: s.grow()           # a crystal that has started, so every branch of a step has work
-  var x = s.vapour
+  var x = s.vapor
   let step = seconds(200): s.grow()
-  let six = seconds(200): x = around(s.vapour)
-  let one = seconds(1000): x = roll(s.vapour, 1, 0)
-  let add = seconds(1000): x = s.vapour + s.vapour
+  let six = seconds(200): x = around(s.vapor)
+  let one = seconds(1000): x = roll(s.vapor, 1, 0)
+  let add = seconds(1000): x = s.vapor + s.vapor
   echo "{\"tiles\": ", (2 * edge + 1) * (2 * edge + 1), ", \"step\": ", step * 1e6, ", \"around\": ", six * 1e6, ", \"roll\": ", one * 1e6,
     ", \"add\": ", add * 1e6, "}"
 

@@ -1,4 +1,4 @@
-## Internal: the loops of the arithmetic on two arrays, and of the maths functions of two.
+## Internal: the loops of the arithmetic on two arrays, and of the math functions of two.
 import ../../dtypes, ../../ops, ../../kernels, ../../plain, ../../complexkernels, ../../shapes
 import ../../compat/[failing, single, numbers, rows, wrapping]
 import buffers, loops
@@ -54,15 +54,15 @@ proc arithmetic*(op: BinaryOp; w: var Walk; place: Place; x, y, o: Buffer) {.can
   of dtBool, dtComplex64, dtComplex128: discard
 
 # The others: one procedure per family, so that each stays small. A JavaScript engine does not
-# optimise a function of thousands of lines, and one procedure with every loop of `binary` was ten
+# optimize a function of thousands of lines, and one procedure with every loop of `binary` was ten
 # times slower there than these (the post *The reference CPU backend* measures it).
 
 when not defined(nimony):
   {.push checks: off.}
 
-proc floatMaths*(op: BinaryOp; w: var Walk; x, y, o: Buffer) {.canFail.} =
+proc floatMath*(op: BinaryOp; w: var Walk; x, y, o: Buffer) {.canFail.} =
   floatTrio(x, y, o):
-    perFloatMaths(op):
+    perFloatMath(op):
       pairs(w, xlen, ylen, olen): oput(k, binaryFloat(theOp, xget(i), yget(j)))
 
 proc floatDivision*(op: BinaryOp; w: var Walk; x, y, o: Buffer) {.canFail.} =

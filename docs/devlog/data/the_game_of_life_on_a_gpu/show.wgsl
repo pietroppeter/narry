@@ -3,7 +3,7 @@ struct Frame {
   size: vec2f,      // columns and rows of the board
   canvas: vec2f,    // width and height of the picture, in pixels
   closer: vec4f,    // how many times enlarged, around the middle
-  dead: vec4f,      // the colours
+  dead: vec4f,      // the colors
   trail: vec4f,
   alive: vec4f,
 }

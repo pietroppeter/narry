@@ -300,14 +300,14 @@ def formulas(n):
     a, b, c = (rng.uniform(0.5, 2.0, n) for _ in range(3))
     s, y = rng.uniform(-2.0, 2.0, n), np.sign(rng.uniform(-1.0, 1.0, n))
     t = rng.uniform(0.5, 2.0, n + 20).reshape(-1, 10)
-    centres = rng.uniform(0.5, 2.0, 50).reshape(5, 10)
+    centers = rng.uniform(0.5, 2.0, 50).reshape(5, 10)
     put({
         "a + b * c": lambda: a + b * c,
-        "standardise": lambda: (t - np.mean(t, axis=0)) / np.std(t, axis=0),
+        "standardize": lambda: (t - np.mean(t, axis=0)) / np.std(t, axis=0),
         "softmax": lambda: np.exp(t) / np.sum(np.exp(t), axis=1, keepdims=True),
         "logistic loss": lambda: np.sum(np.logaddexp(0.0, -y * s)) / n,
         "gaussian": lambda: np.exp(-0.5 * np.square((s - 0.1) / 0.7)) / 1.7546,
-        "distances": lambda: np.sqrt(np.sum(np.square(t[:, None, :] - centres), axis=2)),
+        "distances": lambda: np.sqrt(np.sum(np.square(t[:, None, :] - centers), axis=2)),
     }, n)
 
 

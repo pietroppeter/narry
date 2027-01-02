@@ -6,7 +6,7 @@ import tabelline, tabelline/nimib
 import ../blocks
 import narry, narry/draw
 import data/a_picture_in_few_numbers/[pictures, parts, check, app]
-import data/a_picture_in_few_numbers/draw as greysDrawing
+import data/a_picture_in_few_numbers/draw as graysDrawing
 
 nbInit
 nb.usePost()
@@ -52,7 +52,7 @@ outer products, and add them up pixel by pixel. You get this:
 
 nbInteractive("sums", firstPanel(), &"""
 **Move the slider**, and change the picture with the buttons. Under the sum, the last simple picture that was added, with its column on the left and its row on top, and what
-is still missing. In those two, middle grey is zero, lighter is more and darker is less than zero. All of it is computed in your browser by narry, the array library for Nim that this site is about. It draws the pictures too: the bay comes from formulas for the brightness of the sky, the line of the hills, the water and the lighthouse.
+is still missing. In those two, middle gray is zero, lighter is more and darker is less than zero. All of it is computed in your browser by narry, the array library for Nim that this site is about. It draws the pictures too: the bay comes from formulas for the brightness of the sky, the line of the hills, the water and the lighthouse.
 """)
 
 nbHowMade """
@@ -62,8 +62,8 @@ nbHowMade """
 **2. Taking one apart** is a call of `svd`, and adding parts up is a matrix product:
 """ & codeOf("parts.nim", "Parts", "takeApart", "part", "first", "off") & """
 
-**3. The two small pictures** are the last part, made as strong as a grey can be, and the picture less the sum:
-""" & codeOf("draw.nim", "framed", "missingGreys", "partGreys") & """
+**3. The two small pictures** are the last part, made as strong as a gray can be, and the picture less the sum:
+""" & codeOf("draw.nim", "framed", "missingGrays", "partGrays") & """
 
 **4. The pixels** are painted on a canvas by the script, one by one, and as paths of an SVG in the page as it is built.
 
@@ -75,12 +75,12 @@ nbHowMade """
 """
 
 nbNote(&"""
-- **A drawing needs few parts.** Five of {rows} show the bay, and with {bayParts.enough(5.0)} it is within 5 greys of 256.
+- **A drawing needs few parts.** Five of {rows} show the bay, and with {bayParts.enough(5.0)} it is within 5 grays of 256.
 - **A mosaic ends.** After {mosaicParts.enough(0.05)} parts nothing is missing. A plaid takes {plaidParts.enough(0.05)}.
 - **Noise never gets simple.** It takes {noiseParts.enough(5.0)} parts of {rows} to come as close as {bayParts.enough(5.0)} do for the bay.
 - **Simple means alike along rows and columns, and not simple to the eye.** A white bar takes {upright.enough(10.0)} part when it is
   upright, and {turned.enough(10.0)} when it is turned by 45 degrees.
-- **Fewer parts can be better than all of them.** Of a bay under noise, {bestK} parts are closer to the true bay than the noisy picture itself: {g(fromBay(bestK))} greys away, and not {g(noisyOff)}.
+- **Fewer parts can be better than all of them.** Of a bay under noise, {bestK} parts are closer to the true bay than the noisy picture itself: {g(fromBay(bestK))} grays away, and not {g(noisyOff)}.
 """, nkDone, "What was found")
 
 nbText: """
@@ -139,7 +139,7 @@ proc roundsAway(rounds: int): string =
   let x = off(outer(one.column, one.row), truthPart)
   if x < 1e-6: "less than a millionth" else: formatFloat(x, ffDecimal, 4)
 nbText: &"""
-How far that is from the first part that `svd` gives, in greys of 256: after one round {roundsAway(1)}, after two {roundsAway(2)}, after three {roundsAway(3)}, after
+How far that is from the first part that `svd` gives, in grays of 256: after one round {roundsAway(1)}, after two {roundsAway(2)}, after three {roundsAway(3)}, after
 ten {roundsAway(10)}. The second part is the first part of what is then still missing, and so on. (narry's `svd` finds all the parts together, by another way: [How one is found](../qr-eigenvalues-and-singular-values/#how-one-is-found).) That is what the picture *Still missing* is for: each
 move of the slider takes out of it the one simple picture that helps most.
 
@@ -156,9 +156,9 @@ block:
   var list: seq[Panel]
   for (name, p) in [("the bay", bayParts), ("the mosaic", mosaicParts), ("noise", noiseParts)]:
     for k in [1, 5, 14]:
-      list.add Panel(g: greys(p.first(k)), words: name & ", " & $k)
+      list.add Panel(g: grays(p.first(k)), words: name & ", " & $k)
   nbSvg(panels(list, 3, "The bay, the mosaic and noise, each with 1, 5 and 14 parts"), &"""**One part, five, fourteen.** One part of the bay knows only that the sky is light and the hills
-are dark. Five have the sun and the lighthouse. The mosaic is whole after {mosaicParts.enough(0.05)}. Fourteen parts of noise are a grey cloth.""")
+are dark. Five have the sun and the lighthouse. The mosaic is whole after {mosaicParts.enough(0.05)}. Fourteen parts of noise are a gray cloth.""")
 
 nbHowMade """
 Each picture is taken apart once when the page is built, and `first` adds up its first 1, 5 and 14 parts. `panels` puts them side by side:
@@ -170,11 +170,11 @@ Each picture is taken apart once when the page is built, and `first` adds up its
 block:
   proc curve(p: Parts): seq[float] =
     for k in 1 .. rows: result.add p.offAfter(k)
-  nbText: &"The same three after every number of parts, from 1 to {rows}. The height is how far the sum is from the picture, in greys of 256:"
+  nbText: &"The same three after every number of parts, from 1 to {rows}. The height is how far the sum is from the picture, in grays of 256:"
   nbSvg(curves([
-    Curve(name: "noise", colour: 0, off: curve(noiseParts), nameAt: (30.0, 41.0)),
-    Curve(name: "the bay", colour: 1, off: curve(bayParts), nameAt: (8.5, 11.0)),
-    Curve(name: "the mosaic", colour: 2, off: curve(mosaicParts), nameAt: (3.2, 31.0))],
+    Curve(name: "noise", color: 0, off: curve(noiseParts), nameAt: (30.0, 41.0)),
+    Curve(name: "the bay", color: 1, off: curve(bayParts), nameAt: (8.5, 11.0)),
+    Curve(name: "the mosaic", color: 2, off: curve(mosaicParts), nameAt: (3.2, 31.0))],
     "Line chart: how far the sum is from the picture after 1 to 72 parts. The mosaic falls to nothing at 9, the bay is near nothing at 30, noise falls slowly to the end"),
     "**The mosaic ends, the bay fades, noise resists.** The plaid is not drawn: it would be at zero from its second part.")
 
@@ -186,26 +186,26 @@ proc lineOf(name: string; p: Parts; picture: Array): Line =
 let lines = @[lineOf("a plaid", plaidParts, plaid()), lineOf("a mosaic", mosaicParts, mosaic()), lineOf("a drawing", bayParts, bay()),
               lineOf("a noisy drawing", noisyParts, noisyBay()), lineOf("noise", noiseParts, noise())]
 let sizes = tabella(lines):
-  colsLabel {"picture": "picture", "ten": "within 10 greys", "five": "within 5", "one": "within 1", "all": "nothing missing"}
+  colsLabel {"picture": "picture", "ten": "within 10 grays", "five": "within 5", "one": "within 1", "all": "nothing missing"}
   optCssTheme()
 nbTable sizes
 
 nbText: &"""
-How many parts it takes to come that close, out of {rows}. "Greys" are the root of the mean of the squares of what is wrong, on a scale where white is 255. Each picture is compared with itself, so the noisy drawing is compared with its noise in it.
+How many parts it takes to come that close, out of {rows}. "Grays" are the root of the mean of the squares of what is wrong, on a scale where white is 255. Each picture is compared with itself, so the noisy drawing is compared with its noise in it.
 
 **The plaid** is the purest case. A woven cloth *is* a column and a row: each pixel shows the thread that goes down and the one that goes across. Half of one plus half of the other
 is two parts, whatever the pattern of the threads.
 
 **The mosaic** has many tiles and few *different rows* of tiles. A row that comes back costs nothing the second time, only a number in the column that says how much of it.
 
-**The bay** has no two rows alike, but neighbours are similar. The sky needs almost nothing. The late parts are spent on the edge of the sun and on the slopes of the hills.
+**The bay** has no two rows alike, but neighbors are similar. The sky needs almost nothing. The late parts are spent on the edge of the sun and on the slopes of the hills.
 
-**Noise** has no row that says anything about another. Its first part is little more than its average grey. After that each part weighs almost as much as the one before, so there is no good place to stop.
+**Noise** has no row that says anything about another. Its first part is little more than its average gray. After that each part weighs almost as much as the one before, so there is no good place to stop.
 
 ### What it saves
 
 A part costs {side} numbers. The bay in {bayParts.enough(5.0)} parts is {bayParts.enough(5.0) * side} numbers for {pixels} pixels, a third. From {pixels div side + 1} parts on it costs more
-than the pixels, and noise needs {noiseParts.enough(5.0)} parts to come within 5 greys, so for noise nothing is saved. It is also a poor deal in bytes: a pixel fits in one, and
+than the pixels, and noise needs {noiseParts.enough(5.0)} parts to come within 5 grays, so for noise nothing is saved. It is also a poor deal in bytes: a pixel fits in one, and
 a number of a column wants more. Cleve Moler, who wrote the first MATLAB, showed a photograph of Gene Golub, who found out how to compute all this, with 12, 50 and 120 parts of 598. He added that it is "not a particularly
 effective image compression technique", and that his friends in image processing call it "image degradation".
 
@@ -245,12 +245,12 @@ where they are not wanted. You can see them in the bar's five parts, as ghosts t
 It is not the slant alone. It is the slant and the sharp edge together:
 """
 
-nbSvg(panels([Panel(g: greys(slanted), words: "smooth: " & $toInt(matrixRank(slanted)) & " parts"),
-              Panel(g: greys(sharp), words: "sharp: " & $toInt(matrixRank(sharp)) & " parts"),
-              Panel(g: greys(takeApart(sharp).first(3)), words: "sharp, in 3 parts")], 3,
+nbSvg(panels([Panel(g: grays(slanted), words: "smooth: " & $toInt(matrixRank(slanted)) & " parts"),
+              Panel(g: grays(sharp), words: "sharp: " & $toInt(matrixRank(sharp)) & " parts"),
+              Panel(g: grays(takeApart(sharp).first(3)), words: "sharp, in 3 parts")], 3,
              "Slanted waves, smooth and sharp, and the sharp ones in three parts"),
   &"""**The same slanted waves, smooth and sharp.** A smooth wave across the picture needs only three parts, because sin(*a* + *b*) is sin *a* cos *b* + cos *a* sin *b*: two products, and one
-more for the grey they stand on. With sharp edges the same waves need {toInt(matrixRank(sharp))}, and {takeApart(sharp).enough(10.0)} to come within 10 greys: a sharp wave is a sum of many smooth ones, finer and finer, and each of them costs two parts.""")
+more for the gray they stand on. With sharp edges the same waves need {toInt(matrixRank(sharp))}, and {takeApart(sharp).enough(10.0)} to come within 10 grays: a sharp wave is a sum of many smooth ones, finer and finer, and each of them costs two parts.""")
 
 nbHowMade """
 Two lines of narry, and the sharp waves are a question asked of the smooth ones:
@@ -268,8 +268,8 @@ Choose *a noisy drawing* in the first figure, and move the slider slowly. The pi
 *before* the noise was added, which `svd` never saw.
 """
 
-nbSvg(panels([Panel(g: greys(noisyBay()), words: "all 72: off by " & g(noisyOff)), Panel(g: greys(noisyParts.first(bestK)), words: $bestK & " parts: off by " & g(fromBay(bestK))),
-              Panel(g: greys(noisyParts.first(20)), words: "20 parts: off by " & g(fromBay(20)))], 3,
+nbSvg(panels([Panel(g: grays(noisyBay()), words: "all 72: off by " & g(noisyOff)), Panel(g: grays(noisyParts.first(bestK)), words: $bestK & " parts: off by " & g(fromBay(bestK))),
+              Panel(g: grays(noisyParts.first(20)), words: "20 parts: off by " & g(fromBay(20)))], 3,
              "The noisy bay whole, in five parts and in twenty"),
   &"**Half of the error is gone**, and with it the finer things of the bay: {bestK} parts of the clean one are already off by {g(bayParts.offAfter(bestK))}, and no {bestK} parts can come closer to it than that.")
 
@@ -281,7 +281,7 @@ The noise is a number from a bell curve for each pixel, with a spread of 0.15 wh
 """
 
 nbText: &"""
-The reason is how fast the bay's curve and the noise's fall, in the line chart of the section *Four pictures, four speeds*. The bay puts most of itself in a few heavy parts. Noise has no favourites, and spreads over all {rows}. So the first parts are mostly bay, and
+The reason is how fast the bay's curve and the noise's fall, in the line chart of the section *Four pictures, four speeds*. The bay puts most of itself in a few heavy parts. Noise has no favorites, and spreads over all {rows}. So the first parts are mostly bay, and
 the rest mostly noise. The weights show where one ends and the other begins:
 """
 
@@ -348,8 +348,8 @@ Nothing changes in `src/`. This is the first post to use `svd` since the one tha
 Three side quests are proposed:
 
 - **The street without the people.** Lay each frame of a film out as one row of a table. What stands still is alike in every row, so it is the first part; what is still missing is whoever walks by.
-- **Every digit from a few strokes.** The handwritten digits that the logistic regression learnt from, 64 pixels each, as sums of a few shared pictures. Which ones they are, and how few still tell a 3 from an 8.
-- **Guess the pixels that are missing.** The bay with half its pixels lost, filled by asking for few parts instead of smooth neighbours: the idea behind guessing which film you will like. Against the healing of [Healing a picture](../heal-a-picture/), on the same holes.
+- **Every digit from a few strokes.** The handwritten digits that the logistic regression learned from, 64 pixels each, as sums of a few shared pictures. Which ones they are, and how few still tell a 3 from an 8.
+- **Guess the pixels that are missing.** The bay with half its pixels lost, filled by asking for few parts instead of smooth neighbors: the idea behind guessing which film you will like. Against the healing of [Healing a picture](../heal-a-picture/), on the same holes.
 
 ## Sources
 

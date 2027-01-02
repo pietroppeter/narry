@@ -56,7 +56,7 @@ narry is an array library for Nim, as NumPy is one for Python. The work on it go
 
 ## Thirteen numbers for a wine
 
-A chemist measured 178 wines from one region of Italy: the alcohol, the acids, the colour, thirteen numbers each. Three growers made them. Do the growers' wines differ? With two numbers for each wine we would draw a point for each and look. With thirteen, there is no such page.
+A chemist measured 178 wines from one region of Italy: the alcohol, the acids, the color, thirteen numbers each. Three growers made them. Do the growers' wines differ? With two numbers for each wine we would draw a point for each and look. With thirteen, there is no such page.
 
 A **PCA** finds the best page. Think of the wines as a cloud of points and walk around it. From one side the points hide behind each other, from another they are spread out. The PCA finds the side from which they are spread the most, and gives each point its place in that view.
 
@@ -128,7 +128,7 @@ let partsTable = tabella(parts):
 nbTable partsTable
 
 nbText: &"""
-The wines on the right have more flavanoids and more phenols, two families of substances that come from the skins and the seeds of the grapes, and fewer of the phenols that are not flavanoids. OD280/OD315 compares how much light of two colours the diluted wine lets through.
+The wines on the right have more flavanoids and more phenols, two families of substances that come from the skins and the seeds of the grapes, and fewer of the phenols that are not flavanoids. OD280/OD315 compares how much light of two colors the diluted wine lets through.
 
 ## How a PCA is written
 
@@ -248,7 +248,7 @@ A good part of scikit-learn can work on arrays that are not NumPy's, if their li
 | **with it** | {tests["oneError"]["passed"].getInt} | {tests["oneError"]["failed"].getInt} |
 | **and with an error of its own for a table without an inverse** | {nowPass} | {nowFail} |
 
-The two that failed at first are worth a look. Both stopped at narry's error for a table without an inverse, which scikit-learn did not recognise. A Ridge regression, a linear regression that keeps its coefficients small, solves a system of equations. When the system has no single answer, scikit-learn catches the error and goes another way, through the `svd`. To catch it, it must know *that* error from any other, and Python's libraries give it a name, `LinAlgError`. narry has one kind of error, `ArrayError`, with a sentence that says what happened. That is good to read, and a program cannot act on it without reading the sentence. The small package that ran these tests does just that, to raise a `LinAlgError`: it looks for the words "has no inverse", which would break on the day somebody rewords them.
+The two that failed at first are worth a look. Both stopped at narry's error for a table without an inverse, which scikit-learn did not recognize. A Ridge regression, a linear regression that keeps its coefficients small, solves a system of equations. When the system has no single answer, scikit-learn catches the error and goes another way, through the `svd`. To catch it, it must know *that* error from any other, and Python's libraries give it a name, `LinAlgError`. narry has one kind of error, `ArrayError`, with a sentence that says what happened. That is good to read, and a program cannot act on it without reading the sentence. The small package that ran these tests does just that, to raise a `LinAlgError`: it looks for the words "has no inverse", which would break on the day somebody rewords them.
 
 {tests["named"]["skipped"].getInt} more tests are skipped, as they were before.
 """

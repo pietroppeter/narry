@@ -104,7 +104,7 @@ block:
 
 nbText: """
 Most of the first group is Nimony being strict on purpose: a failure must be declared, a procedure that reads a global variable
-needs a mark that says the access is synchronised (`.sync`), a `ref` (a reference to an object) is not `nil` by surprise. Others are things it does not have yet, such as
+needs a mark that says the access is synchronized (`.sync`), a `ref` (a reference to an object) is not `nil` by surprise. Others are things it does not have yet, such as
 `insert` on a seq. A refusal costs a minute, because the compiler says where.
 
 The two programs that print the same show what is not a difference: both compilers compare two seqs of complex numbers, and both write a float as the same text.

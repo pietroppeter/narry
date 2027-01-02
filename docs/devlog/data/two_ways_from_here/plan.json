@@ -25,7 +25,7 @@
     "side-three-arrays",
     "side-formula-slope"
    ],
-   "why": "They share nothing but the way to compare, so they run side by side. A formula that writes its own slope is what an optimiser asks for."
+   "why": "They share nothing but the way to compare, so they run side by side. A formula that writes its own slope is what an optimizer asks for."
   },
   {
    "title": "A fit, and what it costs",
@@ -37,7 +37,7 @@
     "side-one-loop-browser",
     "side-matmul-tiles"
    ],
-   "why": "The regression stands on the optimiser. Its profile comes after it, and says what is worth borrowing."
+   "why": "The regression stands on the optimizer. Its profile comes after it, and says what is worth borrowing."
   },
   {
    "title": "Close the phase",
@@ -58,7 +58,7 @@
   {
    "id": "optimiser-research",
    "kind": "research",
-   "title": "How an optimiser walks, and when it stops",
+   "title": "How an optimizer walks, and when it stops",
    "needs": []
   },
   {
@@ -76,7 +76,7 @@
   {
    "id": "optimiser",
    "kind": "build",
-   "title": "An optimiser",
+   "title": "An optimizer",
    "needs": [
     "optimiser-research",
     "fits-reference"

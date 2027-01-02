@@ -1,5 +1,5 @@
 ## From heights to a picture, with narry: the sea and the land, the light and the contour lines of the post
-## *Type a formula, see its landscape*. Two ways that give the same colours: one operation after the other over whole arrays, and one
+## *Type a formula, see its landscape*. Two ways that give the same colors: one operation after the other over whole arrays, and one
 ## function of a few numbers.
 import std/math
 import narry
@@ -36,7 +36,7 @@ proc niceStep*(x: float): float =
   10.0 * ten
 
 proc scaleOf*(h: Array): Scale {.raises: ArrayError.} =
-  ## Which heights the colours have to cover. A pole, such as the one of 1/x, must not flatten the rest: what is far outside the
+  ## Which heights the colors have to cover. A pole, such as the one of 1/x, must not flatten the rest: what is far outside the
   ## middle nine tenths of the heights does not count.
   let few = reshape(h[_ .. _|5, _ .. _|5], [-1])
   let known = sort(few[isfinite(few)])
@@ -83,8 +83,8 @@ proc overArrays*(h: Array; s: Scale; palette: Palette): Array {.raises: ArrayErr
   let steep = (abs(right - here) + abs(here - below)) / s.step          # contour lines so close that they would paint all black fade
   let line = where(crossed, clip(1.5 - 3.0 * steep, 0.0, 1.0) * dark, 0.0)
   let bright = where(known, clip(light * sunny + (1.0 - sunny), 0.25, 1.35) * (1.0 - line), 1.0)
-  let colours = reshape(take(palette, astype(reshape(shade, [-1]), dtInt64), axis = 0), [here.shape[0], here.shape[1], 3])
-  floor(minimum(colours * bright[_, _, newaxis], 255.0))
+  let colors = reshape(take(palette, astype(reshape(shade, [-1]), dtInt64), axis = 0), [here.shape[0], here.shape[1], 3])
+  floor(minimum(colors * bright[_, _, newaxis], 255.0))
 
 # ---- two: a function of the height here, to the right and below, for `vectorize`
 
@@ -95,7 +95,7 @@ proc within(v, low, high: float): float {.inline.} = (if v < low: low elif v > h
 type Paint* = proc (here, right, below: float): float {.closure, raises: [].}
 
 proc paint*(scale: Scale; table: seq[float]; columns: int): Paint =
-  ## A function that gives the colour of one point from its height and the heights to the right and below, its three parts packed in
+  ## A function that gives the color of one point from its height and the heights to the right and below, its three parts packed in
   ## one number: red * 65536 + green * 256 + blue.
   let tall = relief * float(columns) / (scale.top - scale.base)
   let blank = floor(table[3 * nothing]) * 65536.0 + floor(table[3 * nothing + 1]) * 256.0 + floor(table[3 * nothing + 2])

@@ -53,7 +53,7 @@ narry is an array library for Nim, with the functions of the [Array API standard
 
 ## What the phase is for
 
-The milestone on the roadmap, M7, is one version that installs from Nim's list of packages and from Python's, runs the examples of the user guide, and passes scikit-learn's tests. Beside it, an article tells what the whole experiment took. And what we learnt is in a form that the next library can start from.
+The milestone on the roadmap, M7, is one version that installs from Nim's list of packages and from Python's, runs the examples of the user guide, and passes scikit-learn's tests. Beside it, an article tells what the whole experiment took. And what we learned is in a form that the next library can start from.
 
 Pietro has added to it since:
 
@@ -121,7 +121,7 @@ flowchart TD
   home --> m7
   stage --> m7
   m7 --> say["announcement"]
-""", "**What waits for what.** Three chains of steps, and none waits for another: the files of the release, from the last names to the release; the pages, from the replay to the home page; and what was learnt, from the article on the effort to the stage. They meet at the milestone. Not drawn: the tests in browsers, the ready-made libraries and the guide for agents, which wait for no other step of the phase.")
+""", "**What waits for what.** Three chains of steps, and none waits for another: the files of the release, from the last names to the release; the pages, from the replay to the home page; and what was learned, from the article on the effort to the stage. They meet at the milestone. Not drawn: the tests in browsers, the ready-made libraries and the guide for agents, which wait for no other step of the phase.")
 
 nbText: """
 **1. The last names.** DLPack, the tolerance, the corners, and one thing scikit-learn asked for. When a table has no inverse, it wants to catch that error and go another way. narry has a single type of error, and only the words of its message say what went wrong, so the try-out reads the words. A user should not have to.
@@ -130,7 +130,7 @@ nbText: """
 
 **3. A reader who has never seen narry.** So far the site was for people who follow the work. A person who wants an array needs another first page, and so does a coding agent asked to use one.
 
-**4. What was learnt.** The article on the effort, and the stage. By *stage* we mean the rules, the tools and the site that this repository stands on. The libraries planned after narry could start from them on their first day: algy, for algorithms, after SciPy, and learny, for models that learn, after scikit-learn.
+**4. What was learned.** The article on the effort, and the stage. By *stage* we mean the rules, the tools and the site that this repository stands on. The libraries planned after narry could start from them on their first day: algy, for algorithms, after SciPy, and learny, for models that learn, after scikit-learn.
 
 **5. Everything ready.** A rehearsal of the release in empty folders, then the release, then the milestone. The announcement is a post that is written and not yet published, with [a snow globe](../what-happens-in-a-snow-globe/) in it for the reader to shake.
 """
@@ -203,7 +203,7 @@ nbNote("""
 """, nkQuestion, "The name in Python's list")
 
 nbText: """
-Whether narry moves to SciNim, the organisation of Nim's scientific libraries, is open too. It stops nothing here, and a move changes links, so we would ask again after the first months.
+Whether narry moves to SciNim, the organization of Nim's scientific libraries, is open too. It stops nothing here, and a move changes links, so we would ask again after the first months.
 
 ## What this changes for narry
 

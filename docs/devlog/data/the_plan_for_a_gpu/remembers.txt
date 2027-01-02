@@ -1,4 +1,4 @@
-# speed.nim of An optimiser beside SciPy's on narry as it is, then with remembers.patch, on 26 December 2026.
+# speed.nim of An optimizer beside SciPy's on narry as it is, then with remembers.patch, on 26 December 2026.
 # target | version | way | steps | microseconds a step
 c | old | cpu | 10 | 78.9
 c | old | records | 10 | 2732.5

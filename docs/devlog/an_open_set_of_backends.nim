@@ -530,7 +530,7 @@ nbText: """
 - [Operators and brackets](../operators-and-brackets/), where the trap of a macro called from
   two modules was found.
 - [Nimony](https://github.com/nim-lang/nimony) at the pin of this page's footer: the
-  behaviour of its macros was observed by running the tests, not read from its source.
+  behavior of its macros was observed by running the tests, not read from its source.
 """
 
 nbSave

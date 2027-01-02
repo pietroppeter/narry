@@ -1,6 +1,6 @@
 ## The regression of the post *Watch a line learn to separate points*: a logistic regression that learns by
 ## gradient descent, one step at a time, written with narry. A point is a row of `X`; its
-## answer in `y` is 0 (a square) or 1 (a disc).
+## answer in `y` is 0 (a square) or 1 (a disk).
 import narry
 
 type Shape* = enum
@@ -16,7 +16,7 @@ proc columns*(points: Array; shape: Shape): Array {.raises: ArrayError.} =
     of curved: stack([one, x, y, x * x, x * y, y * y], axis = 1)
 
 proc chance*(X, w: Array): Array {.raises: ArrayError.} =
-  ## How sure the weights are that each point is a disc, from 0 to 1.
+  ## How sure the weights are that each point is a disk, from 0 to 1.
   result = 1 / (1 + exp(-(X ∙ w)))
 
 proc gradient*(X, y, w: Array): Array {.raises: ArrayError.} =

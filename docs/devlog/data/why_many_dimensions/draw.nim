@@ -2,7 +2,7 @@
 ## last two axes are a grid, the axis before them repeats the grid side by side, the one
 ## before that repeats the line of grids. The same code draws the figures when the page is
 ## built and redraws them in the browser (app.nim). Classes are styled in docs/theme.nim;
-## the only colours written here are the ones a picture's own numbers say.
+## the only colors written here are the ones a picture's own numbers say.
 import nd
 import narry/values
 import narry/draw as lib
@@ -18,8 +18,8 @@ type
     a*: Toy
     axes*: seq[Axis]      ## one for each axis of `a`
     look*: Look
-    tint*: int            ## with lkGrey: -1 grey, 0 red, 1 green, 2 blue, 3 alpha
-    tintByGrid*: bool     ## with lkGrey and three axes: the grids are the colours, in order
+    tint*: int            ## with lkGray: -1 gray, 0 red, 1 green, 2 blue, 3 alpha
+    tintByGrid*: bool     ## with lkGray and three axes: the grids are the colors, in order
     lo*, hi*: int         ## with lkShade: the lowest and the highest of the whole array
     legend*: string       ## what a shade or a number means, written under the drawing, a line or more
     sel*: int             ## a tile to mark, counted in reading order, or -1
@@ -54,7 +54,7 @@ proc stepName*(axis: Axis; i: int): string =
 proc rgb(r, g, b: int): string = "rgb(" & $r & "," & $g & "," & $b & ")"
 
 proc tinted(v, tint: int): string =
-  ## A brightness as a colour: grey, or the red, green or blue it stands for.
+  ## A brightness as a color: gray, or the red, green or blue it stands for.
   case tint
   of 0: rgb(v, 0, 0)
   of 1: rgb(0, v, 0)
@@ -68,8 +68,8 @@ proc numberClass(v, tint: int): string =
 
 proc drawNd*(p: Picture): string =
   ## The one rule, which is now the library's (`draw` of `src/narry/draw.nim`, lifted from
-  ## here): the picture is handed to it. With lkColour the last axis is not laid out: it is
-  ## the colour of the tile.
+  ## here): the picture is handed to it. With lkColor the last axis is not laid out: it is
+  ## the color of the tile.
   var o = drawOptions(memory = false, header = false, notes = true, style = false, sel = p.sel, arrows = false, tap = p.tap, look = p.look,
                       legend = p.legend)
   o.axes = p.axes
@@ -103,7 +103,7 @@ proc drawShape*(shape: seq[int]; axes: seq[Axis]; unit = "numbers"): string =
   d.finish("The shape " & shapeText(shape))
 
 proc drawPixel*(values: seq[int]): string =
-  ## One pixel: the tile, and the numbers that make it, each on a tile of its own colour.
+  ## One pixel: the tile, and the numbers that make it, each on a tile of its own color.
   var d = Drawing()
   const names = ["red", "green", "blue", "alpha"]
   d.parts.add "<rect class=\"px\" fill=\"" & rgb(values[0], values[1], values[2]) & "\" x=\"" & $margin &

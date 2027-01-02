@@ -34,7 +34,7 @@
   },
   {
    "when": "2026-12-25T05:38:09+00:00",
-   "title": "Claim the step How an optimiser walks, and when it stops",
+   "title": "Claim the step How an optimizer walks, and when it stops",
    "pr": 147,
    "claim": true,
    "library": false,
@@ -154,7 +154,7 @@
   },
   {
    "when": "2026-12-25T06:31:08+00:00",
-   "title": "How an optimiser stops: which L-BFGS we write, and how a fit is compared",
+   "title": "How an optimizer stops: which L-BFGS we write, and how a fit is compared",
    "pr": 158,
    "claim": false,
    "library": false,
@@ -186,7 +186,7 @@
   },
   {
    "when": "2026-12-25T06:47:01+00:00",
-   "title": "Claim: the optimiser",
+   "title": "Claim: the optimizer",
    "pr": 166,
    "claim": true,
    "library": false,
@@ -218,7 +218,7 @@
   },
   {
    "when": "2026-12-25T07:09:32+00:00",
-   "title": "An optimiser beside SciPy's: L-BFGS on narry",
+   "title": "An optimizer beside SciPy's: L-BFGS on narry",
    "pr": 170,
    "claim": false,
    "library": false,

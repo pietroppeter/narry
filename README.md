@@ -80,7 +80,7 @@ The [user guide](https://pietroppeter.github.io/narry/guide/) goes on from here.
 
 - [How agents build narry](https://pietroppeter.github.io/narry/how-agents-build-narry/): For people: who does what, one change followed from a question to the site, the mistakes behind the rules, and who decides.
 - [Architecture](https://pietroppeter.github.io/narry/architecture/): How narry is built up: its goals in order, its parts and what each may use, a few calls followed through them, and our own words explained.
-- [The look](https://pietroppeter.github.io/narry/look/): The colours, the typefaces and every piece the pages are made of, each at work: notes, tables, pictures, and the sliders and buttons of the figures.
+- [The look](https://pietroppeter.github.io/narry/look/): The colors, the typefaces and every piece the pages are made of, each at work: notes, tables, pictures, and the sliders and buttons of the figures.
 - [Upstream debt](https://pietroppeter.github.io/narry/upstream/): Fixes and small pieces of code written for narry that would be more useful inside another project, such as Nim, nimib or Arraymancer.
 - [Decisions](https://pietroppeter.github.io/narry/decisions/): The design choices behind narry: for each one, what we chose, why, and what follows from it.
 - [Human decisions](https://pietroppeter.github.io/narry/human-decisions/): Coding agents write narry and Pietro directs them. This is the list of what Pietro decided, and of what was left to the agents.

@@ -79,7 +79,7 @@ nbText: """
 ## The phases at a glance
 
 A small tile is a step, in the
-colour its post has in the [devlog](../devlog/): full when done, half full while it is built, an outline before. The side quests that ran beside a phase have a row of their own, and in the phase under way also the ones that come next.
+color its post has in the [devlog](../devlog/): full when done, half full while it is built, an outline before. The side quests that ran beside a phase have a row of their own, and in the phase under way also the ones that come next.
 Press a phase to unfold its posts and the steps still to do, and a row for what it is about.
 """
 
