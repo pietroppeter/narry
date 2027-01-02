@@ -40,6 +40,10 @@ let noSource = facts.total("no_source")
 let missing = posts.total("questions")
 let answered = posts.total("questions_answered")
 
+let his = results["pietro"].getElems
+let hisClearer = his.countIt(it["clearer"].getStr == "new")
+let hisRather = his.countIt(it["rather"].getStr == "new")
+
 let flagged = results["flagged by both readers, by tenth of the page"].getElems.mapIt(it.getInt)
 
 nbInit
@@ -166,7 +170,7 @@ Nearly half of them are our most common mistake: something seen in some cases wa
 
 Pietro asked for a new evaluation at the end. We [wrote down its rules](https://github.com/pietroppeter/narry/blob/main/docs/devlog/data/every_post_clear_to_read/evaluation.md) before the rewriting of all the posts began: what is asked, on which passages, drawn by chance, and what would be a bad result. The old texts are those that were online at that moment.
 
-The rules name four bad results. Three did not happen: that the old text is clearer in more than 5 of {pairs.len} passages, or is the one that judges would rather read in more than 10; that a reader stops as often in the new texts as in the old; and that the rewriting brings in more wrong statements than it takes out. The fourth depends on Pietro, who has not answered yet.
+The rules name four bad results. None of them happened: that the old text is clearer in more than 5 of {pairs.len} passages, or is the one that judges would rather read in more than 10; that a reader stops as often in the new texts as in the old; and that the rewriting brings in more wrong statements than it takes out; and that Pietro prefers the old text in two or more of five passages.
 
 ### The new text is clearer in most passages
 
@@ -182,6 +186,8 @@ In one pair the two texts are the same, because the rewriter had found nothing t
 **In the two passages that the judges would rather read in the old text, the new one had added too much.** In [The last names](../the-last-names/) it had ten more lines of the library's code, with an explanation of the names in them. The judges had understood without them: the old text "stops where I have understood", wrote one. The code is in a fold now.
 
 The other passage, in [Is narry as fast as NumPy?](../as-fast-as-numpy/), says how narry and NumPy are timed. The rewriting had moved a dense sentence there from the end of the page, about how much the times change from one measurement to the next. All three judges named it as the hardest of the passage. We have rewritten that sentence as two plain ones.
+
+**Pietro judged five of the same pairs, and chose the new text every time.** They were drawn by chance, and he was not told which text was the old one. In {hisClearer} of the {his.len} he found the new one clearer, and in {hisRather} he would rather read it. The passages come from [A square for every side quest](../a-square-for-every-side-quest/), [Two machines, one benchmark](../two-machines-one-benchmark/), [Milestone M7](../milestone-seven/), [A backend with no float64](../a-backend-with-no-float64/) and [What happens in a snow globe](../what-happens-in-a-snow-globe/).
 
 ### A reader stops less often, but still stops
 
@@ -225,14 +231,16 @@ In {facts.len} other posts an agent who had not worked on the post checked every
 
 ### What the evaluation cannot show
 
-- **The judges are Claude agents, as the writers are.** They may like what a Claude agent writes. We compared them with a person only once, with Pietro on his three passages.
+- **The judges are Claude agents, as the writers are.** They may like what a Claude agent writes. We compared them with one person only, Pietro: on his three passages, and on the five pairs.
 - **They know something of narry.** Each agent that works in this repository also gets its rules, which say what narry is and ask for clear posts. We asked the judges to forget the project, and cannot check that they did.
 - **They did not always follow the request.** Most judges and the first readers opened several files at once, and should have finished one before the next, so that no text changes how the next one is judged.
-- **Pietro's own answer is missing.** Five of the pairs are waiting for him, and he is not told which text is the old one.
+- **Pietro's five pairs were easy ones, as it turned out.** In all five the three judges had also agreed that the new text is clearer, so his answer says nothing about the passages where they did not agree. And he had read at least one of the posts before, in its old text.
 """
 
 nbNote("""
 **Which text of each of the five pairs do you find clearer?** By the rules, it is a bad result if you prefer the old text in two or more.
+
+**Pietro's answer**, 2 January 2027: the new text, in all five. So the steps for a new post stay as they are, in the skill [`clear-post`](https://github.com/pietroppeter/narry/blob/main/.claude/skills/clear-post/SKILL.md).
 """, nkQuestion, "For Pietro")
 
 nbText: """
@@ -242,7 +250,7 @@ nbText: """
 - **A post costs more to write.** It needs four or five agents, and some of them read its data and code as well as its text. While all the posts were rewritten, we twice reached the limit on how much our agents may be used, and had to wait until it was renewed.
 - **Rewriting is also a check of the facts.** The mistake to look for first is a statement more general than what was seen.
 - **More explanation is not always clearer.** In the two passages where the judges preferred the old text, the new one had grown by details that most of them did not need. Whoever repairs a text after a reader's list should also ask what can go.
-- **One line may help all the posts.** Most readers of a whole page asked who *we* are, and some learnt only late what narry is. A line under the title of each post could say both. It is not decided.
+- **No line under the title says what narry is.** Most readers of a whole page asked who *we* are, and some learnt only late what narry is, so we proposed a line for every post that says both. Pietro asked what it adds to the home page, which is one tap away. It adds very little, so we left it out (1 January 2027).
 
 ## Sources
 

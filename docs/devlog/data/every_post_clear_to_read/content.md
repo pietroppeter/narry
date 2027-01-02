@@ -20,6 +20,7 @@ Pietro found more and more unclear sentences in the devlog. An agent wrote each 
 - The check is needed because a rewriter makes statements stronger. It found 596 places to correct, and 763 sentences changed for nothing.
 - 146 posts did not say, or too late, what they were for, what made their main picture, what narry did, or whose work it was. 276 of 281 such gaps are filled.
 - 30 passages, three judges each: the new text is clearer in 27, the old one in 1. They would rather read the old one in 2, where the new text had added too much.
+- Pietro judged five of these pairs without knowing which text was old, and chose the new one in all five. On those, the three judges had agreed too.
 - Ten whole posts, two readers for each text: about 14 sentences in 1,000 words still stop a reader, 17 in the old texts. With the strictness of each reader taken out (least squares, narry's `pinv`), a new text has 0.72 times as many. In a whole post the number fell by only 4%, because the posts grew.
 - 511 statements checked in 20 other posts: 16 were wrong or too strong, 4 of them because of the rewriting. The rewriting had put 11 right.
 
@@ -29,7 +30,6 @@ Pietro found more and more unclear sentences in the devlog. An agent wrote each 
 
 ## Not known
 
-- Which text Pietro finds clearer in five of the pairs. Two or more for the old text would be a bad result.
 - Whether the judges, who are Claude agents as the writers are, like what a Claude agent writes.
 - How many of the sentences that stop a reader are real gaps.
 

@@ -1,5 +1,37 @@
 {
-"about": "The evaluation of 31 December 2026: the votes of three judges on 30 pairs, the sentences eight readers could not follow in ten posts, old and new, and the statements checked in 20 sections.",
+"about": "The evaluation of 31 December 2026: the votes of three judges on 30 pairs, Pietro's on five of them (2 January 2027), the sentences eight readers could not follow in ten posts, old and new, and the statements checked in 20 sections.",
+"pietro": [
+{
+"post": "a_square_for_every_side_quest",
+"section": "What it costs",
+"clearer": "new",
+"rather": "new"
+},
+{
+"post": "two_machines_one_benchmark",
+"section": "The two pictures",
+"clearer": "new",
+"rather": "new"
+},
+{
+"post": "milestone_seven",
+"section": "The checks",
+"clearer": "new",
+"rather": "new"
+},
+{
+"post": "a_backend_with_no_float64",
+"section": "Learning in half the digits",
+"clearer": "new",
+"rather": "new"
+},
+{
+"post": "what_happens_in_a_snow_globe",
+"section": "The water, as fifty swirls",
+"clearer": "new",
+"rather": "new"
+}
+],
 "pairs": [
 {
 "post": "arrays_on_small_devices",
