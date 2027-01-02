@@ -31,7 +31,7 @@ That page belongs to [pan-pan](https://github.com/pietroppeter/panpan), a small 
 
 ## Why a server, when GitHub has a form
 
-GitHub's own form for a new issue can be filled in through its address: whatever follows `?title=` and `&body=` is already in the form when it opens. The first version of *Send*, which was online from 31 December, did only that, and it needed no server. It has two limits:
+GitHub's own form for a new issue can be filled in through its address: whatever follows `?title=` and `&body=` is already in the form when it opens. The first version of *Send*, which was online from 31 December, did only that, and it needed no server. It had two limits:
 
 - **The length.** An address can only be so long. For a reader who still has to sign in, GitHub encodes the address once more on the way to its sign-in page, and drops the text when the result is longer than about 7,700 characters. We measured that on 31 December. In that form a space, a quotation mark or a line end takes three characters or more, so about 4,500 characters of comments fit. A review by voice is soon longer than that. When a review was too long, Bubble Star copied it, and the reader had to paste it into the form.
 - **The form itself.** It is GitHub's page for people who develop software, with labels and assignees around the text.
@@ -57,10 +57,10 @@ Pietro did the set-up himself, because every step of it uses one of his accounts
 
 | Piece | What it is for |
 | --- | --- |
-| A server with an address | `panpan.pietroppeter.xyz`, on a computer that Pietro rents. Disco, a program that runs on that computer, builds and starts pan-pan again at each change of its code |
+| A server with an address | [pan-pan's server](https://panpan.pietroppeter.xyz/send/narry/), on a computer that Pietro rents. Disco, a program that runs on that computer, builds and starts pan-pan again at each change of its code |
 | A sign-in with GitHub | pan-pan asks GitHub for the reader's account name only. pan-pan can do nothing in the reader's account |
 | A token | a secret word with which the server opens issues. It is valid for narry's repository alone, can only touch issues, and expires after a year. Then Pietro has to make a new one |
-| A setting, `narry=pietroppeter/narry` | says that reviews of this site become issues in the repository `pietroppeter/narry`. The server holds this setting, so no page can send issues to a repository that Pietro did not choose |
+| A setting | says that reviews of this site become issues in narry's repository. The server holds this setting, so no page can send issues to a repository that Pietro did not choose |
 
 Because the server opens the issue with Pietro's token, GitHub shows Pietro as its author. So the first line of the issue names the reader who sent it.
 
