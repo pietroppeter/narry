@@ -1,0 +1,10 @@
+one address:
+  the old page got the old style; asked for
+    /one/ and /site.css
+  the new page got the old style; asked for
+    /two/
+with a mark:
+  the old page got the old style; asked for
+    /one/ and /site.css?v=old
+  the new page got the new style; asked for
+    /two/ and /site.css?v=new
